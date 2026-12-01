@@ -6,16 +6,23 @@
    - Client details (names, call day, time, link) live in sessionStorage. Gone when the tab closes.
    - Your own name and links live in localStorage ("hub_msg_me"), this browser only.
 
-   One place to change a fact: FEE and LINKS below. */
+   One place to change a fact: FEE and LINKS below.
+   The referral form and service agreement links are fixed here, not typed by staff,
+   so a link change reaches every browser the moment it is pushed. */
 (function () {
   'use strict';
 
   var FEE = '$193.99';
   var LINKS = {
-    book: 'https://www.estushealth.com/book-your-call',
-    form: 'https://www.estushealth.com/contact',
-    expect: 'https://www.estushealth.com/what-to-expect'
+    /* PracSuite "Referral" form. Same link as the website's Get started button. */
+    form: 'https://questot.forms.pracsuite.com/t/9rrusgskOVlmiQQtMYzCuYn7',
+    /* PracSuite "Service Agreement (Allied Health)" form. */
+    agreement: 'https://questot.forms.pracsuite.com/t/86I14zMFFy5OqsAUSnyA60Q8',
+    book: 'https://www.estushealth.com.au/book-your-call',
+    expect: 'https://www.estushealth.com.au/what-to-expect'
   };
+  /* Old defaults that may still sit in a clinician's browser. Swapped for the current link on load. */
+  var STALE = ['https://www.estushealth.com/book-your-call', 'https://www.estushealth.com/contact'];
   var BRANDS = {
     estus: { name: 'ESTUS HEALTH', sign: 'Estus Health', email: 'hello@estushealth.com' },
     dots: { name: 'DRIVING ON THE SPECTRUM', sign: 'Driving on the Spectrum', email: '' }
@@ -27,8 +34,7 @@
     time: { label: 'Call time', ph: '3:30 pm AWST', blank: 'CALL TIME', store: 's' },
     join: { label: 'Call link', ph: 'https://meet.google.com/...', blank: 'CALL LINK', store: 's', wide: true },
     me: { label: 'Your first name', ph: 'Nik', blank: 'YOUR NAME', store: 'l' },
-    book: { label: 'Booking page', blank: 'BOOKING LINK', store: 'l', def: LINKS.book, wide: true },
-    form: { label: 'Referral form', blank: 'FORM LINK', store: 'l', def: LINKS.form, wide: true }
+    book: { label: 'Booking link (the page, or your own calendar)', blank: 'BOOKING LINK', store: 'l', def: LINKS.book, wide: true }
   };
   var ME_KEY = 'hub_msg_me', CL_KEY = 'hub_msg_client', AUD_KEY = 'hub_msg_aud';
 
@@ -48,6 +54,7 @@
     Object.keys(FIELDS).forEach(function (k) {
       var f = FIELDS[k], src = f.store === 'l' ? l : s;
       out[k] = typeof src[k] === 'string' ? src[k] : (f.def || '');
+      if (f.def && (!out[k].trim() || STALE.indexOf(out[k].trim()) >= 0)) out[k] = f.def;
     });
     return out;
   }
@@ -71,7 +78,7 @@
     var who = /^nik/i.test(me) ? 'nik' : /^nam/i.test(me) ? 'nam' : '';
     return {
       first: v.first, child: v.child, day: v.day, time: v.time, join: v.join, me: me,
-      book: v.book, form: v.form, fee: FEE,
+      book: v.book, form: LINKS.form, agreement: LINKS.agreement, fee: FEE,
       expect: LINKS.expect + (who ? '?with=' + who : '')
     };
   }

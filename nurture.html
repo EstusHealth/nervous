@@ -321,7 +321,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
 <script>
 (function () {
   'use strict';
-  var esc = HubMsg.esc, EXPECT = HubMsg.links.expect;
+  var esc = HubMsg.esc;
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var store = {
@@ -331,22 +331,24 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
   var STOP = 'Don\'t want these emails? Reply STOP.';
 
   /* ---------- the sequences ----------
-     {first} {child} {me} {form} {book} fill from the bar. [CAPS IN BRACKETS] is a blank to type by hand.
+     {first} {child} {me} {book} fill from the bar. {form} is fixed in msg.js. [CAPS IN BRACKETS] is a blank to type by hand.
      auto: true means it is set up once in an automation, so [FIRST NAME] is a merge field, not a blank. */
   var LONG = function (p) {
     return { clock: 'Week 2+', when: 'Ongoing', title: 'Long nurture',
-      does: 'One useful idea a month: one idea, one link, an opt-out. At 90 days, one text. After that, no more texts unless they reply.',
+      does: 'One useful idea a month: one idea, one ask (reply), an opt-out. At 90 days, one text. After that, no more texts unless they reply.',
       why: 'Lead with something useful. The Small Hinges programs make good nurture content.',
       msgs: [
         { id: p + 'n1', ch: 'email', auto: true, autoLabel: 'Bulk send', sign: 'team', when: 'Monthly', name: 'One idea email',
           subj: 'One small change for [THE MOMENT, LIKE SCHOOL MORNINGS]',
-          body: ['Hi [FIRST NAME],', 'One idea this month. Two minutes to read.', '[ONE IDEA IN PLAIN WORDS. PULL IT FROM A SMALL HINGE.]', 'Try it for a week. Keep it if it helps. Drop it if it doesn\'t.'],
-          foot: ['If you\'d like a hand with it, reply to this email. A person answers.', STOP] },
+          body: ['Hi [FIRST NAME],', 'One idea this month. Two minutes to read.', '[ONE IDEA IN PLAIN WORDS. PULL IT FROM A SMALL HINGE.]', 'Want a hand with it? Reply to this email. A person answers.'],
+          foot: [STOP] },
         { id: p + 'n2', ch: 'sms', only: ['adult', 'parent'], when: 'At 90 days, once', name: 'Reactivation text',
-          text: 'Hi {first}, {me} from Estus Health. You got in touch a while back about OT support. No pressure at all. If it\'s still on your mind, reply YES and I\'ll send the next step. If not, reply STOP and I won\'t text again.' }
+          text: 'Hi {first}, {me} from Estus Health. You asked about OT a while back. Still on your mind? Reply YES and I\'ll send the next step. Reply STOP to opt out.' }
       ] };
   };
 
+  /* One message, one job. Every message has one link or one reply word, never both.
+     Lead in: every link is the referral form. Form in: every link is the booking link. */
   var SEQ = {
     'ot-lead': [
       { clock: 'T+0:05', when: 'Minute 0 to 5', title: 'Strike fast',
@@ -354,22 +356,21 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
         why: 'No double dial. Surprise calls are a big barrier for many neurodivergent adults, so the first touch is one they can read in their own time.',
         msgs: [
           { id: 'l1', ch: 'email', auto: true, when: 'The moment they enquire', name: 'First reply email',
-            subj: 'Got your message. Here is the next step.',
+            subj: 'Your next step: a 2 minute form',
             body: ['Hi [FIRST NAME],',
-              'Thanks for getting in touch with Estus Health. A real person reads every message, and one of our OTs will text you by the next business day.',
-              'The next step is our referral form. You write it once and your OT reads it before you talk. So nobody asks you to tell the whole story again.'],
+              'Thanks for getting in touch with Estus Health.',
+              'One next step: our referral form. It takes about 2 minutes. Your OT reads it before you talk, so you only tell your story once.'],
             btn: { label: 'START THE FORM', href: '{form}' },
-            foot: ['Forms hard right now? Reply to this email with a few lines in your own words. We\'ll take it from there.', 'NDIS and private clients welcome. ' + STOP] }
+            foot: ['An OT will text you by the next business day. ' + STOP] }
         ] },
       { clock: 'Same day', when: 'Same business day', title: 'A named person texts',
-        does: 'You text by hand. Say who you are and that you are a real person. If it came in after hours, text first thing next morning.',
+        does: 'You text by hand. Say who you are. One link: the form. If it came in after hours, text first thing next morning.',
         why: 'Speed still counts. But the first human touch is a text they can answer when they are ready.',
         msgs: [
           { id: 'l2', ch: 'sms', when: 'Same business day', name: 'Hello text',
-            text: 'Hi {first}, it\'s {me}, an OT at Estus Health. Thanks for reaching out. I\'m a real person, not a bot. Next step is our referral form, so you only tell your story once: {form} Or reply here if texting is easier. Reply STOP to opt out.',
+            text: 'Hi {first}, it\'s {me}, an OT at Estus Health. Next step is a 2 minute form, so you only tell your story once: {form} Reply STOP to opt out.',
             v: {
-              parent: { text: 'Hi {first}, it\'s {me}, an OT at Estus Health. Thanks for reaching out about your child. I\'m a real person, not a bot. Next step is our referral form, so you only tell the story once: {form} Or reply here if texting is easier. Reply STOP to opt out.' },
-              coord: { text: 'Hi {first}, {me} here, an OT at Estus Health. Thanks for the enquiry. To refer someone, the form is here: {form} It comes straight to our OTs. Happy to talk first if that\'s easier. Reply STOP to opt out.' }
+              coord: { text: 'Hi {first}, it\'s {me}, an OT at Estus Health. To refer someone, use this 2 minute form. It comes straight to our OTs: {form} Reply STOP to opt out.' }
             } }
         ] },
       { clock: 'Day 2', when: 'Day 2', title: 'Show the whole path',
@@ -380,35 +381,34 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
             subj: 'What happens after the form',
             body: ['Hi [FIRST NAME],',
               'Here is the whole path, so there are no surprises:',
-              '**1.** You fill in the referral form.\n**2.** You pick a time for a free 15 minute call with your OT.\n**3.** On the call you hear how we\'d help, who with, and what it costs.\n**4.** You choose: start, think it over, or leave it.',
-              'Sessions are by telehealth. You log on from home, and camera off is fine.'],
+              '**1.** You fill in the form. About 2 minutes.\n**2.** You pick a time for a free 15 minute call.\n**3.** You choose: start, think it over, or leave it.'],
             btn: { label: 'START THE FORM', href: '{form}' },
-            foot: ['Questions first? Hit reply. A person answers.', STOP] }
+            foot: [STOP] }
         ] },
       { clock: 'Day 3', when: 'Day 3', title: 'One easy question',
-        does: 'One text. A question they can answer in one word. A one-word reply restarts the conversation.',
+        does: 'One text, no link. One word to reply. If they reply HELP, ring or message them and fill in the form together.',
         why: 'Half the volume of the gym version, and almost no effort to answer.',
         msgs: [
           { id: 'l4', ch: 'sms', when: 'Day 3, if no form', name: 'Sticking point text',
-            text: 'Hi {first}, {me} from Estus. Quick one: is the form the sticking point? Reply HELP and I\'ll make it easier. Or reply LATER and I\'ll leave you be.',
-            v: { coord: { text: 'Hi {first}, {me} from Estus. Is there anything you need from us before you refer? Our fees, our service agreement, availability? Reply and I\'ll send it.' } } }
+            text: 'Hi {first}, {me} from Estus. Is the form the sticking point? Reply HELP and we\'ll fill it in together.',
+            v: { coord: { text: 'Hi {first}, {me} from Estus. Need our fees or service agreement before you refer? Reply YES and I\'ll send them.' } } }
         ] },
       { clock: 'Day 5', when: 'Day 5', title: 'Last automatic nudge',
         does: 'Third and last automatic email. It says it is the last one, and it is.',
         why: 'Telling people how many messages are left is the opposite of pressure. It is why they trust the next one.',
         msgs: [
           { id: 'l5', ch: 'email', auto: true, when: 'Day 5, if no form', name: 'Last nudge email',
-            subj: 'Still want to talk?',
-            body: ['Hi [FIRST NAME],', 'We haven\'t seen your form come through, so here is the link one last time.'],
+            subj: 'Last email from us',
+            body: ['Hi [FIRST NAME],', 'This is our last email. Here is the form one more time.'],
             btn: { label: 'START THE FORM', href: '{form}' },
-            foot: ['If the form is too much, reply to this email with a few lines and we\'ll go from there.', 'If now isn\'t the time, do nothing. We won\'t keep emailing.'] }
+            foot: ['If now isn\'t the time, do nothing. We won\'t keep emailing.'] }
         ] },
       { clock: 'Day 7', when: 'Day 7', title: 'Close the loop',
         does: 'Your last text. Polite, clear, final. Then move them to the long nurture list.',
         why: 'Ending clearly is respectful and easy to predict. It often prompts the reply.',
         msgs: [
           { id: 'l6', ch: 'sms', when: 'Day 7, if no reply', name: 'Close the loop text',
-            text: 'Hi {first}, {me} from Estus. I\'ll stop messaging now so I\'m not filling up your phone. If the time isn\'t right, that\'s fine. Reply any time, even months from now, and we\'ll pick it up.' }
+            text: 'Hi {first}, {me} from Estus. I\'ll stop texting now. Reply any time, even months from now, and we\'ll pick it up.' }
         ] },
       LONG('l')
     ],
@@ -420,22 +420,20 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
           { id: 'f1', ch: 'email', auto: true, when: 'On form submit', name: 'Welcome email',
             subj: 'Your referral is in. Pick a time to talk.',
             body: ['Hi [FIRST NAME],',
-              'Thanks for sending your referral. Your OT reads it before you talk, so you won\'t have to tell your story twice.',
-              'The next step is a free 15 minute call with the OT you\'d work with:',
-              '**Nik** for an assessment or a report, or for ongoing therapy.\n**Nam** for ongoing therapy.',
-              'Not sure which? Pick either. We\'ll point you the right way on the call.'],
+              'Your referral is in. Your OT reads it before you talk, so you won\'t have to tell your story twice.',
+              'One next step: pick a time for your free 15 minute call.'],
             btn: { label: 'PICK A TIME', href: '{book}' },
-            foot: ['The call is yours to steer. Camera off is fine. There\'s nothing to prep and nothing to sign.', 'Calls hard? Say so in the booking notes and we\'ll do it by chat or email.'] }
+            foot: ['Camera off is fine. Nothing to prep, nothing to sign.'] }
         ] },
       { clock: 'Same day', when: 'Same business day', title: 'A named person texts',
-        does: 'Read the referral first. Then text by hand, and say that you have read it.',
+        does: 'Read the referral first. Then text by hand, and say that you have read it. One link: the booking link.',
         why: '"I\'ve read your referral" is the proof that a person is on the other end.',
         msgs: [
           { id: 'f2', ch: 'sms', when: 'Same business day', name: 'Hello text',
-            text: 'Hi {first}, it\'s {me}, an OT at Estus Health. I\'ve read your referral. Want to talk it through? Free 15 min call, you pick the time: {book} Or reply here if texting is easier.',
+            text: 'Hi {first}, it\'s {me}, an OT at Estus Health. I\'ve read your referral. Pick a time for your free 15 min call: {book}',
             v: {
-              parent: { text: 'Hi {first}, it\'s {me}, an OT at Estus Health. I\'ve read your referral for {child}. Want to talk it through? Free 15 min call, you pick the time: {book} Or reply here if texting is easier.' },
-              coord: { text: 'Hi {first}, {me} from Estus Health, one of the OTs. Thanks for referring {child}. Pick a time for a 15 min call, with you or with {child}: {book} Or reply with a time that suits.' }
+              parent: { text: 'Hi {first}, it\'s {me}, an OT at Estus Health. I\'ve read your referral for {child}. Pick a time for your free 15 min call: {book}' },
+              coord: { text: 'Hi {first}, it\'s {me}, an OT at Estus Health. Thanks for referring {child}. Pick a time for a free 15 min call: {book}' }
             } }
         ] },
       { clock: 'Day 2', when: 'Day 2', title: 'Show the whole call',
@@ -447,35 +445,34 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
             body: ['Hi [FIRST NAME],',
               'Here is the whole call, start to finish:',
               '**1.** You tell your OT what\'s going on.\n**2.** They tell you how we\'d help, who with, and what it costs.\n**3.** You choose: start, think it over, or leave it.',
-              'That\'s it. 15 minutes, from your couch. Camera off is fine.'],
-            btn: { label: 'PICK A TIME', href: '{book}' },
-            foot: ['Want to see more first? ' + EXPECT, 'Rather have it in writing? Reply and we\'ll email our fees and how we work.'] }
+              '15 minutes, from your couch. Camera off is fine.'],
+            btn: { label: 'PICK A TIME', href: '{book}' } }
         ] },
       { clock: 'Day 3', when: 'Day 3', title: 'One easy question',
-        does: 'One text. A question they can answer in one word. A one-word reply restarts the conversation.',
+        does: 'One text, no link. One word to reply. If they reply CHAT, run the welcome call by text or email instead.',
         why: 'Half the volume of the gym version, and almost no effort to answer.',
         msgs: [
-          { id: 'f4', ch: 'sms', when: 'Day 3, if no booking', name: 'Call, chat or email text',
-            text: 'Hi {first}, {me} from Estus. Quick one: would a call, chat or email suit you best? Reply CALL, CHAT or EMAIL and I\'ll set it up.',
-            v: { coord: { text: 'Hi {first}, {me} from Estus. Would it help if I emailed our fees and service agreement first? Reply YES and I\'ll send them.' } } }
+          { id: 'f4', ch: 'sms', when: 'Day 3, if no booking', name: 'Sticking point text',
+            text: 'Hi {first}, {me} from Estus. Is a call the sticking point? Reply CHAT and we\'ll do it by message instead.',
+            v: { coord: { text: 'Hi {first}, {me} from Estus. Want our fees and service agreement by email first? Reply YES and I\'ll send them.' } } }
         ] },
       { clock: 'Day 5', when: 'Day 5', title: 'Last automatic nudge',
         does: 'Third and last automatic email. It says it is the last one, and it is.',
         why: 'Telling people how many messages are left is the opposite of pressure. It is why they trust the next one.',
         msgs: [
           { id: 'f5', ch: 'email', auto: true, when: 'Day 5, if no booking', name: 'Last nudge email',
-            subj: 'Still keen to talk?',
-            body: ['Hi [FIRST NAME],', 'No booking has come through yet, so here is the link one last time.'],
-            btn: { label: 'BOOK MY FREE CALL', href: '{book}' },
-            foot: ['If none of the times suit, reply with two that do and we\'ll make one work.', 'If now isn\'t the time, do nothing. Your referral stays on file and we won\'t keep emailing.'] }
+            subj: 'Last email from us',
+            body: ['Hi [FIRST NAME],', 'This is our last email. Here is the booking link one more time.'],
+            btn: { label: 'PICK A TIME', href: '{book}' },
+            foot: ['If now isn\'t the time, do nothing. Your referral stays on file.'] }
         ] },
       { clock: 'Day 7', when: 'Day 7', title: 'Close the loop',
         does: 'Your last text. Polite, clear, final. Then move them to the long nurture list.',
         why: 'Ending clearly is respectful and easy to predict. It often prompts the reply.',
         msgs: [
           { id: 'f6', ch: 'sms', when: 'Day 7, if no reply', name: 'Close the loop text',
-            text: 'Hi {first}, {me} from Estus. I\'ll stop messaging now so I\'m not filling up your phone. Your referral stays on file. Reply any time, even months from now, and we\'ll pick it up.',
-            v: { coord: { text: 'Hi {first}, {me} from Estus. I\'ll leave this with you. {child}\'s referral stays on file. If the timing changes, reply here and we\'ll pick it up.' } } }
+            text: 'Hi {first}, {me} from Estus. I\'ll stop texting now. Your referral stays on file. Reply any time and we\'ll pick it up.',
+            v: { coord: { text: 'Hi {first}, {me} from Estus. I\'ll leave this with you. {child}\'s referral stays on file. Reply any time and we\'ll pick it up.' } } }
         ] },
       LONG('f')
     ],
@@ -491,10 +488,10 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
               coord: { text: 'Hi {first}, it\'s {me} from Driving on the Spectrum. You asked about a driving assessment for {child}. Have you got two minutes now, or is there a better time?' }
             } },
           { id: 'd1b', ch: 'sms', brand: 'dots', only: ['adult', 'parent', 'coord'], when: 'Straight after', name: 'Three things text',
-            text: 'Hi {first}, {me} from Driving on the Spectrum. Got your enquiry about a driving assessment. To get moving I need 3 things:\n1. A GP referral\n2. Your licence status\n3. How it\'s funded (NDIS or private)\nCall or reply here, whichever is easier.',
+            text: 'Hi {first}, {me} from Driving on the Spectrum. Got your enquiry about a driving assessment. To get moving I need 3 things:\n1. A GP referral\n2. Your licence status\n3. How it\'s funded (NDIS or private)\nReply here with what you have.',
             v: {
-              parent: { text: 'Hi {first}, {me} from Driving on the Spectrum. Got your enquiry about a driving assessment for {child}. To get moving I need 3 things:\n1. A GP referral\n2. Their licence or permit status\n3. How it\'s funded (NDIS or private)\nCall or reply here, whichever is easier.' },
-              coord: { text: 'Hi {first}, {me} from Driving on the Spectrum. Thanks for the enquiry about a driving assessment for {child}. To book I need:\n1. A GP referral\n2. Licence or permit status\n3. Plan dates and how the plan is managed\nHappy to talk it through.' }
+              parent: { text: 'Hi {first}, {me} from Driving on the Spectrum. Got your enquiry about a driving assessment for {child}. To get moving I need 3 things:\n1. A GP referral\n2. Their licence or permit status\n3. How it\'s funded (NDIS or private)\nReply here with what you have.' },
+              coord: { text: 'Hi {first}, {me} from Driving on the Spectrum. Thanks for the enquiry about a driving assessment for {child}. To book I need:\n1. A GP referral\n2. Licence or permit status\n3. Plan dates and how the plan is managed\nReply here with what you have.' }
             } },
           { id: 'd1g', ch: 'email', brand: 'dots', only: ['gp'], when: 'Within one business day', name: 'Referral received email',
             subj: 'Referral received: [PATIENT INITIALS]',
@@ -523,20 +520,18 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
             body: ['Hi {first},',
               'Everything in one place:',
               '**To book, I need:** a GP referral, your licence status, and how it\'s funded.\n**Bring on the day:** your licence or permit, glasses if you wear them, a list of your medicines.\n**How long:** about 2.5 to 3 hours, with breaks.\n**Cost:** [FEE]',
-              'Once the GP referral is in, we lock in a date.'],
-            foot: ['Stuck on the GP part? Reply and I\'ll send a short letter you can hand your GP.'],
+              'One next step: reply to this email with the GP referral. Then we lock in a date.'],
             v: {
               parent: { subj: 'Driving assessment checklist for {child}',
                 body: ['Hi {first},',
                   'Everything in one place:',
                   '**To book, I need:** a GP referral, {child}\'s licence or permit status, and how it\'s funded.\n**Bring on the day:** the licence or permit, glasses if {child} wears them, a list of medicines.\n**How long:** about 2.5 to 3 hours, with breaks.\n**Cost:** [FEE]',
-                  'Once the GP referral is in, we lock in a date.'] },
+                  'One next step: reply to this email with the GP referral. Then we lock in a date.'] },
               coord: { subj: 'Driving assessment checklist for {child}',
                 body: ['Hi {first},',
                   'Everything in one place for {child}:',
                   '**To book, I need:** a GP referral, licence or permit status, the plan dates and how the plan is managed.\n**Bring on the day:** the licence or permit, glasses if worn, a list of medicines.\n**How long:** about 2.5 to 3 hours, with breaks.\n**Cost:** [FEE]',
-                  'Once the GP referral is in, we lock in a date.'],
-                foot: ['GP referral slow to come? Reply and I\'ll send a one-page letter for their GP.'] }
+                  'One next step: reply to this email with the GP referral. Then we lock in a date.'] }
             } },
           { id: 'd3g', ch: 'email', brand: 'dots', only: ['gp'], when: 'Only if something is missing', name: 'One detail needed email',
             subj: 'One detail needed: [PATIENT INITIALS]',
@@ -561,14 +556,14 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
               'You will have the one-page summary and the full report after the assessment.'] }
         ] },
       { clock: 'Day 4-7', when: 'Days 4 to 7', title: 'Close the loop',
-        does: 'Day 7: the last message for now. If they have told you a real deadline, work to it.',
+        does: 'Day 7: the last message for now. If they have told you a real deadline, like a Department of Transport due date, work to it.',
         why: 'A real deadline, from the client, is fine to act on. An invented one is not.',
         msgs: [
           { id: 'd5', ch: 'sms', brand: 'dots', only: ['adult', 'parent', 'coord'], when: 'Day 7, if no reply', name: 'Close the loop text',
-            text: 'Hi {first}, last message from me for now. When the referral is ready, send it through and we\'ll book you in. If the Department of Transport has given you a due date, tell me the date and I\'ll work to it. {me}, Driving on the Spectrum',
+            text: 'Hi {first}, last message from me for now. When the GP referral is ready, reply here and we\'ll book you in. {me}, Driving on the Spectrum',
             v: {
-              parent: { text: 'Hi {first}, last message from me for now. When the referral is ready, send it through and we\'ll book {child} in. If the Department of Transport has given a due date, tell me the date and I\'ll work to it. {me}, Driving on the Spectrum' },
-              coord: { text: 'Hi {first}, last message from me for now. When the referral is ready, send it through and we\'ll book {child} in. If the Department of Transport has given a due date, tell me the date and I\'ll work to it. {me}, Driving on the Spectrum' }
+              parent: { text: 'Hi {first}, last message from me for now. When the GP referral is ready, reply here and we\'ll book {child} in. {me}, Driving on the Spectrum' },
+              coord: { text: 'Hi {first}, last message from me for now. When the GP referral is ready, reply here and we\'ll book {child} in. {me}, Driving on the Spectrum' }
             } },
           { id: 'd5g', ch: 'email', brand: 'dots', only: ['gp'], when: 'With the report', name: 'Report cover email',
             subj: 'Driving assessment report: [PATIENT INITIALS]',
@@ -683,7 +678,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     ot: [
       ['Book within 72 hours', 'Keep slots open in the short-notice lead calendar.'],
       ['Confirm the same day', 'Email and text, by hand. Day, time, link, who they\'ll meet.'],
-      ['Send "what to expect"', 'The confirmation email links to it. It names the clinician, what you\'ll ask, how long, and that camera off is fine.'],
+      ['Say what to expect', 'The Day 2 email walks through the call. The confirmation says how long, that there is nothing to prep, and that camera off is fine.'],
       ['Say their time zone', 'We work Australia-wide. Put AWST and their local time in the message.'],
       ['Reminder the day before', 'Text, or email if that is what they chose.'],
       ['Reminder 1 hour before', 'Join link right in the message.'],
@@ -722,7 +717,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
   function setLens(l) {
     lens = l; store.set('nurture_lens', lens);
     paintSeg(); renderShow();
-    HubMsg.hideFields(lens === 'drive' ? ['form', 'book'] : []);
+    HubMsg.hideFields(lens === 'drive' ? ['book'] : []);
     if (lens === 'gym') renderTimeline();
     else HubMsg.setAudiences(AUDS[lens]);   /* fires onChange, which renders the timeline */
   }
@@ -809,9 +804,9 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
   }
 
   /* ---------- init ---------- */
-  HubMsg.init({ fields: ['first', 'child', 'me', 'form', 'book'], audiences: AUDS[lens === 'drive' ? 'drive' : 'ot'] });
+  HubMsg.init({ fields: ['first', 'child', 'me', 'book'], audiences: AUDS[lens === 'drive' ? 'drive' : 'ot'] });
   HubMsg.fillBar($('#fill'));
-  HubMsg.hideFields(lens === 'drive' ? ['form', 'book'] : []);
+  HubMsg.hideFields(lens === 'drive' ? ['book'] : []);
   HubMsg.onChange(renderTimeline);
   paintSeg(); renderTimeline(); renderShow(); calc(); renderQ();
   go((location.hash || '').slice(1));

@@ -457,146 +457,129 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
   filterObj();
 
   /* ---------- templates ----------
-     {first} {child} {me} {day} {time} {join} {book} {expect} {fee} fill from the bar.
-     [CAPS IN BRACKETS] is a blank to type by hand. It is flagged until it is gone. */
+     {first} {child} {me} {day} {time} {join} {book} fill from the bar. {agreement} and {fee} are fixed in msg.js.
+     [CAPS IN BRACKETS] is a blank to type by hand. It is flagged until it is gone.
+     One message, one job: one link or one reply word, never both. */
   var GROUPS = [
-    { title: 'Call booked', note: 'Send these by hand. The first two go out the same day they book.', items: [
+    { title: 'Call booked', note: 'Send these by hand. The first two go out the same day they book. The only link is the call link.', items: [
       { id: 'b1', ch: 'email', when: 'Same day they book', name: 'Booking confirmed email',
         subj: 'You\'re booked: {day}, {time}',
         body: ['Hi {first},',
-          'It\'s {me}, one of the OTs at Estus Health. You\'re booked in. I\'ve read your referral, so you won\'t have to tell the story twice.',
-          '**When:** {day} at {time}\n**How long:** 15 minutes\n**Where:** {join}\nOr I can ring the number you gave us. Just say.',
-          'There\'s nothing to prep. Camera off is fine. If talking is hard that day, we can type in the chat.'],
-        btn: { label: 'SEE WHAT TO EXPECT', href: '{expect}' },
-        foot: ['Need a new time, or would chat or email suit you better? Hit reply.'],
+          'It\'s {me}, one of the OTs at Estus Health. You\'re booked. I\'ve read your referral, so you won\'t have to tell the story twice.',
+          '**When:** {day} at {time}, for 15 minutes\n**Where:** {join}',
+          'Nothing to prep. Camera off is fine.'],
+        foot: ['Need a new time? Hit reply.'],
         why: 'It removes the two fears before a first call: telling the story again, and being on camera.',
         v: {
           parent: { body: ['Hi {first},',
-            'It\'s {me}, one of the OTs at Estus Health. You\'re booked in. I\'ve read your referral for {child}, so you won\'t have to start from the top.',
-            '**When:** {day} at {time}\n**How long:** 15 minutes\n**Where:** {join}\nOr I can ring the number you gave us. Just say.',
-            'There\'s nothing to prep. {child} can join, listen in off camera, or skip it. All three are fine.'] },
+            'It\'s {me}, one of the OTs at Estus Health. You\'re booked. I\'ve read your referral for {child}, so you won\'t have to start from the top.',
+            '**When:** {day} at {time}, for 15 minutes\n**Where:** {join}',
+            'Nothing to prep. {child} can join, listen in off camera, or skip it.'] },
           coord: { subj: 'Booked: {day}, {time}, about {child}',
             body: ['Hi {first},',
-              'It\'s {me}, an OT at Estus Health. Thanks for referring {child}. You\'re booked in and I\'ve read the referral.',
-              '**When:** {day} at {time}\n**How long:** 15 minutes\n**Where:** {join}',
-              'Two things help if you have them handy: the plan dates, and how the plan is managed. {child} is welcome to join. Camera off is fine.'],
-            foot: ['Need a new time? Hit reply.'] }
+              'It\'s {me}, an OT at Estus Health. Thanks for referring {child}. You\'re booked and I\'ve read the referral.',
+              '**When:** {day} at {time}, for 15 minutes\n**Where:** {join}',
+              'If you have them handy, bring the plan dates and how the plan is managed.'] }
         } },
       { id: 'b2', ch: 'sms', when: 'Same day they book', name: 'Booking confirmed text',
-        text: 'Hi {first}, it\'s {me} from Estus Health. You\'re booked: {day} at {time}. Link: {join} Camera off is fine. Reply here to change it.',
+        text: 'Hi {first}, it\'s {me} from Estus Health. You\'re booked: {day} at {time}. Join here: {join}',
         v: {
-          parent: { text: 'Hi {first}, it\'s {me} from Estus Health. You\'re booked: {day} at {time}. Link: {join} {child} can join or skip it. Reply here to change it.' },
-          coord: { text: 'Hi {first}, {me} from Estus Health. Booked for {day} at {time} about {child}: {join} Reply here to change it.' }
+          coord: { text: 'Hi {first}, it\'s {me} from Estus Health. Booked for {day} at {time} about {child}. Join here: {join}' }
         } },
       { id: 'b3', ch: 'sms', when: 'Day before', name: 'Reminder text',
-        text: 'Hi {first}, {me} from Estus. We talk tomorrow at {time}, 15 min: {join} Nothing to prep. Reply here if you need to move it.' },
+        text: 'Hi {first}, {me} from Estus. We talk tomorrow at {time}: {join} Need to move it? Reply here.' },
       { id: 'b4', ch: 'email', when: 'Day before (optional)', name: 'Reminder email',
         subj: 'Tomorrow at {time}: your free call',
         body: ['Hi {first},',
-          'We talk tomorrow, {day} at {time}, for 15 minutes.',
-          'Here\'s the whole call. You tell me what\'s going on and what you\'d like to change. I tell you how we work, what it costs and how funding fits. You ask anything you like. Then you choose what happens next.'],
+          'We talk tomorrow, {day} at {time}, for 15 minutes. Nothing to prep.'],
         btn: { label: 'JOIN THE CALL', href: '{join}' },
-        foot: ['Can\'t make it? Reply and we\'ll find another time. No stress.'],
+        foot: ['Need to move it? Hit reply.'],
         v: {
-          parent: { body: ['Hi {first},',
-            'We talk tomorrow, {day} at {time}, for 15 minutes.',
-            'Here\'s the whole call. You tell me what\'s going on for {child} and what you\'d like to change at home or school. I tell you how we work, what it costs and how funding fits. You ask anything you like. Then you choose what happens next.'] },
-          coord: { subj: 'Tomorrow at {time}: call about {child}',
-            body: ['Hi {first},',
-              'We talk tomorrow, {day} at {time}, for 15 minutes.',
-              'We\'ll cover {child}\'s goals, the plan, and what support would help. I\'ll run through how we work, our fees and how we invoice.'] }
+          coord: { subj: 'Tomorrow at {time}: call about {child}' }
         } },
       { id: 'b5', ch: 'sms', when: '1 hour before', name: 'On the day text',
-        text: 'Hi {first}, {me} from Estus here. See you at {time} for our 15 min chat: {join} Camera optional.' },
+        text: 'Hi {first}, {me} from Estus. See you at {time}: {join}' },
       { id: 'b6', ch: 'sms', when: 'If you are running late', name: 'Running late text',
-        text: 'Hi {first}, {me} from Estus. I\'m running about [X] minutes late. Sorry. I\'ll join at [NEW TIME]. If that doesn\'t suit, reply and we\'ll pick a new time.',
+        text: 'Hi {first}, {me} from Estus. Sorry, I\'m running [X] minutes late. I\'ll join at [NEW TIME].',
         why: 'A late start with no word reads as a no-show from our side. One text keeps the trust.' }
     ] },
-    { title: 'They missed the call', note: 'Text within the hour. Warm, no guilt. Three touches, then stop.', items: [
+    { title: 'They missed the call', note: 'Text within the hour. Warm, no guilt. Three touches, then stop. The only link is the booking link.', items: [
       { id: 'c0', ch: 'say', tag: 'Voicemail', when: 'Only if the call was by phone', name: 'Voicemail script',
-        text: 'Hi {first}, it\'s {me} from Estus Health. We were booked to talk today. No problem at all. I\'ll text you a link so you can pick a new time. Talk soon.' },
+        text: 'Hi {first}, it\'s {me} from Estus Health. We were booked to talk today. No problem at all. I\'ll text you a link to pick a new time.' },
       { id: 'c1', ch: 'sms', when: 'Within the hour', name: 'Missed call text',
-        text: 'Hi {first}, {me} from Estus. Sorry we missed each other today. No problem at all. Want another time? {book} Or reply here if texting is easier.' },
+        text: 'Hi {first}, {me} from Estus. Sorry we missed each other today. No problem at all. Pick a new time here: {book}' },
       { id: 'c2', ch: 'email', when: 'Same day', name: 'Missed call email',
         subj: 'Sorry we missed you today',
         body: ['Hi {first},',
-          'We were booked to talk today and I didn\'t see you come through. That\'s fine. Life happens.',
-          'If you\'d still like to talk, pick a new time below. If a call feels like a lot right now, reply and we can start by email.'],
+          'We were booked to talk today and missed each other. That\'s fine. Life happens.',
+          'Pick a new time below.'],
         btn: { label: 'PICK A NEW TIME', href: '{book}' },
         foot: ['If now isn\'t the time, that\'s okay too. Your referral stays on file.'] },
       { id: 'c3', ch: 'sms', when: '3 days later, if no reply', name: 'Close the loop text',
-        text: 'Hi {first}, {me} from Estus. I\'ll leave it with you so I\'m not filling up your phone. Your referral stays on file. Reply any time and we\'ll pick it up.',
+        text: 'Hi {first}, {me} from Estus. I\'ll leave it with you. Your referral stays on file. Reply any time and we\'ll pick it up.',
         why: 'A clear last message is kind and easy to predict. It often gets the reply.' }
     ] },
-    { title: 'After the call: they said yes', note: 'Send the same day as the call.', items: [
+    { title: 'After the call: they said yes', note: 'Send the same day as the call. One step: sign the service agreement.', items: [
       { id: 'd1', ch: 'email', when: 'Same day', name: 'Ready to start email',
-        subj: 'Next steps: your first session',
+        subj: 'One step left: your service agreement',
         body: ['Hi {first},',
-          'Good to talk today. Three steps and you\'re in:',
-          '**1.** Sign the service agreement below. It takes about 5 minutes.\n**2.** Your first session is [FIRST SESSION DAY] at [FIRST SESSION TIME].\n**3.** I\'ll send a reminder the day before.',
-          '**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED / PRIVATE].'],
-        btn: { label: 'SIGN THE AGREEMENT', href: '[SERVICE AGREEMENT LINK]' },
-        foot: ['Questions before then? Hit reply.'],
+          'Good to talk today. One step and you\'re in: sign the service agreement below. It takes about 5 minutes.',
+          '**First session:** [FIRST SESSION DAY] at [FIRST SESSION TIME]\n**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED / PRIVATE]'],
+        btn: { label: 'SIGN THE AGREEMENT', href: '{agreement}' },
         v: {
           parent: { body: ['Hi {first},',
-            'Good to talk today. Three steps and {child} is in:',
-            '**1.** Sign the service agreement below. It takes about 5 minutes.\n**2.** {child}\'s first session is [FIRST SESSION DAY] at [FIRST SESSION TIME].\n**3.** I\'ll send a reminder the day before.',
-            '**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED / PRIVATE].',
-            '{child} doesn\'t need to do anything before then.'] },
-          coord: { subj: 'Next steps for {child}',
+            'Good to talk today. One step and {child} is in: sign the service agreement below. It takes about 5 minutes.',
+            '**{child}\'s first session:** [FIRST SESSION DAY] at [FIRST SESSION TIME]\n**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED / PRIVATE]'] },
+          coord: { subj: 'One step left for {child}: the service agreement',
             body: ['Hi {first},',
-              'Thanks for today. To get {child} started:',
-              '**1.** The service agreement is below, for {child} or their nominee to sign.\n**2.** First session: [FIRST SESSION DAY] at [FIRST SESSION TIME].\n**3.** I\'ll send {child} a reminder the day before.',
-              '**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED]. If it\'s plan-managed, send me the plan manager\'s details and we\'ll invoice them direct.'],
-            foot: ['Anything you need for your file, hit reply.'] }
+              'Thanks for today. One step to get {child} started: the service agreement below, for {child} or their nominee to sign.',
+              '**First session:** [FIRST SESSION DAY] at [FIRST SESSION TIME]\n**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED]'] }
         } },
       { id: 'd2', ch: 'sms', when: 'Same day', name: 'Ready to start text',
-        text: 'Hi {first}, good to talk today. I\'ve emailed the service agreement. Once it\'s signed, you\'re set for [FIRST SESSION DAY] at [FIRST SESSION TIME]. {me}, Estus',
-        v: { coord: { text: 'Hi {first}, thanks for today. I\'ve emailed the service agreement for {child}. Once it\'s signed, the first session is [FIRST SESSION DAY] at [FIRST SESSION TIME]. {me}, Estus' } } },
+        text: 'Hi {first}, {me} from Estus. Good to talk today. One step left, sign the service agreement: {agreement} Then you\'re set for [FIRST SESSION DAY] at [FIRST SESSION TIME].',
+        v: { coord: { text: 'Hi {first}, {me} from Estus. Thanks for today. One step left for {child}, the service agreement: {agreement} First session is [FIRST SESSION DAY] at [FIRST SESSION TIME].' } } },
       { id: 'd6', ch: 'email', only: ['adult', 'parent'], when: 'Only with the client\'s consent', name: 'Referrer update email',
         subj: 'Update on your referral: [CLIENT INITIALS]',
         body: ['Hi [REFERRER NAME],',
           'Thanks for sending [CLIENT INITIALS] our way. With their consent, a quick update: we\'ve had our first call and [THEY START ON DATE / THEY ARE TAKING TIME TO DECIDE].',
-          'I\'ll keep you posted at the points they\'ve agreed to. If you need anything for your file, reply and I\'ll send it.'],
+          'Nothing you need to do. I\'ll keep you posted at the points they\'ve agreed to.'],
         why: 'Referrers send more to people who report back. Initials only in the subject line.' }
     ] },
-    { title: 'After the call: they want to think', note: 'One recap, one check-in, then leave it with them.', items: [
+    { title: 'After the call: they want to think', note: 'One recap, one check-in, then leave it with them. One reply word: READY.', items: [
       { id: 'd3', ch: 'email', when: 'Same day', name: 'Thinking it over email',
         subj: 'No rush: everything from today',
         body: ['Hi {first},',
-          'Thanks for the chat today. Take all the time you need. Here\'s the lot in one place, so you don\'t have to hold it in your head:',
+          'Thanks for the chat today. Take all the time you need. Here\'s the lot in one place:',
           '**What you want to change:** [IN THEIR WORDS]\n**How we\'d start:** [ONGOING OT / SMALL HINGES / ASSESSMENT]\n**Who you\'d see:** {me}\n**Cost:** {fee} per hour, [FUNDING]',
-          'When you\'re ready, reply with the word READY and I\'ll send the next steps.'],
-        foot: ['If you decide it\'s not for you, that\'s fine too. No need to explain.'],
+          'When you\'re ready, reply with the word READY and I\'ll send the next step.'],
         why: 'Their own words, written down. The next step is one word.',
         v: {
           parent: { body: ['Hi {first},',
-            'Thanks for the chat today. Take all the time you need. Here\'s the lot in one place, so you don\'t have to hold it in your head:',
+            'Thanks for the chat today. Take all the time you need. Here\'s the lot in one place:',
             '**What you want to change for {child}:** [IN THEIR WORDS]\n**How we\'d start:** [ONGOING OT / SMALL HINGES / ASSESSMENT]\n**Who {child} would see:** {me}\n**Cost:** {fee} per hour, [FUNDING]',
-            'When you\'re ready, reply with the word READY and I\'ll send the next steps.'] },
+            'When you\'re ready, reply with the word READY and I\'ll send the next step.'] },
           coord: { subj: 'Recap: our call about {child}',
             body: ['Hi {first},',
               'Thanks for today. Here\'s the recap for your file:',
               '**What {child} wants to change:** [IN THEIR WORDS]\n**How we\'d start:** [ONGOING OT / SMALL HINGES / ASSESSMENT]\n**Who {child} would see:** {me}\n**Cost:** {fee} per hour, [FUNDING]',
-              'When {child} is ready, reply to this email and I\'ll send the service agreement.'],
-            foot: ['If it isn\'t the right fit, that\'s fine. No need to explain.'] }
+              'When {child} is ready, reply with the word READY and I\'ll send the service agreement.'] }
         } },
       { id: 'd4', ch: 'sms', when: '3 days later, if no reply', name: 'Gentle check-in text',
-        text: 'Hi {first}, {me} from Estus. Checking in once, no pressure. Any questions I can answer? Reply READY whenever you\'d like to start.',
+        text: 'Hi {first}, {me} from Estus. Checking in once, no pressure. Reply READY whenever you\'d like to start.',
         why: 'Once only. After this, the next move is theirs.' }
     ] },
-    { title: 'After the call: we are not the right fit', note: 'Say it on the call first. Then send this the same day.', items: [
+    { title: 'After the call: we are not the right fit', note: 'Say it on the call first. Then send this the same day. Nothing to click.', items: [
       { id: 'd5', ch: 'email', when: 'Same day', name: 'Referral on email',
         subj: 'Some options that may suit you better',
         body: ['Hi {first},',
           'Thanks for talking with me today. From what you shared, I think [OTHER SERVICE OR PROVIDER] would suit you better right now, because [REASON].',
           'Here\'s where I\'d start: [OPTION 1], [OPTION 2].',
-          'If things change, you\'re welcome back any time. Your referral stays on file.'],
+          'If things change, you\'re welcome back any time.'],
         v: { coord: { subj: 'Options that may suit {child} better',
           body: ['Hi {first},',
             'Thanks for talking with me today. From what you shared, I think [OTHER SERVICE OR PROVIDER] would suit {child} better right now, because [REASON].',
             'Here\'s where I\'d start: [OPTION 1], [OPTION 2].',
-            'If things change, send them back our way any time. The referral stays on file.'] } } }
+            'If things change, send them back our way any time.'] } } }
     ] }
   ];
 
