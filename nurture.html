@@ -111,6 +111,8 @@ h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
 .ctls{display:flex;flex-wrap:wrap;gap:16px 28px}
 .note{border-left:5px solid var(--teal);background:var(--sunk);padding:10px 14px;max-width:none}
 .note.warn{border-left-color:var(--warn);background:var(--warn-t)}
+.note.autob{border:2px solid var(--warn);border-left-width:8px;background:var(--warn-t);font-weight:600}
+.note.autob b{text-transform:uppercase;letter-spacing:.04em}
 .note b{font-weight:700}
 
 .tl{display:flex;flex-direction:column}
@@ -213,13 +215,13 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     <div class="tblwrap"><table class="stages">
       <thead><tr><th scope="col">Stage</th><th scope="col">One next step</th><th scope="col">What goes out</th><th scope="col">Who sends it</th></tr></thead>
       <tbody>
-        <tr><th scope="row">1. Lead in</th><td>Referral form</td><td>Three emails, three texts, over seven days</td><td>You, by hand. All six.</td></tr>
-        <tr><th scope="row">2. Form in</th><td>Book the 15 minute call</td><td>One automatic welcome email, then two emails and three texts, over seven days</td><td>PracSuite sends the welcome email. You send the other five by hand.</td></tr>
+        <tr><th scope="row">1. Lead in</th><td>Referral form</td><td>Three emails, three texts, over seven days</td><td>You, by hand. All six. The moment the form comes in, PracSuite emails the booking link on its own.</td></tr>
+        <tr><th scope="row">2. Form in</th><td>Book the 15 minute call</td><td>One automatic welcome email, then two emails and three texts, over seven days</td><td>PracSuite has already sent the Welcome email. Never send that one. You send the other five by hand.</td></tr>
         <tr><th scope="row">3. Call booked</th><td>Turn up</td><td>Confirm, remind, on the day</td><td>You. See the Welcome Call page.</td></tr>
         <tr><th scope="row">4. Call done</th><td>Sign, think, or refer on</td><td>Same-day follow-up</td><td>You. See the Welcome Call page.</td></tr>
       </tbody>
     </table></div>
-    <p class="muted small">One message is automatic: the welcome email PracSuite sends when a referral form comes in. Every other email and text on this page is copied and sent by a clinician.</p>
+    <p class="muted small">PracSuite sends one email on its own: the Welcome email, the moment a referral form comes in. It carries the booking link. Never send that one yourself. Every other email and text is yours to send.</p>
 
     <div><span class="eyebrow">The four pillars</span><h2>What Hormozi measures, and what we swap</h2></div>
     <div class="pillars">
@@ -254,6 +256,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
         </div>
       </div>
     </div>
+    <p class="note autob" id="autoNote"><b>One email is automatic.</b> PracSuite sends one email on its own: the Welcome email, the moment a referral form comes in. It carries the booking link. Never send that one yourself. Every other email and text is yours to send.</p>
     <p class="note" id="lensNote"></p>
     <p class="note warn" id="setupNote" hidden></p>
     <div class="tblwrap" id="sendList"></div>
@@ -408,10 +411,10 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     ],
     'ot-form': [
       { clock: 'T+0:00', when: 'On form submit', title: 'PracSuite replies',
-        does: 'The only automatic message. PracSuite sends it the moment the form comes in. You do nothing. This is the first time they see the booking link.',
+        does: 'PracSuite sends this the moment the form comes in. Do not send it yourself. By the time you text, they already have the booking link.',
         why: 'The form was the hard part and they have done it. The only step left is 15 minutes.',
         msgs: [
-          { id: 'f1', ch: 'email', auto: true, autoLabel: 'Automatic. Lives in PracSuite.', when: 'On form submit', name: 'Welcome email',
+          { id: 'f1', ch: 'email', auto: true, autoLabel: 'Automatic. PracSuite sends this.', autoNote: 'PracSuite sends it on its own the moment the referral form comes in. If you send it too, they get it twice. The copy button is only for setting it up in PracSuite.', when: 'On form submit', name: 'Welcome email',
             subj: 'Your referral is in. Pick a time to talk.',
             body: ['Hi [FIRST NAME],',
               'Your referral is in. Your OT reads it before you talk, so you won\'t have to tell your story twice.',
@@ -420,7 +423,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
             foot: ['Camera off is fine. Nothing to prep, nothing to sign.'] }
         ] },
       { clock: 'Same day', when: 'Same business day', title: 'A named person texts',
-        does: 'Read the referral first. Then text by hand, and say that you have read it. One link: the booking link.',
+        does: 'Your first job once the form is in. PracSuite has already emailed them. Read the referral, then text by hand and say that you have read it. One link: the booking link.',
         why: '"I\'ve read your referral" is the proof that a person is on the other end.',
         msgs: [
           { id: 'f2', ch: 'sms', when: 'Same business day', name: 'Hello text',
@@ -618,8 +621,8 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     gym: '<b>The original.</b> Fast, loud, high volume. Read it to learn the bones. Don\'t send it.'
   };
   var SETUP = {
-    'ot-lead': 'Nothing here is automatic. Copy each email and each text below and send it by hand.',
-    'ot-form': 'One email is automatic: the Welcome email. PracSuite sends it when the form comes in. It lives in PracSuite under Settings, Forms, Templates, Referral, Form Automations. Everything after it you copy and send by hand.'
+    'ot-lead': 'No form yet, so PracSuite has sent nothing. Every email and text in this list is yours to send. The moment they submit the form, PracSuite emails them the booking link on its own. Stop this list and switch to "Form in, no booking yet".',
+    'ot-form': 'The form is in, so PracSuite has already emailed them the Welcome email with the booking link. Do not send it again. Start at the Hello text. Everything from there you copy and send by hand.'
   };
   var AUDS = {
     ot: [{ id: 'adult', label: 'Adult client' }, { id: 'parent', label: 'Parent or carer' }, { id: 'coord', label: 'Support coordinator' }],
@@ -639,6 +642,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     sn.hidden = !SETUP[k]; sn.textContent = SETUP[k] || '';
     $('#trackCtl').hidden = lens !== 'ot';
     $('#fill').hidden = lens === 'gym';
+    $('#autoNote').hidden = lens !== 'ot';
     var sl = $('#sendList');
     sl.hidden = lens === 'gym';
     if (lens !== 'gym') {
@@ -648,9 +652,10 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
           if (!HubMsg.matches(m, '')) return;
           var kind = m.ch === 'email' ? 'Email' : m.ch === 'sms' ? 'Text' : 'Call script';
           rows += '<tr><th scope="row">' + esc(m.when || st.when) + '</th><td>' + kind + '</td><td>' + esc(m.name) + '</td><td>' +
-            (m.auto ? '<b>PracSuite. Automatic.</b>' : 'You, by hand') + '</td></tr>';
+            (m.auto ? '<b>PracSuite sends it. Do not send it yourself.</b>' : 'You, by hand') + '</td></tr>';
         });
       });
+      if (k === 'ot-lead') rows += '<tr><th scope="row">The moment the form comes in</th><td>Email</td><td>Welcome email (booking link)</td><td><b>PracSuite sends it. Do not send it yourself.</b> Then switch to "Form in, no booking yet".</td></tr>';
       sl.innerHTML = '<table class="stages"><thead><tr><th scope="col">When</th><th scope="col">Type</th><th scope="col">Copy this one</th><th scope="col">Who sends it</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
     $('#timeline').innerHTML = SEQ[k].map(function (st) {
@@ -669,7 +674,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     }).join('');
     var after = '';
     if (k === 'ot-form') after = '<div class="hand"><p><b>Booked?</b> Switch to the Welcome Call page for the confirm, reminder and follow-up messages.</p><a href="welcome.html#templates">Open the templates</a></div>';
-    if (k === 'ot-lead') after = '<div class="hand"><p><b>Form in?</b> Switch to "Form in, no booking yet" above. The booking link goes out now.</p></div>';
+    if (k === 'ot-lead') after = '<div class="hand"><p><b>Form in?</b> PracSuite has already emailed them the booking link. Do not send it again. Switch to "Form in, no booking yet" above and start at the Hello text.</p></div>';
     if (k === 'drive' && aud === 'gp') after = '<div class="hand"><p><b>The long game with GPs</b> lives on its own page: check-ins, lunch and learns, practice managers.</p><a href="gp.html">Open GP Referral Pathways</a></div>';
     $('#after').innerHTML = after;
   }
@@ -768,6 +773,9 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     { q: 'A new enquiry lands at 9:12 pm from a Meta ad. No referral form yet. What happens?',
       o: ['Call first thing tomorrow at 8 am', 'Email and text the form link first thing next morning', 'Text them the booking link tonight', 'Double dial now, it\'s only 9 pm'], a: 1,
       f: 'No late night texts and no surprise calls. A named person follows up early, by email and text. No booking link yet: form first.' },
+    { q: 'A referral form just came in. Which email do you send?',
+      o: ['The Welcome email with the booking link', 'None. PracSuite has already sent the Welcome email. You send the Hello text.', 'The First reply email with the form link', 'The Last nudge email'], a: 1,
+      f: 'PracSuite sends the Welcome email on its own the moment the form comes in. If you send it too, they get it twice. Your first job is the Hello text.' },
     { q: 'The referral form is in. Which link goes in your first text?',
       o: ['The referral form again', 'The booking page for the 15 minute call', 'The service agreement', 'No link, just say hi'], a: 1,
       f: 'Form in means the next step is the call. One message, one next step.' },

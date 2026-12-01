@@ -280,6 +280,7 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
     <span class="eyebrow">Fill once, copy, send</span>
     <h2 id="tpl-h">Email and text templates</h2>
     <p class="lede">Everything from the booking to the day after the call. Emails: paste into the normal Message box in PracSuite (not the &lt;/&gt; button), then paste the subject. Texts: you send these by hand from your phone. PracSuite can't send them for you.</p>
+    <p class="lede" style="border:2px solid var(--warn);border-left-width:8px;background:var(--warn-t);padding:12px 14px;font-weight:600;color:var(--fg)"><b style="text-transform:uppercase;letter-spacing:.04em">Already sent, not by you.</b> PracSuite emailed the Welcome email with the booking link the moment the referral form came in. Google emailed the time and the video link when they booked. Never send either yourself. Every message on this page is yours to send.</p>
     <div class="hand">
       <p><b>No booking yet?</b> The messages that get the form done and the call booked live on the Nurture page.</p>
       <a href="nurture.html#sequence">Open the nurture sequence</a>
@@ -461,7 +462,7 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
      [CAPS IN BRACKETS] is a blank to type by hand. It is flagged until it is gone.
      One message, one job: one link or one reply word, never both. */
   var GROUPS = [
-    { title: 'Call booked', note: 'Send these by hand. The first two go out the same day they book. The only link is the call link.', items: [
+    { title: 'Call booked', note: 'Send these by hand. The first two go out the same day they book. Google has already emailed the time and video link, so yours is the personal one. The only link is the call link.', items: [
       { id: 'b1', ch: 'email', when: 'Same day they book', name: 'Booking confirmed email',
         subj: 'You\'re booked: {day}, {time}',
         body: ['Hi {first},',

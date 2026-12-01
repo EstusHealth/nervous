@@ -169,9 +169,12 @@
     REG[it.id] = it;
     var head = '<div class="hm-bar"><div class="hm-meta"><span class="hm-tag ' + it.ch + '">' + (it.tag || KIND[it.ch]) + '</span>' +
       '<span class="hm-when">' + esc(it.when || '') + '</span>' +
-      (it.auto ? '<span class="hm-auto">' + esc(it.autoLabel || 'Automatic, set once') + '</span>' : '') +
+      (it.auto ? '<span class="hm-auto">' + esc(it.autoLabel || 'PracSuite sends this') + '</span>' : '') +
       '<b>' + esc(it.name) + '</b></div>' +
-      '<button type="button" class="hm-copy" data-id="' + it.id + '">Copy ' + (it.ch === 'email' ? 'email' : it.ch === 'sms' ? 'text' : 'script') + '</button></div>';
+      '<button type="button" class="hm-copy' + (it.auto ? ' hm-setup' : '') + '" data-id="' + it.id + '">' +
+      (it.auto ? 'Copy for PracSuite setup' : 'Copy ' + (it.ch === 'email' ? 'email' : it.ch === 'sms' ? 'text' : 'script')) + '</button></div>';
+    if (it.auto) head += '<p class="hm-nosend"><b>Do not send this one.</b> ' +
+      esc(it.autoNote || 'PracSuite sends it on its own. The copy button is only for setting it up in PracSuite.') + '</p>';
     var mid = '';
     if (it.ch === 'email') {
       mid = '<div class="hm-subj"><span class="hm-l">Subject</span><span class="hm-subj-t">' + seg(it.subj, it, 'prev') + '</span>' +
@@ -185,7 +188,7 @@
         (it.ch === 'sms' ? '<div class="hm-count">' + smsCount(txt) + '</div>' : '');
     }
     var why = it.why ? '<p class="hm-why"><b>Why it works.</b> ' + esc(it.why) + '</p>' : '';
-    return '<article class="hm-card" data-card="' + it.id + '">' + head + mid + why + '</article>';
+    return '<article class="hm-card' + (it.auto ? ' hm-isauto' : '') + '" data-card="' + it.id + '">' + head + mid + why + '</article>';
   }
   function matches(it0, term) {
     var it = resolve(it0);
@@ -353,6 +356,9 @@
     '.hm-auto{font:700 11px/1.5 var(--cond);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid currentColor;padding:0 7px;color:var(--muted)}' +
     '.hm-copy{font:500 16px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:8px 16px;background:#2CA5B8;color:#090909;border:2px solid var(--edge);cursor:pointer}' +
     '.hm-copy:hover{background:#4CC3D4}' +
+    '.hm-copy.hm-setup,.hm-copy.hm-setup:hover{background:none;color:var(--fg);font-size:14px}' +
+    '.hm-isauto{border-style:dashed;border-color:var(--warn)}' +
+    '.hm-nosend{margin:0;padding:10px 12px;background:var(--warn-t);color:var(--warn);font-size:15px}.hm-nosend b{text-transform:uppercase;letter-spacing:.04em}' +
     '.hm-subj{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px;background:var(--sunk);padding:8px 12px}' +
     '.hm-subj-t{font-weight:600;min-width:0;overflow-wrap:anywhere}' +
     '.hm-mini{font:700 12px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--edge);background:none;color:var(--fg);padding:6px 10px;min-height:32px;cursor:pointer}' +
