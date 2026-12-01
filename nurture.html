@@ -95,6 +95,7 @@ h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
 .stages tbody tr:last-child td,.stages tbody tr:last-child th{border-bottom:0}
 .stages tbody th{font:600 17px/1.2 var(--display);text-transform:uppercase;white-space:nowrap}
 .tblwrap{overflow-x:auto}
+#sendList{margin:0 0 18px;border:2px solid var(--edge);background:var(--surface)}#sendList table{width:100%;border-collapse:collapse}
 
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));border:2px solid var(--edge);background:var(--surface)}
 .pillar{padding:16px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
@@ -204,7 +205,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
   <section class="view" id="v-learn">
     <div class="big">
       <div class="num">5 min</div>
-      <div><h3>Speed to lead</h3><p class="muted">The core rule. The first reply lands inside five minutes, and the lead is warmest the moment they hit submit. For us, an email does that on its own. Your text follows the same business day.</p></div>
+      <div><h3>Speed to lead</h3><p class="muted">The core rule. The first reply lands inside five minutes, and the lead is warmest the moment they hit submit. For us, PracSuite replies to every referral form on its own. Every other email and text is sent by hand, the same business day.</p></div>
     </div>
 
     <div><span class="eyebrow">Our rule</span><h2>Form first, then the call</h2></div>
@@ -212,18 +213,18 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     <div class="tblwrap"><table class="stages">
       <thead><tr><th scope="col">Stage</th><th scope="col">One next step</th><th scope="col">What goes out</th><th scope="col">Who sends it</th></tr></thead>
       <tbody>
-        <tr><th scope="row">1. Lead in</th><td>Referral form</td><td>Three emails, three texts, over seven days</td><td>Emails go on their own. You text by hand.</td></tr>
-        <tr><th scope="row">2. Form in</th><td>Book the 15 minute call</td><td>Three emails, three texts, over seven days</td><td>Emails go on their own. You text by hand.</td></tr>
+        <tr><th scope="row">1. Lead in</th><td>Referral form</td><td>Three emails, three texts, over seven days</td><td>You, by hand. All six.</td></tr>
+        <tr><th scope="row">2. Form in</th><td>Book the 15 minute call</td><td>One automatic welcome email, then two emails and three texts, over seven days</td><td>PracSuite sends the welcome email. You send the other five by hand.</td></tr>
         <tr><th scope="row">3. Call booked</th><td>Turn up</td><td>Confirm, remind, on the day</td><td>You. See the Welcome Call page.</td></tr>
         <tr><th scope="row">4. Call done</th><td>Sign, think, or refer on</td><td>Same-day follow-up</td><td>You. See the Welcome Call page.</td></tr>
       </tbody>
     </table></div>
-    <p class="muted small">PracSuite can't send texts for you. Every text on this page is typed or pasted by a clinician.</p>
+    <p class="muted small">One message is automatic: the welcome email PracSuite sends when a referral form comes in. Every other email and text on this page is copied and sent by a clinician.</p>
 
     <div><span class="eyebrow">The four pillars</span><h2>What Hormozi measures, and what we swap</h2></div>
     <div class="pillars">
       <div class="pillar"><span class="n">Pillar 1</span><h3>Availability</h3><p>Have open slots soon. Book the first appointment within 72 hours.</p><p class="swap"><b>For us:</b> keep short-notice slots open in the lead calendar, so a welcome call can happen this week.</p></div>
-      <div class="pillar"><span class="n">Pillar 2</span><h3>Speed</h3><p>First contact in under 5 minutes. Every hour of delay costs bookings.</p><p class="swap"><b>For us:</b> the email goes out on its own. Your text follows the same business day, or first thing next morning.</p></div>
+      <div class="pillar"><span class="n">Pillar 2</span><h3>Speed</h3><p>First contact in under 5 minutes. Every hour of delay costs bookings.</p><p class="swap"><b>For us:</b> PracSuite replies to the referral form on its own. Every other email and text is yours, the same business day or first thing next morning.</p></div>
       <div class="pillar"><span class="n">Pillar 3</span><h3>Personalisation</h3><p>Their name, their goal, their preferred channel. Feels like a person, not a machine.</p><p class="swap"><b>For us:</b> read the referral before you text, and say so. Ask how they like to talk. Many neurodivergent adults dread surprise calls.</p></div>
       <div class="pillar"><span class="n">Pillar 4</span><h3>Volume</h3><p>Many touches. Gyms make up to 10 calls plus texts in week one.</p><p class="swap"><b>For us:</b> three emails and three texts in week one. Then we say we are stopping, and we stop.</p></div>
     </div>
@@ -232,7 +233,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     <div class="pillars">
       <div class="pillar"><span class="n">Minute 0 to day 1</span><h3>Strike</h3><p>Fast first contact, then a named person, on a channel they can answer in their own time.</p></div>
       <div class="pillar"><span class="n">Day 2 to day 7</span><h3>Persist</h3><p>Each touch gives something: the path, an easy question, a way out. Day 7 closes the loop politely.</p></div>
-      <div class="pillar"><span class="n">Week 2 onward</span><h3>Long nurture</h3><p>One useful idea a month until they are ready. People come back months later. Stay useful, stay findable.</p></div>
+      <div class="pillar"><span class="n">Week 2 onward</span><h3>Leave the door open</h3><p>One text at 90 days, then stop. People come back months later. Stay findable.</p></div>
     </div>
   </section>
 
@@ -255,6 +256,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     </div>
     <p class="note" id="lensNote"></p>
     <p class="note warn" id="setupNote" hidden></p>
+    <div class="tblwrap" id="sendList"></div>
     <div id="fill"></div>
     <div class="tl" id="timeline"></div>
     <div id="after"></div>
@@ -332,16 +334,13 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
 
   /* ---------- the sequences ----------
      {first} {child} {me} {book} fill from the bar. {form} is fixed in msg.js. [CAPS IN BRACKETS] is a blank to type by hand.
-     auto: true means it is set up once in an automation, so [FIRST NAME] is a merge field, not a blank. */
+     auto: true means PracSuite sends it, so [FIRST NAME] is a merge field, not a blank.
+     Only one message is automatic: f1, the welcome email on form submit. Everything else is sent by hand. */
   var LONG = function (p) {
-    return { clock: 'Week 2+', when: 'Ongoing', title: 'Long nurture',
-      does: 'One useful idea a month: one idea, one ask (reply), an opt-out. At 90 days, one text. After that, no more texts unless they reply.',
-      why: 'Lead with something useful. The Small Hinges programs make good nurture content.',
+    return { clock: 'Day 90', when: 'Once', title: 'One last text',
+      does: 'One text at 90 days, by hand. After that, nothing more unless they reply.',
+      why: 'People come back months later. One light touch keeps the door open.',
       msgs: [
-        { id: p + 'n1', ch: 'email', auto: true, autoLabel: 'Bulk send', sign: 'team', when: 'Monthly', name: 'One idea email',
-          subj: 'One small change for [THE MOMENT, LIKE SCHOOL MORNINGS]',
-          body: ['Hi [FIRST NAME],', 'One idea this month. Two minutes to read.', '[ONE IDEA IN PLAIN WORDS. PULL IT FROM A SMALL HINGE.]', 'Want a hand with it? Reply to this email. A person answers.'],
-          foot: [STOP] },
         { id: p + 'n2', ch: 'sms', only: ['adult', 'parent'], when: 'At 90 days, once', name: 'Reactivation text',
           text: 'Hi {first}, {me} from Estus Health. You asked about OT a while back. Still on your mind? Reply YES and I\'ll send the next step. Reply STOP to opt out.' }
       ] };
@@ -351,22 +350,17 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
      Lead in: every link is the referral form. Form in: every link is the booking link. */
   var SEQ = {
     'ot-lead': [
-      { clock: 'T+0:05', when: 'Minute 0 to 5', title: 'Strike fast',
-        does: 'The email goes out on its own. It points at one thing: the referral form. No booking link yet.',
+      { clock: 'Day 0', when: 'Same business day', title: 'Email and text, by hand',
+        does: 'You send both by hand, one after the other. One link in each: the referral form. No booking link yet. If it came in after hours, send first thing next morning.',
         why: 'No double dial. Surprise calls are a big barrier for many neurodivergent adults, so the first touch is one they can read in their own time.',
         msgs: [
-          { id: 'l1', ch: 'email', auto: true, when: 'The moment they enquire', name: 'First reply email',
+          { id: 'l1', ch: 'email', when: 'Same business day', name: 'First reply email',
             subj: 'Your next step: a 2 minute form',
-            body: ['Hi [FIRST NAME],',
-              'Thanks for getting in touch with Estus Health.',
+            body: ['Hi {first},',
+              'It\'s {me}, an OT at Estus Health. Thanks for getting in touch.',
               'One next step: our referral form. It takes about 2 minutes. Your OT reads it before you talk, so you only tell your story once.'],
             btn: { label: 'START THE FORM', href: '{form}' },
-            foot: ['An OT will text you by the next business day. ' + STOP] }
-        ] },
-      { clock: 'Same day', when: 'Same business day', title: 'A named person texts',
-        does: 'You text by hand. Say who you are. One link: the form. If it came in after hours, text first thing next morning.',
-        why: 'Speed still counts. But the first human touch is a text they can answer when they are ready.',
-        msgs: [
+            foot: [STOP] },
           { id: 'l2', ch: 'sms', when: 'Same business day', name: 'Hello text',
             text: 'Hi {first}, it\'s {me}, an OT at Estus Health. Next step is a 2 minute form, so you only tell your story once: {form} Reply STOP to opt out.',
             v: {
@@ -374,12 +368,12 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
             } }
         ] },
       { clock: 'Day 2', when: 'Day 2', title: 'Show the whole path',
-        does: 'Second automatic email. It shows every step, so nothing ahead is a surprise.',
+        does: 'Second email, by hand. It shows every step, so nothing ahead is a surprise.',
         why: 'A process explainer replaces the testimonial. Ahpra bans testimonials in health advertising.',
         msgs: [
-          { id: 'l3', ch: 'email', auto: true, when: 'Day 2, if no form', name: 'The whole path email',
+          { id: 'l3', ch: 'email', when: 'Day 2, if no form', name: 'The whole path email',
             subj: 'What happens after the form',
-            body: ['Hi [FIRST NAME],',
+            body: ['Hi {first},',
               'Here is the whole path, so there are no surprises:',
               '**1.** You fill in the form. About 2 minutes.\n**2.** You pick a time for a free 15 minute call.\n**3.** You choose: start, think it over, or leave it.'],
             btn: { label: 'START THE FORM', href: '{form}' },
@@ -393,18 +387,18 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
             text: 'Hi {first}, {me} from Estus. Is the form the sticking point? Reply HELP and we\'ll fill it in together.',
             v: { coord: { text: 'Hi {first}, {me} from Estus. Need our fees or service agreement before you refer? Reply YES and I\'ll send them.' } } }
         ] },
-      { clock: 'Day 5', when: 'Day 5', title: 'Last automatic nudge',
-        does: 'Third and last automatic email. It says it is the last one, and it is.',
+      { clock: 'Day 5', when: 'Day 5', title: 'Last email',
+        does: 'Third and last email, by hand. It says it is the last one, and it is.',
         why: 'Telling people how many messages are left is the opposite of pressure. It is why they trust the next one.',
         msgs: [
-          { id: 'l5', ch: 'email', auto: true, when: 'Day 5, if no form', name: 'Last nudge email',
+          { id: 'l5', ch: 'email', when: 'Day 5, if no form', name: 'Last nudge email',
             subj: 'Last email from us',
-            body: ['Hi [FIRST NAME],', 'This is our last email. Here is the form one more time.'],
+            body: ['Hi {first},', 'This is our last email. Here is the form one more time.'],
             btn: { label: 'START THE FORM', href: '{form}' },
             foot: ['If now isn\'t the time, do nothing. We won\'t keep emailing.'] }
         ] },
       { clock: 'Day 7', when: 'Day 7', title: 'Close the loop',
-        does: 'Your last text. Polite, clear, final. Then move them to the long nurture list.',
+        does: 'Your last text. Polite, clear, final. Then nothing until the 90 day text.',
         why: 'Ending clearly is respectful and easy to predict. It often prompts the reply.',
         msgs: [
           { id: 'l6', ch: 'sms', when: 'Day 7, if no reply', name: 'Close the loop text',
@@ -413,11 +407,11 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
       LONG('l')
     ],
     'ot-form': [
-      { clock: 'T+0:05', when: 'Minute 0 to 5', title: 'Strike fast',
-        does: 'The welcome email goes out the moment the form is submitted. This is the first time they see the booking link.',
+      { clock: 'T+0:00', when: 'On form submit', title: 'PracSuite replies',
+        does: 'The only automatic message. PracSuite sends it the moment the form comes in. You do nothing. This is the first time they see the booking link.',
         why: 'The form was the hard part and they have done it. The only step left is 15 minutes.',
         msgs: [
-          { id: 'f1', ch: 'email', auto: true, when: 'On form submit', name: 'Welcome email',
+          { id: 'f1', ch: 'email', auto: true, autoLabel: 'Automatic. Lives in PracSuite.', when: 'On form submit', name: 'Welcome email',
             subj: 'Your referral is in. Pick a time to talk.',
             body: ['Hi [FIRST NAME],',
               'Your referral is in. Your OT reads it before you talk, so you won\'t have to tell your story twice.',
@@ -437,12 +431,12 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
             } }
         ] },
       { clock: 'Day 2', when: 'Day 2', title: 'Show the whole call',
-        does: 'Second automatic email. It shows the call from start to finish, so nothing ahead is a surprise.',
+        does: 'Second email, by hand. It shows the call from start to finish, so nothing ahead is a surprise.',
         why: 'A process explainer replaces the testimonial. Ahpra bans testimonials in health advertising.',
         msgs: [
-          { id: 'f3', ch: 'email', auto: true, when: 'Day 2, if no booking', name: 'What happens on the call email',
+          { id: 'f3', ch: 'email', when: 'Day 2, if no booking', name: 'What happens on the call email',
             subj: 'What happens on the call',
-            body: ['Hi [FIRST NAME],',
+            body: ['Hi {first},',
               'Here is the whole call, start to finish:',
               '**1.** You tell your OT what\'s going on.\n**2.** They tell you how we\'d help, who with, and what it costs.\n**3.** You choose: start, think it over, or leave it.',
               '15 minutes, from your couch. Camera off is fine.'],
@@ -456,18 +450,18 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
             text: 'Hi {first}, {me} from Estus. Is a call the sticking point? Reply CHAT and we\'ll do it by message instead.',
             v: { coord: { text: 'Hi {first}, {me} from Estus. Want our fees and service agreement by email first? Reply YES and I\'ll send them.' } } }
         ] },
-      { clock: 'Day 5', when: 'Day 5', title: 'Last automatic nudge',
-        does: 'Third and last automatic email. It says it is the last one, and it is.',
+      { clock: 'Day 5', when: 'Day 5', title: 'Last email',
+        does: 'Third and last email, by hand. It says it is the last one, and it is.',
         why: 'Telling people how many messages are left is the opposite of pressure. It is why they trust the next one.',
         msgs: [
-          { id: 'f5', ch: 'email', auto: true, when: 'Day 5, if no booking', name: 'Last nudge email',
+          { id: 'f5', ch: 'email', when: 'Day 5, if no booking', name: 'Last nudge email',
             subj: 'Last email from us',
-            body: ['Hi [FIRST NAME],', 'This is our last email. Here is the booking link one more time.'],
+            body: ['Hi {first},', 'This is our last email. Here is the booking link one more time.'],
             btn: { label: 'PICK A TIME', href: '{book}' },
             foot: ['If now isn\'t the time, do nothing. Your referral stays on file.'] }
         ] },
       { clock: 'Day 7', when: 'Day 7', title: 'Close the loop',
-        does: 'Your last text. Polite, clear, final. Then move them to the long nurture list.',
+        does: 'Your last text. Polite, clear, final. Then nothing until the 90 day text.',
         why: 'Ending clearly is respectful and easy to predict. It often prompts the reply.',
         msgs: [
           { id: 'f6', ch: 'sms', when: 'Day 7, if no reply', name: 'Close the loop text',
@@ -573,7 +567,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
               'Ring me if you\'d like to talk it through.'] }
         ] },
       { clock: 'Week 2+', when: 'Ongoing', title: 'Long nurture',
-        does: 'Monthly, plus real life triggers: turning 16 or 17, leaving school, a licence renewal, a plan review.',
+        does: 'By hand, at real life triggers: turning 16 or 17, leaving school, a licence renewal, a plan review.',
         why: 'Time the touch to real life, not to a sales calendar.',
         msgs: [
           { id: 'd6', ch: 'email', brand: 'dots', only: ['adult', 'parent', 'coord'], when: 'At a life trigger', name: 'Plan review email',
@@ -624,8 +618,8 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     gym: '<b>The original.</b> Fast, loud, high volume. Read it to learn the bones. Don\'t send it.'
   };
   var SETUP = {
-    'ot-lead': 'The automatic emails for ad leads need an automation off the Leadgen sheet. Until that is live, send them by hand the same day.',
-    'ot-form': 'The automatic emails are set up once in PracSuite Form Automations. [FIRST NAME] is the merge field.'
+    'ot-lead': 'Nothing here is automatic. Copy each email and each text below and send it by hand.',
+    'ot-form': 'One email is automatic: the Welcome email. PracSuite sends it when the form comes in. It lives in PracSuite under Settings, Forms, Templates, Referral, Form Automations. Everything after it you copy and send by hand.'
   };
   var AUDS = {
     ot: [{ id: 'adult', label: 'Adult client' }, { id: 'parent', label: 'Parent or carer' }, { id: 'coord', label: 'Support coordinator' }],
@@ -645,6 +639,20 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     sn.hidden = !SETUP[k]; sn.textContent = SETUP[k] || '';
     $('#trackCtl').hidden = lens !== 'ot';
     $('#fill').hidden = lens === 'gym';
+    var sl = $('#sendList');
+    sl.hidden = lens === 'gym';
+    if (lens !== 'gym') {
+      var rows = '';
+      SEQ[k].forEach(function (st) {
+        st.msgs.forEach(function (m) {
+          if (!HubMsg.matches(m, '')) return;
+          var kind = m.ch === 'email' ? 'Email' : m.ch === 'sms' ? 'Text' : 'Call script';
+          rows += '<tr><th scope="row">' + esc(m.when || st.when) + '</th><td>' + kind + '</td><td>' + esc(m.name) + '</td><td>' +
+            (m.auto ? '<b>PracSuite. Automatic.</b>' : 'You, by hand') + '</td></tr>';
+        });
+      });
+      sl.innerHTML = '<table class="stages"><thead><tr><th scope="col">When</th><th scope="col">Type</th><th scope="col">Copy this one</th><th scope="col">Who sends it</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
     $('#timeline').innerHTML = SEQ[k].map(function (st) {
       var inner;
       if (lens === 'gym') {
@@ -758,8 +766,8 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
   /* ---------- quiz ---------- */
   var QUIZ = [
     { q: 'A new enquiry lands at 9:12 pm from a Meta ad. No referral form yet. What happens?',
-      o: ['Call first thing tomorrow at 8 am', 'The automatic email goes tonight with the form link. You text first thing next morning.', 'Text them the booking link tonight', 'Double dial now, it\'s only 9 pm'], a: 1,
-      f: 'Speed still matters after hours. The email keeps the lead warm and a named person follows up early. No booking link yet: form first.' },
+      o: ['Call first thing tomorrow at 8 am', 'Email and text the form link first thing next morning', 'Text them the booking link tonight', 'Double dial now, it\'s only 9 pm'], a: 1,
+      f: 'No late night texts and no surprise calls. A named person follows up early, by email and text. No booking link yet: form first.' },
     { q: 'The referral form is in. Which link goes in your first text?',
       o: ['The referral form again', 'The booking page for the 15 minute call', 'The service agreement', 'No link, just say hi'], a: 1,
       f: 'Form in means the next step is the call. One message, one next step.' },
@@ -774,7 +782,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
       f: 'Find and remove the blocker. Discounts with time pressure look like inducements, and "just checking in" gives them nothing.' },
     { q: 'Day 7, still no reply. Which message fits our version?',
       o: ['"Last chance, spots are filling fast"', 'Close the loop politely and invite a reply any time', 'Keep calling twice a day', 'Delete the lead'], a: 1,
-      f: 'The close-the-loop message is easy to predict and respectful. It often gets the reply. Then move them to monthly nurture.' },
+      f: 'The close-the-loop message is easy to predict and respectful. It often gets the reply. Then nothing until the 90 day text.' },
     { q: 'Which number tells you if your reminders are working?',
       o: ['Enquiries per month', 'Forms sent in', 'Show rate', 'Followers on Instagram'], a: 2,
       f: 'Show rate is the reminder scorecard. Form rate shows speed and persistence. Enquiries show marketing.' }
