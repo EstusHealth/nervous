@@ -111,8 +111,9 @@ h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
 .ctls{display:flex;flex-wrap:wrap;gap:16px 28px}
 .note{border-left:5px solid var(--teal);background:var(--sunk);padding:10px 14px;max-width:none}
 .note.warn{border-left-color:var(--warn);background:var(--warn-t)}
-.note.autob{border:2px solid var(--warn);border-left-width:8px;background:var(--warn-t);font-weight:600}
-.note.autob b{text-transform:uppercase;letter-spacing:.04em}
+#formIn .hand{margin:0 0 18px;border-style:solid;border-color:var(--warn);background:var(--warn-t)}
+.hand button{font:700 15px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--edge);padding:10px 14px;color:var(--fg);background:var(--surface);min-height:44px;cursor:pointer}
+.stages td.n{font:700 17px/1.2 var(--display);width:1%}
 .note b{font-weight:700}
 
 .tl{display:flex;flex-direction:column}
@@ -215,8 +216,8 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     <div class="tblwrap"><table class="stages">
       <thead><tr><th scope="col">Stage</th><th scope="col">One next step</th><th scope="col">What goes out</th><th scope="col">Who sends it</th></tr></thead>
       <tbody>
-        <tr><th scope="row">1. Lead in</th><td>Referral form</td><td>Three emails, three texts, over seven days</td><td>You, by hand. All six. The moment the form comes in, PracSuite emails the booking link on its own.</td></tr>
-        <tr><th scope="row">2. Form in</th><td>Book the 15 minute call</td><td>One automatic welcome email, then two emails and three texts, over seven days</td><td>PracSuite has already sent the Welcome email. Never send that one. You send the other five by hand.</td></tr>
+        <tr><th scope="row">1. Lead in</th><td>Referral form</td><td>Three emails and three texts over seven days, then one text at 90 days</td><td>You, by hand.</td></tr>
+        <tr><th scope="row">2. Form in</th><td>Book the 15 minute call</td><td>The Welcome email, then two emails and three texts over seven days, then one text at 90 days</td><td>PracSuite sends the Welcome email by itself. You send the rest by hand.</td></tr>
         <tr><th scope="row">3. Call booked</th><td>Turn up</td><td>Confirm, remind, on the day</td><td>You. See the Welcome Call page.</td></tr>
         <tr><th scope="row">4. Call done</th><td>Sign, think, or refer on</td><td>Same-day follow-up</td><td>You. See the Welcome Call page.</td></tr>
       </tbody>
@@ -256,10 +257,9 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
         </div>
       </div>
     </div>
-    <p class="note autob" id="autoNote"><b>One email is automatic.</b> PracSuite sends one email on its own: the Welcome email, the moment a referral form comes in. It carries the booking link. Never send that one yourself. Every other email and text is yours to send.</p>
     <p class="note" id="lensNote"></p>
-    <p class="note warn" id="setupNote" hidden></p>
     <div class="tblwrap" id="sendList"></div>
+    <div id="formIn"></div>
     <div id="fill"></div>
     <div class="tl" id="timeline"></div>
     <div id="after"></div>
@@ -615,14 +615,8 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
   };
 
   var LENS_NOTE = {
-    'ot-lead': '<b>Goal: the referral form.</b> They have enquired, from a Meta ad, the website or a phone call, but there is no form yet. No booking link goes out at this stage.',
-    'ot-form': '<b>Goal: the 15 minute welcome call.</b> The form is in. Now the booking link goes out, and a named OT follows up.',
     drive: '<b>Goal: the referral and documents in, then the assessment booked.</b> More phone, more help with the admin.',
     gym: '<b>The original.</b> Fast, loud, high volume. Read it to learn the bones. Don\'t send it.'
-  };
-  var SETUP = {
-    'ot-lead': 'No form yet, so PracSuite has sent nothing. Every email and text in this list is yours to send. The moment they submit the form, PracSuite emails them the booking link on its own. Stop this list and switch to "Form in, no booking yet".',
-    'ot-form': 'The form is in, so PracSuite has already emailed them the Welcome email with the booking link. Do not send it again. Start at the Hello text. Everything from there you copy and send by hand.'
   };
   var AUDS = {
     ot: [{ id: 'adult', label: 'Adult client' }, { id: 'parent', label: 'Parent or carer' }, { id: 'coord', label: 'Support coordinator' }],
@@ -637,27 +631,30 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
 
   function renderTimeline() {
     var k = key(), aud = HubMsg.state.aud;
-    $('#lensNote').innerHTML = LENS_NOTE[k];
-    var sn = $('#setupNote');
-    sn.hidden = !SETUP[k]; sn.textContent = SETUP[k] || '';
+    var SWITCH = '<div class="hand"><p><b>When their form arrives, stop this list.</b> PracSuite emails them the booking link by itself. You do not send it.</p><button type="button" data-go="form">Go to "Form in, no booking yet"</button></div>';
     $('#trackCtl').hidden = lens !== 'ot';
     $('#fill').hidden = lens === 'gym';
-    $('#autoNote').hidden = lens !== 'ot';
-    var sl = $('#sendList');
+    var sl = $('#sendList'), fi = $('#formIn');
     sl.hidden = lens === 'gym';
+    fi.innerHTML = k === 'ot-lead' ? SWITCH : '';
+    var total = 0;
     if (lens !== 'gym') {
       var rows = '';
       SEQ[k].forEach(function (st) {
         st.msgs.forEach(function (m) {
           if (!HubMsg.matches(m, '')) return;
+          total++;
           var kind = m.ch === 'email' ? 'Email' : m.ch === 'sms' ? 'Text' : 'Call script';
-          rows += '<tr><th scope="row">' + esc(m.when || st.when) + '</th><td>' + kind + '</td><td>' + esc(m.name) + '</td><td>' +
-            (m.auto ? '<b>PracSuite sends it. Do not send it yourself.</b>' : 'You, by hand') + '</td></tr>';
+          rows += '<tr><td class="n">' + total + '</td><th scope="row">' + esc(m.when || st.when) + '</th><td>' + kind + '</td><td>' + esc(m.name) + '</td><td>' +
+            (m.auto ? '<b>PracSuite. Already sent. Do not send it.</b>' : 'You') + '</td></tr>';
         });
       });
-      if (k === 'ot-lead') rows += '<tr><th scope="row">The moment the form comes in</th><td>Email</td><td>Welcome email (booking link)</td><td><b>PracSuite sends it. Do not send it yourself.</b> Then switch to "Form in, no booking yet".</td></tr>';
-      sl.innerHTML = '<table class="stages"><thead><tr><th scope="col">When</th><th scope="col">Type</th><th scope="col">Copy this one</th><th scope="col">Who sends it</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      sl.innerHTML = '<table class="stages"><thead><tr><th scope="col">No.</th><th scope="col">When</th><th scope="col">Type</th><th scope="col">Copy this one</th><th scope="col">Who sends it</th></tr></thead><tbody>' + rows + '</tbody></table>';
     }
+    var note = LENS_NOTE[k];
+    if (k === 'ot-lead') note = '<b>No form yet.</b> You send all ' + total + ' of these yourself, in order. Every link in them is the referral form.';
+    if (k === 'ot-form') note = '<b>The form is in.</b> PracSuite has already sent number 1, the Welcome email with the booking link. Do not send it. You send 2 to ' + total + ' yourself, starting with the Hello text.';
+    $('#lensNote').innerHTML = note;
     $('#timeline').innerHTML = SEQ[k].map(function (st) {
       var inner;
       if (lens === 'gym') {
@@ -674,7 +671,7 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     }).join('');
     var after = '';
     if (k === 'ot-form') after = '<div class="hand"><p><b>Booked?</b> Switch to the Welcome Call page for the confirm, reminder and follow-up messages.</p><a href="welcome.html#templates">Open the templates</a></div>';
-    if (k === 'ot-lead') after = '<div class="hand"><p><b>Form in?</b> PracSuite has already emailed them the booking link. Do not send it again. Switch to "Form in, no booking yet" above and start at the Hello text.</p></div>';
+    if (k === 'ot-lead') after = SWITCH;
     if (k === 'drive' && aud === 'gp') after = '<div class="hand"><p><b>The long game with GPs</b> lives on its own page: check-ins, lunch and learns, practice managers.</p><a href="gp.html">Open GP Referral Pathways</a></div>';
     $('#after').innerHTML = after;
   }
@@ -735,6 +732,12 @@ footer{font-size:14.5px;color:var(--muted);border-top:1px solid var(--rule);padd
     else HubMsg.setAudiences(AUDS[lens]);   /* fires onChange, which renders the timeline */
   }
   $$('[data-lens]').forEach(function (b) { b.addEventListener('click', function () { setLens(b.dataset.lens); }); });
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (!g) return;
+    track = g.getAttribute('data-go'); store.set('nurture_track', track); paintSeg(); renderTimeline();
+    $('#trackCtl').scrollIntoView();
+  });
   $$('[data-track]').forEach(function (b) { b.addEventListener('click', function () {
     track = b.dataset.track; store.set('nurture_track', track); paintSeg(); renderTimeline();
   }); });
