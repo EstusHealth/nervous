@@ -19,7 +19,7 @@
 </style>
 <nav class="ehub" aria-label="Estus Training Hub" style="margin:0"><div class="ehub-in">
 <a class="ehub-home" href="index.html"><span class="ehub-bands" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ehub-wm"><b>ESTUS</b> HEALTH</span><span class="ehub-sep">&larr; Training Hub</span></a>
-<div class="ehub-r"><button class="ehub-btn" type="button" id="ehub-done" aria-pressed="false">Mark done</button><a class="ehub-btn ehub-next" href="nurture.html"><span class="ehub-nl">Next:</span> Nurture Trainer <span aria-hidden="true">&rarr;</span></a></div>
+<div class="ehub-r"><button class="ehub-btn" type="button" id="ehub-done" aria-pressed="false">Mark done</button><a class="ehub-btn ehub-next" href="nurture.html"><span class="ehub-nl">Next:</span> What to Send <span aria-hidden="true">&rarr;</span></a></div>
 </div></nav>
 <script>(function(){var K="hub_done",s="welcome",b=document.getElementById("ehub-done");function l(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}function r(){var on=!!l()[s];b.setAttribute("aria-pressed",on);b.textContent=on?"\u2713 Done":"Mark done"}b.addEventListener("click",function(){var v=l();if(v[s])delete v[s];else v[s]=1;try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}r()});r()})();</script>
 
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <style>
 /* Layout: ink masthead, sticky jump bar, then one column of tools in call order:
-   before, the call (CLOSER), objections, templates with a fill-once bar, peer review scorecard, guardrails. */
+   before, the call (CLOSER), objections, peer review scorecard, guardrails. Messages live on nurture.html. */
 :root{
   --bg:#FBFAF8;--surface:#FFFFFF;--sunk:#EEF1F7;--fg:#090909;--muted:#3F434B;--rule:#D5D8DE;--edge:#090909;--ink:#090909;--on-ink:#FBFAF8;
   --navy:#344982;--blue:#2F6F9E;--teal:#2CA5B8;--plum:#8E4A7B;
@@ -194,13 +194,7 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
     <span class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="word"><b>ESTUS</b> HEALTH</span>
     <h1>Welcome call playbook</h1>
-    <p>For every clinician who takes a welcome call. Run the free 15 minute call, answer the usual worries, and send the right message the same day.</p>
-    <div class="pipe" aria-label="Where this page sits in the client pathway">
-      <a href="nurture.html#sequence"><b>1. Lead in</b><span>Get the referral form done. Nurture page.</span></a>
-      <a href="nurture.html#sequence"><b>2. Form in</b><span>Get the call booked. Nurture page.</span></a>
-      <div class="here"><b>3. Call booked</b><span>Confirm, remind, run the call. This page.</span></div>
-      <div class="here"><b>4. Call done</b><span>Follow up the same day. This page.</span></div>
-    </div>
+    <p>For every clinician who takes a welcome call. How to run the free 15 minute call and answer the usual worries. Every text and email, before and after the call, is on the <a href="nurture.html" style="color:#7FD3E0">What to Send</a> page.</p>
   </div>
 </header>
 
@@ -209,7 +203,6 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
     <a href="#before">Before</a>
     <a href="#closer">The call (CLOSER)</a>
     <a href="#objections">Objections</a>
-    <a href="#templates">Templates</a>
     <a href="#scorecard">Scorecard</a>
     <a href="#guardrails">Guardrails</a>
   </div>
@@ -227,7 +220,7 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
         <li><span>Check funding: self-managed, plan-managed or private. We can't take agency-managed.</span></li>
         <li><span>Check how they like to talk: video, phone, chat or email.</span></li>
         <li><span>Check the service they need against who takes what.</span></li>
-        <li><span>Fill once in the templates below, so the follow-up is ready to send.</span></li>
+        <li><span>Open the What to Send page, so the follow-up is ready to go.</span></li>
       </ol>
       <div class="route">
         <h3>Who takes what</h3>
@@ -276,23 +269,6 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
     <div class="objs" id="objs"></div>
   </section>
 
-  <section id="templates" aria-labelledby="tpl-h">
-    <span class="eyebrow">Fill once, copy, send</span>
-    <h2 id="tpl-h">Email and text templates</h2>
-    <p class="lede">Everything from the booking to the day after the call. Emails: paste into the normal Message box in PracSuite (not the &lt;/&gt; button), then paste the subject. Texts: you send these by hand from your phone. PracSuite can't send them for you.</p>
-    <p class="lede" style="border:2px solid var(--warn);border-left-width:8px;background:var(--warn-t);padding:12px 14px;font-weight:600;color:var(--fg)"><b style="text-transform:uppercase;letter-spacing:.04em">Already sent, not by you:</b> the PracSuite Welcome email (when the form came in) and Google's calendar email (when they booked). You send every message on this page, including the Booking confirmed email.</p>
-    <div class="hand">
-      <p><b>No booking yet?</b> The messages that get the form done and the call booked live on the Nurture page.</p>
-      <a href="nurture.html#sequence">Open the nurture sequence</a>
-    </div>
-    <div id="fill"></div>
-    <div class="tfilter">
-      <label for="tq" class="vh">Search templates</label>
-      <input id="tq" class="find" type="search" placeholder="Search, for example: reminder, missed, yes" autocomplete="off">
-    </div>
-    <div id="tpls"></div>
-  </section>
-
   <section id="scorecard" aria-labelledby="sc-h">
     <span class="eyebrow">Welcome Call Excellence Program</span>
     <h2 id="sc-h">Peer review scorecard</h2>
@@ -324,7 +300,7 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
     <span class="eyebrow">Every call, every message</span>
     <h2 id="g-h">Guardrails</h2>
     <div class="guard">
-      <div class="yes"><h3>Always</h3><ul><li>Say fees and funding up front</li><li>Use their words for their goals</li><li>Offer chat or email if calls are hard</li><li>Send the follow-up the same day</li><li>Refer on when we are not the right fit</li><li>Get consent before you update a referrer</li></ul></div>
+      <div class="yes"><h3>Always</h3><ul><li>Say fees and funding up front</li><li>Use their words for their goals</li><li>Offer chat or email if calls are hard</li><li>Send the follow-up the same day, from the What to Send page</li><li>Refer on when we are not the right fit</li><li>Get consent before you update a referrer</li></ul></div>
       <div class="no"><h3>Never</h3><ul><li>Promise outcomes or a set number of sessions</li><li>Use testimonials or client stories</li><li>Create urgency: "spots filling fast", "today only"</li><li>Diagnose on the call</li><li>Say or imply the NDIS will fund it</li><li>Chase more than once after the check-in</li></ul></div>
     </div>
   </section>
@@ -361,7 +337,7 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
       'Answer facts plainly. Fees and funding up front, every time.'],
     ['R', 'blue', 'Respect the decision', '3 min',
       ['"Would you like me to send the agreement and book the first session, or would you rather have some time? Both are completely fine."'],
-      'Their choice, said out loud. Then send the matching template the same day.',
+      'Their choice, said out loud. Then send the matching email from the What to Send page the same day.',
       'Offer two clear choices. No deadlines, no scarcity, no "places are filling fast".']
   ];
   $('#steps').innerHTML = STEPS.map(function (s) {
@@ -456,152 +432,6 @@ h2{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size
     filterObj();
   });
   filterObj();
-
-  /* ---------- templates ----------
-     {first} {child} {me} {day} {time} {join} {book} fill from the bar. {agreement} and {fee} are fixed in msg.js.
-     [CAPS IN BRACKETS] is a blank to type by hand. It is flagged until it is gone.
-     One message, one job: one link or one reply word, never both. */
-  var GROUPS = [
-    { title: 'Call booked', note: 'Send these by hand. The first two go out the same day they book. Google has already emailed the time and video link, so yours is the personal one. The only link is the call link.', items: [
-      { id: 'b1', ch: 'email', when: 'Same day they book', name: 'Booking confirmed email',
-        subj: 'You\'re booked: {day}, {time}',
-        body: ['Hi {first},',
-          'It\'s {me}, one of the OTs at Estus Health. You\'re booked. I\'ve read your referral, so you won\'t have to tell the story twice.',
-          '**When:** {day} at {time}, for 15 minutes\n**Where:** {join}',
-          'Nothing to prep. Camera off is fine.'],
-        foot: ['Need a new time? Hit reply.'],
-        why: 'It removes the two fears before a first call: telling the story again, and being on camera.',
-        v: {
-          parent: { body: ['Hi {first},',
-            'It\'s {me}, one of the OTs at Estus Health. You\'re booked. I\'ve read your referral for {child}, so you won\'t have to start from the top.',
-            '**When:** {day} at {time}, for 15 minutes\n**Where:** {join}',
-            'Nothing to prep. {child} can join, listen in off camera, or skip it.'] },
-          coord: { subj: 'Booked: {day}, {time}, about {child}',
-            body: ['Hi {first},',
-              'It\'s {me}, an OT at Estus Health. Thanks for referring {child}. You\'re booked and I\'ve read the referral.',
-              '**When:** {day} at {time}, for 15 minutes\n**Where:** {join}',
-              'If you have them handy, bring the plan dates and how the plan is managed.'] }
-        } },
-      { id: 'b2', ch: 'sms', when: 'Same day they book', name: 'Booking confirmed text',
-        text: 'Hi {first}, it\'s {me} from Estus Health. You\'re booked: {day} at {time}. Join here: {join}',
-        v: {
-          coord: { text: 'Hi {first}, it\'s {me} from Estus Health. Booked for {day} at {time} about {child}. Join here: {join}' }
-        } },
-      { id: 'b3', ch: 'sms', when: 'Day before', name: 'Reminder text',
-        text: 'Hi {first}, {me} from Estus. We talk tomorrow at {time}: {join} Need to move it? Reply here.' },
-      { id: 'b4', ch: 'email', when: 'Day before (optional)', name: 'Reminder email',
-        subj: 'Tomorrow at {time}: your free call',
-        body: ['Hi {first},',
-          'We talk tomorrow, {day} at {time}, for 15 minutes. Nothing to prep.'],
-        btn: { label: 'JOIN THE CALL', href: '{join}' },
-        foot: ['Need to move it? Hit reply.'],
-        v: {
-          coord: { subj: 'Tomorrow at {time}: call about {child}' }
-        } },
-      { id: 'b5', ch: 'sms', when: '1 hour before', name: 'On the day text',
-        text: 'Hi {first}, {me} from Estus. See you at {time}: {join}' },
-      { id: 'b6', ch: 'sms', when: 'If you are running late', name: 'Running late text',
-        text: 'Hi {first}, {me} from Estus. Sorry, I\'m running [X] minutes late. I\'ll join at [NEW TIME].',
-        why: 'A late start with no word reads as a no-show from our side. One text keeps the trust.' }
-    ] },
-    { title: 'They missed the call', note: 'Text within the hour. Warm, no guilt. Three touches, then stop. The only link is the booking link.', items: [
-      { id: 'c0', ch: 'say', tag: 'Voicemail', when: 'Only if the call was by phone', name: 'Voicemail script',
-        text: 'Hi {first}, it\'s {me} from Estus Health. We were booked to talk today. No problem at all. I\'ll text you a link to pick a new time.' },
-      { id: 'c1', ch: 'sms', when: 'Within the hour', name: 'Missed call text',
-        text: 'Hi {first}, {me} from Estus. Sorry we missed each other today. No problem at all. Pick a new time here: {book}' },
-      { id: 'c2', ch: 'email', when: 'Same day', name: 'Missed call email',
-        subj: 'Sorry we missed you today',
-        body: ['Hi {first},',
-          'We were booked to talk today and missed each other. That\'s fine. Life happens.',
-          'Pick a new time below.'],
-        btn: { label: 'PICK A NEW TIME', href: '{book}' },
-        foot: ['If now isn\'t the time, that\'s okay too. Your referral stays on file.'] },
-      { id: 'c3', ch: 'sms', when: '3 days later, if no reply', name: 'Close the loop text',
-        text: 'Hi {first}, {me} from Estus. I\'ll leave it with you. Your referral stays on file. Reply any time and we\'ll pick it up.',
-        why: 'A clear last message is kind and easy to predict. It often gets the reply.' }
-    ] },
-    { title: 'After the call: they said yes', note: 'Send the same day as the call. One step: sign the service agreement.', items: [
-      { id: 'd1', ch: 'email', when: 'Same day', name: 'Ready to start email',
-        subj: 'One step left: your service agreement',
-        body: ['Hi {first},',
-          'Good to talk today. One step and you\'re in: sign the service agreement below. It takes about 5 minutes.',
-          '**First session:** [FIRST SESSION DAY] at [FIRST SESSION TIME]\n**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED / PRIVATE]'],
-        btn: { label: 'SIGN THE AGREEMENT', href: '{agreement}' },
-        v: {
-          parent: { body: ['Hi {first},',
-            'Good to talk today. One step and {child} is in: sign the service agreement below. It takes about 5 minutes.',
-            '**{child}\'s first session:** [FIRST SESSION DAY] at [FIRST SESSION TIME]\n**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED / PRIVATE]'] },
-          coord: { subj: 'One step left for {child}: the service agreement',
-            body: ['Hi {first},',
-              'Thanks for today. One step to get {child} started: the service agreement below, for {child} or their nominee to sign.',
-              '**First session:** [FIRST SESSION DAY] at [FIRST SESSION TIME]\n**Cost:** {fee} per hour, [PLAN-MANAGED / SELF-MANAGED]'] }
-        } },
-      { id: 'd2', ch: 'sms', when: 'Same day', name: 'Ready to start text',
-        text: 'Hi {first}, {me} from Estus. Good to talk today. One step left, sign the service agreement: {agreement} Then you\'re set for [FIRST SESSION DAY] at [FIRST SESSION TIME].',
-        v: { coord: { text: 'Hi {first}, {me} from Estus. Thanks for today. One step left for {child}, the service agreement: {agreement} First session is [FIRST SESSION DAY] at [FIRST SESSION TIME].' } } },
-      { id: 'd6', ch: 'email', only: ['adult', 'parent'], when: 'Only with the client\'s consent', name: 'Referrer update email',
-        subj: 'Update on your referral: [CLIENT INITIALS]',
-        body: ['Hi [REFERRER NAME],',
-          'Thanks for sending [CLIENT INITIALS] our way. With their consent, a quick update: we\'ve had our first call and [THEY START ON DATE / THEY ARE TAKING TIME TO DECIDE].',
-          'Nothing you need to do. I\'ll keep you posted at the points they\'ve agreed to.'],
-        why: 'Referrers send more to people who report back. Initials only in the subject line.' }
-    ] },
-    { title: 'After the call: they want to think', note: 'One recap, one check-in, then leave it with them. One reply word: READY.', items: [
-      { id: 'd3', ch: 'email', when: 'Same day', name: 'Thinking it over email',
-        subj: 'No rush: everything from today',
-        body: ['Hi {first},',
-          'Thanks for the chat today. Take all the time you need. Here\'s the lot in one place:',
-          '**What you want to change:** [IN THEIR WORDS]\n**How we\'d start:** [ONGOING OT / SMALL HINGES / ASSESSMENT]\n**Who you\'d see:** {me}\n**Cost:** {fee} per hour, [FUNDING]',
-          'When you\'re ready, reply with the word READY and I\'ll send the next step.'],
-        why: 'Their own words, written down. The next step is one word.',
-        v: {
-          parent: { body: ['Hi {first},',
-            'Thanks for the chat today. Take all the time you need. Here\'s the lot in one place:',
-            '**What you want to change for {child}:** [IN THEIR WORDS]\n**How we\'d start:** [ONGOING OT / SMALL HINGES / ASSESSMENT]\n**Who {child} would see:** {me}\n**Cost:** {fee} per hour, [FUNDING]',
-            'When you\'re ready, reply with the word READY and I\'ll send the next step.'] },
-          coord: { subj: 'Recap: our call about {child}',
-            body: ['Hi {first},',
-              'Thanks for today. Here\'s the recap for your file:',
-              '**What {child} wants to change:** [IN THEIR WORDS]\n**How we\'d start:** [ONGOING OT / SMALL HINGES / ASSESSMENT]\n**Who {child} would see:** {me}\n**Cost:** {fee} per hour, [FUNDING]',
-              'When {child} is ready, reply with the word READY and I\'ll send the service agreement.'] }
-        } },
-      { id: 'd4', ch: 'sms', when: '3 days later, if no reply', name: 'Gentle check-in text',
-        text: 'Hi {first}, {me} from Estus. Checking in once, no pressure. Reply READY whenever you\'d like to start.',
-        why: 'Once only. After this, the next move is theirs.' }
-    ] },
-    { title: 'After the call: we are not the right fit', note: 'Say it on the call first. Then send this the same day. Nothing to click.', items: [
-      { id: 'd5', ch: 'email', when: 'Same day', name: 'Referral on email',
-        subj: 'Some options that may suit you better',
-        body: ['Hi {first},',
-          'Thanks for talking with me today. From what you shared, I think [OTHER SERVICE OR PROVIDER] would suit you better right now, because [REASON].',
-          'Here\'s where I\'d start: [OPTION 1], [OPTION 2].',
-          'If things change, you\'re welcome back any time.'],
-        v: { coord: { subj: 'Options that may suit {child} better',
-          body: ['Hi {first},',
-            'Thanks for talking with me today. From what you shared, I think [OTHER SERVICE OR PROVIDER] would suit {child} better right now, because [REASON].',
-            'Here\'s where I\'d start: [OPTION 1], [OPTION 2].',
-            'If things change, send them back our way any time.'] } } }
-    ] }
-  ];
-
-  HubMsg.init({
-    fields: ['first', 'child', 'day', 'time', 'join', 'me', 'book'],
-    audiences: [{ id: 'adult', label: 'Adult client' }, { id: 'parent', label: 'Parent or carer' }, { id: 'coord', label: 'Support coordinator' }]
-  });
-  HubMsg.fillBar($('#fill'));
-  var tq = $('#tq');
-  function renderT() {
-    var term = tq.value.trim();
-    var html = GROUPS.map(function (g) {
-      var whole = term && g.title.toLowerCase().indexOf(term.toLowerCase()) >= 0;
-      var cards = g.items.filter(function (i) { return HubMsg.matches(i, whole ? '' : term); }).map(HubMsg.card).join('');
-      return cards ? '<div class="tgroup"><h3>' + esc(g.title) + '</h3><p class="gi">' + esc(g.note) + '</p>' + cards + '</div>' : '';
-    }).join('');
-    $('#tpls').innerHTML = html || '<p class="empty">No template matches that word. Try "missed", "reminder" or "yes".</p>';
-  }
-  tq.addEventListener('input', renderT);
-  HubMsg.onChange(renderT);
-  renderT();
 
   /* ---------- scorecard ---------- */
   var ROWS = [

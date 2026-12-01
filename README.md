@@ -129,7 +129,7 @@ The shared drive `Media` is laid out in workflow order (reworked November 2026).
 
 ## Message templates
 
-`welcome.html` and `nurture.html` share one engine, `msg.js`. It draws the "Fill once" bar, fills every template from it, builds the branded email for pasting into PracSuite, and names any blank still left when you copy. `nurture` covers a lead up to the booking (referral form first, then the call). `welcome` covers the booked call and the follow-up.
+`nurture.html` is the What to Send page: every text and email for online OT, from first enquiry to signed, in four stages. It runs on `msg.js`, which draws the "Fill once" bar, fills every message from it, builds the branded email, and names any blank still left when you copy. The referral form, service agreement and booking links are set once in `msg.js`. One email is automatic (PracSuite sends the Welcome email when a referral form arrives); its text sits in the setup box on that page. `welcome.html` covers how to run the call and holds no messages.
 
 Change a fact once: the hourly fee and the booking, referral form and what-to-expect links sit at the top of `msg.js`. Client details typed into the bar stay in that browser tab only. A clinician's own name and links save in their browser.
 
