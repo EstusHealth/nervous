@@ -168,6 +168,7 @@ input[type=search]{font:500 1.05rem var(--f-body);padding:12px 14px;border:1px s
   <div class="row" id="f-theme"><span class="lab">Theme</span></div>
   <div class="row sub" id="f-status" hidden><span class="lab">Status</span></div>
   <div class="row sub" id="f-aud" hidden><span class="lab">For</span></div>
+  <div class="row" id="f-sort"><span class="lab">Sort</span><button type="button" class="chip" data-sort="theme" aria-pressed="true">By theme</button><button type="button" class="chip" data-sort="new" aria-pressed="false">Newest first</button></div>
   <div class="row"><label class="tog"><input type="checkbox" id="hideInt" checked> Hide Internal only clips</label><span class="count" id="count" style="margin-left:auto"></span></div>
 </div>
 
@@ -211,7 +212,8 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 var FILE=function(id){return "https://drive.google.com/file/d/"+encodeURIComponent(id)+"/view"};
 var EXTRA=JSON.parse($("extra").textContent);
 var P=JSON.parse($("clips").textContent),G=window.GROWTH||null;
-var ALL=[],F={kind:"all",theme:"all",status:"all",aud:"all",q:""};
+var ALL=[],F={kind:"all",theme:"all",status:"all",aud:"all",q:"",sort:"theme"};
+try{if(localStorage.getItem("estus-clip-sort")==="new")F.sort="new"}catch(e){}
 var toastT;function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove("on")},1600)}
 function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg)},function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(msg)}catch(e){window.prompt("Copy:",t)}a.remove()})}
 function lab(list,id){var x=(list||[]).filter(function(o){return o.id===id})[0];return x?x.label:(id||"")}
@@ -253,7 +255,7 @@ grab("shorts.html","state").then(function(S){
     var file=(c.source||"").split(" > ").pop();
     ALL.push({kind:"broll",theme:"b-"+c.category,themeLabel:lab(T.category,c.category),title:c.name,img:c.img,dur:c.duration,
       pills:[lab(T.shot,c.shot),lab(T.orient,c.orient).replace(/ .*/,""),brands[c.brand]&&c.brand!=="estus"?brands[c.brand]:""].filter(Boolean),
-      privacy:c.privacy,file:file,link:c.drive?FILE(c.drive):"",
+      privacy:c.privacy,file:file,link:c.drive?FILE(c.drive):"",filmed:c.filmed||"",
       hay:[c.name,c.subject,file,(c.tags||[]).join(" "),(c.topics||[]).map(function(t){return lab(T.topics,t)}).join(" "),lab(T.category,c.category),c.location,c.notes,c.mood].join(" ").toLowerCase()});
   });
 }).catch(function(e){brollNote='B-roll could not load ('+esc(e.message)+'). Open <a href="shorts.html#library">Shorts Studio</a> or the 01 B-roll folder above.'}).then(function(){build();draw()});
@@ -287,6 +289,10 @@ function build(){
   themes();stats();
   $("q").addEventListener("input",function(){F.q=this.value.trim().toLowerCase();draw()});
   $("hideInt").addEventListener("change",draw);
+  [].forEach.call($("f-sort").querySelectorAll(".chip"),function(b){
+    b.setAttribute("aria-pressed",b.dataset.sort===F.sort);
+    b.addEventListener("click",function(){F.sort=b.dataset.sort;try{localStorage.setItem("estus-clip-sort",F.sort)}catch(e){}[].forEach.call($("f-sort").querySelectorAll(".chip"),function(x){x.setAttribute("aria-pressed",x===b)});draw()});
+  });
   var h=location.hash.replace("#","");
   if(h==="broll"||h==="podcast"){[].forEach.call($("f-kind").querySelectorAll(".chip"),function(x){if(x.dataset.v===h)x.click()})}
   else if(PODS_SLUG[h]){$("q").value=PODS_SLUG[h].id;F.q=PODS_SLUG[h].id.toLowerCase()}
@@ -329,7 +335,9 @@ function draw(){
     if(hide&&c.privacy==="internal")return false;
     return words.every(function(w){return c.hay.indexOf(w)>-1});
   });
-  list.sort(function(a,b){
+  if(F.sort==="new")list.sort(function(a,b){
+    return String(b.filmed||"").localeCompare(String(a.filmed||""))||(a.kind===b.kind?(a.kind==="podcast"?b.id.localeCompare(a.id):a.title.localeCompare(b.title)):(a.kind==="broll"?-1:1))});
+  else list.sort(function(a,b){
     if(a.kind!==b.kind)return a.kind==="broll"?-1:1;
     if(a.kind==="podcast"&&F.kind==="podcast")return (RANK[a.st]-RANK[b.st])||a.id.localeCompare(b.id);
     return a.themeLabel===b.themeLabel?a.title.localeCompare(b.title):a.themeLabel.localeCompare(b.themeLabel)});

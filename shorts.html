@@ -120,7 +120,7 @@ textarea:where(:not(#pb *)){resize:vertical;line-height:1.45}
 .page-h p:where(:not(#pb *)){margin:0;color:var(--muted);font-size:14px;flex-basis:100%;max-width:68ch;order:3}
 .page-h .btn:where(:not(#pb *)){margin-left:auto}
 .filters:where(:not(#pb *)){display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:16px}
-@media (min-width:640px){.filters:where(:not(#pb *)){grid-template-columns:2fr 1fr 1fr 1fr}}
+@media (min-width:640px){.filters:where(:not(#pb *)){grid-template-columns:2fr 1fr 1fr 1fr 1fr}}
 .grid:where(:not(#pb *)){display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .grid .grp:where(:not(#pb *)){grid-column:1/-1;margin:18px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line,rgba(127,127,127,.3));font-size:17px;font-weight:800}.grid .grp:where(:not(#pb *)):first-child{margin-top:0}.grid .grp span:where(:not(#pb *)){font-size:13px;font-weight:500;opacity:.65;margin-left:6px}
 .card:where(:not(#pb *)){background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
@@ -1056,7 +1056,8 @@ var draft=savedDraft?Object.assign(blankDraft(),savedDraft):startDraft();
 function saveDraft(){lsSet(LS_DRAFT,draft)}
 
 var api=null, assetsApi=null, storeMode='connecting', readOnly=false, dirty=false;
-var brollQ='', libQ='', libCat='', libBrand='', libTodo='', openLists={};
+var brollQ='', libQ='', libCat='', libBrand='', libTodo='', libSort='', openLists={};
+try{libSort=localStorage.getItem('estus-broll-sort')||''}catch(e){}
 var fb={brand:'estus',category:'',shot:'',subject:'',filmed:''};
 
 function adoptLocal(){var l=lsGet(LS_STATE);if(valid(l)&&(l.savedAt||0)>(S.savedAt||0)){S=normalise(l);render()}}
@@ -1252,17 +1253,19 @@ function refreshBroll(){
 }
 
 /* ---------- library tab ---------- */
+function fmtDate(d){var m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return String(d);return (+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+m[1]}
 function privacyPill(c){return c.privacy==='blur'?'<span class="pill warn">Needs blur</span>':c.privacy==='internal'?'<span class="pill warn">Internal only</span>':''}
 function gridHTML(){
   var list=S.broll.filter(function(c){return matches(c,libQ)&&(!libCat||c.category===libCat)&&(!libBrand||c.brand===libBrand)&&(!libTodo||missing(c).length)});
   if(!list.length)return '<p class="empty">'+(S.broll.length?'No clips match those filters.':'No clips yet. Add your first one with a screenshot of the scene.')+'</p>';
   var cats=S.tax.category.map(function(x){return x.id}), rank=function(c){var i=cats.indexOf(c.category);return i<0?cats.length:i};
-  list=list.slice().sort(function(a,b){return rank(a)-rank(b)||String(a.name).localeCompare(String(b.name))});
+  if(libSort==='new')list=list.slice().sort(function(a,b){return String(b.filmed||'').localeCompare(String(a.filmed||''))||String(a.name).localeCompare(String(b.name))});
+  else list=list.slice().sort(function(a,b){return rank(a)-rank(b)||String(a.name).localeCompare(String(b.name))});
   var last=null;
   return list.map(function(c){
-    var head='';if(c.category!==last){last=c.category;var cnt=list.filter(function(x){return x.category===c.category}).length;head='<h3 class="grp">'+esc(tl('category',c.category)||'No category yet')+' <span>'+cnt+' clip'+(cnt===1?'':'s')+'</span></h3>'}
+    var head='';if(libSort!=='new'&&c.category!==last){last=c.category;var cnt=list.filter(function(x){return x.category===c.category}).length;head='<h3 class="grp">'+esc(tl('category',c.category)||'No category yet')+' <span>'+cnt+' clip'+(cnt===1?'':'s')+'</span></h3>'}
     var n=(draft.broll||[]).indexOf(c.id), ms=missing(c);
-    var meta=[tl('shot',c.shot),tl('orient',c.orient),c.duration].filter(Boolean).map(esc).join(' &middot; ');
+    var meta=[tl('shot',c.shot),tl('orient',c.orient),c.duration,libSort==='new'&&c.filmed?'Filmed '+fmtDate(c.filmed):''].filter(Boolean).map(esc).join(' &middot; ');
     var where=[labelOf('brand',c.brand),tl('category',c.category)].filter(Boolean).map(esc).join(' &middot; ');
     var tags=(c.topics||[]).map(function(t){return tl('topics',t)}).filter(Boolean).concat(c.tags||[]);
     var status=ms.length?'<span class="pill warn">Needs tagging</span>':'<span class="pill ok">Complete</span>';
@@ -1279,7 +1282,8 @@ function libraryHTML(){
   '<div class="filters"><input type="search" id="libSearch" placeholder="Search name, topic or tag" aria-label="Search clips" value="'+esc(libQ)+'">'+
   '<select id="libCat" aria-label="Category">'+optsel(S.tax.category,libCat,'All categories')+'</select>'+
   '<select id="libBrand" aria-label="Brand">'+optsel(S.groups.brand,libBrand,'All brands')+'</select>'+
-  '<select id="libTodo" aria-label="Tagging status"><option value="">All clips</option><option value="1"'+(libTodo?' selected':'')+'>Needs tagging</option></select></div>'+
+  '<select id="libTodo" aria-label="Tagging status"><option value="">All clips</option><option value="1"'+(libTodo?' selected':'')+'>Needs tagging</option></select>'+
+  '<select id="libSort" aria-label="Sort clips"><option value="">Sort: by category</option><option value="new"'+(libSort==='new'?' selected':'')+'>Sort: newest first</option></select></div>'+
   '<div class="grid" id="libGrid">'+gridHTML()+'</div>';
 }
 
@@ -1516,6 +1520,7 @@ app.addEventListener('change',function(e){
   else if(el.id==='libCat'){libCat=el.value;document.getElementById('libGrid').innerHTML=gridHTML()}
   else if(el.id==='libTodo'){libTodo=el.value;document.getElementById('libGrid').innerHTML=gridHTML()}
   else if(el.id==='libBrand'){libBrand=el.value;document.getElementById('libGrid').innerHTML=gridHTML()}
+  else if(el.id==='libSort'){libSort=el.value;try{localStorage.setItem('estus-broll-sort',libSort)}catch(e){}document.getElementById('libGrid').innerHTML=gridHTML()}
 });
 app.addEventListener('toggle',function(e){var d=e.target;if(d&&d.tagName==='DETAILS'&&d.dataset.lg)openLists[d.dataset.lg]=d.open},true);
 window.addEventListener('hashchange',function(){render();if(!pbScroll())window.scrollTo(0,0)});
