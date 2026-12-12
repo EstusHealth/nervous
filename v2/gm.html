@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>GM Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+<script src="manual-data.js"></script><script src="manual.js"></script>
+<style>
+.gm-good{--c:var(--g-good);--ct:var(--g-good-t)}
+.gm-seats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.gm-seat{background:var(--g-surface);border:1px solid var(--g-rule);padding:18px;min-width:0}
+.gm-seat .t{font:700 13px var(--g-cond);text-transform:uppercase;letter-spacing:.14em;margin-bottom:8px}
+.gm-seat ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.gm-seat.player{color:var(--g-muted)}
+.gm-seat.player .t{color:var(--g-muted)}
+.gm-seat.gm{border-color:var(--g-plum);box-shadow:inset 5px 0 0 var(--g-plum)}
+.gm-seat.gm .t{color:var(--g-plum)}
+.gm-q{font-weight:600;border-left:3px solid var(--c);padding-left:10px;margin-top:auto!important}
+.gm-steps{display:flex;flex-wrap:wrap;gap:6px}
+.gm-steps span{font:700 12px var(--g-cond);text-transform:uppercase;letter-spacing:.1em;padding:5px 10px;border:1px solid var(--g-rule);background:var(--g-bg)}
+.row-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gm-lbl{font:700 12px var(--g-cond);text-transform:uppercase;letter-spacing:.12em;color:var(--g-muted);margin-bottom:8px!important}
+.pv-rows{display:flex;flex-direction:column;gap:10px}
+.pv-row{display:grid;grid-template-columns:110px minmax(0,1.3fr) auto 110px 110px;gap:10px;align-items:end;padding:12px;background:var(--g-bg);border:1px solid var(--g-rule);border-left:5px solid var(--vc)}
+.pv-row .vn{font:800 18px var(--g-display);text-transform:none;color:var(--vc);align-self:center}
+.pv-days{display:flex;gap:3px;flex-wrap:wrap}
+.pv-days button{width:34px;height:38px;border:1px solid var(--g-rule);background:var(--g-surface);cursor:pointer;font:600 12px var(--g-cond);text-transform:uppercase}
+.pv-days button[aria-pressed="true"]{background:var(--vc);border-color:var(--vc);color:var(--g-surface)}
+.pv-sum{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;font:600 15px var(--g-cond);text-transform:uppercase;letter-spacing:.05em}
+.pv-sum b{font:800 30px var(--g-display);font-variant-numeric:tabular-nums}
+.pv-sum .pv-v{color:var(--vc)}
+.pv-weekbox{overflow-x:auto;border:1px solid var(--g-rule)}
+.pv-week{display:grid;grid-template-columns:repeat(7,minmax(88px,1fr));min-width:640px;background:var(--g-rule);gap:1px}
+.pv-day{background:var(--g-bg);padding:8px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.pv-day h5{margin:0;font:700 12px var(--g-cond);text-transform:uppercase;letter-spacing:.12em;color:var(--g-muted)}
+.pv-blk{border-left:4px solid var(--vc);background:var(--g-surface);padding:5px 7px;font-size:13px;line-height:1.3}
+.pv-blk b{display:block;font:600 13px var(--g-cond);text-transform:uppercase;letter-spacing:.03em}
+.pv-blk span{color:var(--g-muted);font-variant-numeric:tabular-nums}
+.pv-open{font-size:13px;color:var(--g-muted)}
+#pv_text{white-space:pre-wrap;background:var(--g-bg);border:1px solid var(--g-rule);padding:10px;font-size:14px;margin:0}
+.reps{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.reps button{aspect-ratio:1;max-width:100%;border:1px solid var(--g-rule);background:var(--g-bg);cursor:pointer;font:600 12px var(--g-cond);color:var(--g-muted);padding:0}
+.reps button.d{background:var(--g-good);border-color:var(--g-good);color:var(--g-surface)}
+.reps button.m{background:var(--g-warn-t);border-color:var(--g-warn);color:var(--g-warn)}
+.hb-msg{font-size:16px;margin-top:8px!important;min-height:1.5em}
+@media (max-width:860px){
+.g-pair .arrow{transform:rotate(90deg);padding:4px}
+.gm-seats{grid-template-columns:1fr}
+.pv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pv-row .vn,.pv-row .g-fld.nm,.pv-row .pv-dw{grid-column:1/-1}
+}
+@media (max-width:520px){
+.reps{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+
+
+<div class="g-root"><header class="g-hero"><div class="g-wrap"><div><p class="g-eyebrow">ACT for clinicians · The director's box</p><h1>Run it like the <em>GM</em></h1><p class="g-lead">In session you're the player. You take the hits and make the plays. GM Mode is stepping up to the box for 60 seconds. You see the whole field, read the scouting report, and call plays from the team's mission, not from the panic.</p><div class="g-meta"><span>ACT, made simple</span><span>Master calendar</span><span>Habits</span></div></div><ol class="g-side"><li style="--h:#D58FC1"><span class="n">1</span><p><b>Step up to the box</b><span class="w">See the whole field</span></p></li><li style="--h:#6FA8D2"><span class="n">2</span><p><b>Read the report</b><span class="w">What story is scouting telling me?</span></p></li><li style="--h:#C9CCD2"><span class="n">3</span><p><b>Check the mission</b><span class="w">What does this team stand for?</span></p></li><li style="--h:#5FC38A"><span class="n">4</span><p><b>Call the play</b><span class="w">One small step, booked in the calendar</span></p></li></ol></div></header>
+<nav class="g-rail" aria-label="Sections"><div class="g-wrap"><a href="#seat">Player or GM</a><a href="#office">Front office</a><a href="#reset">60-second reset</a><a href="#schedule">The schedule</a><a href="#reps">Habits</a><a href="#film">Film review</a><a href="#practice">Practice</a></div></nav>
+
+<section class="g-s" id="seat"><div class="g-wrap"><div class="g-head"><p class="g-eyebrow">Two seats</p><h2>Player or GM?</h2><p>You're still the clinician. GM Mode is a seat you can step into whenever the week starts running you.</p></div><div class="g-blocks">
+<div class="gm-seats"><div class="gm-seat player"><p class="t">Player seat</p><ul><li>Reacts to every hit as it lands</li><li>Every worry feels like an order</li><li>Says yes to every request</li><li>The calendar fills from the outside in</li><li>Habits run on motivation</li></ul></div><div class="gm-seat gm"><p class="t">GM seat</p><ul><li>Sees the whole season, not just this play</li><li>Worries are reports to read</li><li>Decides from the mission</li><li>The calendar is built from values first</li><li>Habits run on the schedule</li></ul></div></div>
+<div class="g-call g-plum"><strong>This is ACT.</strong> Stepping up to the box is self-as-context: you're the one noticing, not the noise. The rest of the page is the other five skills, given a job in the front office.</div>
+</div></div></section>
+
+<section class="g-s" id="office"><div class="g-wrap"><div class="g-head"><p class="g-eyebrow">The six ACT skills</p><h2>Your front office</h2><p>Every department has a job. The GM listens to all of them and lets none of them run the team.</p></div><div class="g-blocks"><div class="g-cards" style="--cols:3">
+<article class="g-card g-blue"><span class="tag">Unhook · Defusion</span><h3>Scouting</h3><p>Threat detection. Its job is to spot danger, so it always finds some.</p><p class="gm-q">“What story are they telling me?”</p></article>
+<article class="g-card g-navy"><span class="tag">Make room · Acceptance</span><h3>Medical staff</h3><p>Your body and feelings. Tight chest, dread, fatigue. Real data, not a reason to sit out.</p><p class="gm-q">“What's on the injury report, and can we play with it?”</p></article>
+<article class="g-card g-teal"><span class="tag">Come back · Present moment</span><h3>Sideline</h3><p>This play, this client, this note. Not last week's loss or next quarter's numbers.</p><p class="gm-q">“What's the next play?”</p></article>
+<article class="g-card g-plum"><span class="tag">Step back · Self-as-context</span><h3>The GM box</h3><p>Up high, glass in front. You see the field and every department at once.</p><p class="gm-q">“What does the whole field look like?”</p></article>
+<article class="g-card g-coal"><span class="tag">Know your why · Values</span><h3>Franchise mission</h3><p>What the team stands for. A direction you keep choosing, not a trophy you win once.</p><p class="gm-q">“What does this team stand for?”</p></article>
+<article class="g-card gm-good"><span class="tag">Take the step · Committed action</span><h3>The schedule</h3><p>Where the mission becomes real. If it matters, it's booked. Then you show up.</p><p class="gm-q">“What's booked, and did we show up?”</p></article>
+</div></div></div></section>
+
+<section class="g-s" id="reset"><div class="g-wrap"><div class="g-head"><p class="g-eyebrow">Try it</p><h2>The 60-second GM reset</h2><p>Use it when scouting is loud: between clients, at 2am, before a hard email. It opens with an example.</p></div><div class="g-blocks"><div class="g-tool g-blue">
+<div class="gm-steps"><span>1 Step up</span><span>2 Read the report</span><span>3 Check the mission</span><span>4 Call the play</span></div>
+<div class="g-fld"><label for="rs_w">Scouting report: what's the worry?</label><input id="rs_w" value="A clinician is going to resign and the whole thing falls over"></div>
+<div class="g-fld"><label for="rs_s">Name the story in a few words</label><input id="rs_s" value="it all falls over"></div>
+<div class="g-fld"><label for="rs_a">Is there a play this week?</label><select id="rs_a"><option value="y" selected>Yes, there's something I can do</option><option value="n">No, it's noise right now</option></select></div>
+<div class="g-row2"><div class="g-fld"><label for="rs_v">The mission it serves</label><input id="rs_v" value="building a team people want to stay in"></div><div class="g-fld" id="rs_pw"><label for="rs_p">The play</label><input id="rs_p" value="book a 30-minute check-in with each clinician"></div></div>
+<div class="g-fld" id="rs_ww"><label for="rs_when">When, on the master calendar</label><input id="rs_when" value="Tuesday 9am"></div>
+<div class="g-out" id="rs_out"></div>
+<div class="row-btns"><button class="g-btn sm" type="button" data-copy="rs_out">Copy</button><span class="g-msg"></span></div>
+</div></div></div></section>
+
+<section class="g-s" id="schedule"><div class="g-wrap"><div class="g-head"><p class="g-eyebrow">Values on the calendar</p><h2>The schedule is the strategy</h2><p>The master calendar already puts anchors in first. GM Mode adds the why: every protected block is a value you can see. If it's not on the master calendar, it doesn't exist.</p></div><div class="g-blocks">
+<div class="g-terms" style="--cols:3"><div class="g-coal"><b>Book it like a client</b><span>Same respect, same notice to move it. You wouldn't cancel a client for an email.</span></div><div class="g-teal"><b>Move it, don't delete it</b><span>If a block gets bumped, rebook it the same week.</span></div><div class="g-navy"><b>Rest is a value block</b><span>Recovery protects every other value. Book it first.</span></div></div>
+<div class="g-tool g-coal">
+<p style="font-size:16px">Pick up to three values. Give each one a protected block. It opens with an example week.</p>
+<div id="pv_chips" class="gm-chips"></div>
+<div id="pv_rows" class="pv-rows"></div>
+<div class="pv-sum" id="pv_sum"></div>
+<div class="pv-weekbox"><div class="pv-week" id="pv_week"></div></div>
+<div class="row-btns"><button class="g-btn sm" type="button" id="pv_copy">Copy for the master calendar</button><button class="g-btn sm" type="button" id="pv_reset">Load example</button><span class="g-msg" id="pv_msg"></span></div>
+<pre id="pv_text" hidden></pre>
+</div>
+<div class="g-call warn"><strong>Protected doesn't mean rigid.</strong> For ADHD or PDA profiles, loose blocks and choices often hold better than strict times. Same rules we use with clients on the <a href="calendar.html">Calendar</a> page.</div>
+</div></div></section>
+
+<section class="g-s" id="reps"><div class="g-wrap"><div class="g-head"><p class="g-eyebrow">Committed action</p><h2>Habits are reps, not moods</h2><p>Committed action means doing the small thing again and again. A habit is what that looks like after enough reps. Four rules.</p></div><div class="g-blocks">
+<div class="g-flow" style="--n:4"><div class="g-node g-teal"><b>Tiny</b><span>Two minutes to start. Small enough to do on a bad day.</span></div><div class="g-node g-blue"><b>Anchored</b><span>After something that already happens. Your transition prompt is the cue.</span></div><div class="g-node g-coal"><b>Booked</b><span>On the master calendar, with a time. Not "sometime".</span></div><div class="g-node gm-good"><b>Reviewed</b><span>Checked every week in film review. Adjust, don't judge.</span></div></div>
+<div class="g-call g-teal"><strong>Never miss twice.</strong> Missing once is normal. The rep after a miss is the one that counts.</div>
+<div class="g-tool gm-good">
+<div class="g-row2"><div class="g-fld"><label for="hb_v">Because I care about</label><input id="hb_v" value="getting better at my craft"></div><div class="g-fld"><label for="hb_h">The habit</label><input id="hb_h" value="a weekly film review"></div></div>
+<div class="g-row2"><div class="g-fld"><label for="hb_t">The tiny version</label><input id="hb_t" value="open the master calendar and look at next week"></div><div class="g-fld"><label for="hb_c">The cue (after...)</label><input id="hb_c" value="my last client on Friday"></div></div>
+<div class="g-fld"><label for="hb_s">Booked on the master calendar</label><input id="hb_s" value="Friday 3:30pm, 15 minutes"></div>
+<div class="g-out" id="hb_out"></div>
+<div><p class="gm-lbl">Rep tracker · tap a day: done, missed, clear</p><div class="reps" id="hb_reps"></div><p class="hb-msg" id="hb_msg" aria-live="polite"></p></div>
+<div class="row-btns"><button class="g-btn sm" type="button" data-copy="hb_out">Copy habit</button><button class="g-btn sm" type="button" id="hb_clear">Clear tracker</button><span class="g-msg"></span></div>
+</div>
+</div></div></section>
+
+<section class="g-s" id="film"><div class="g-wrap"><div class="g-head"><p class="g-eyebrow">Every Friday</p><h2>Film review</h2><p>Your weekly reset, run as a GM. Fifteen minutes. Look at the tape, not at yourself.</p></div><div class="g-blocks"><div class="g-checks" style="--cols:2">
+<div class="g-check g-coal"><h4>Last week's tape <small data-count></small></h4><div class="g-grp">
+<label class="g-row"><input type="checkbox"><span class="bx"></span><span class="item">Blocks that held</span><span class="dots"></span><span class="resp">Counted</span></label>
+<label class="g-row"><input type="checkbox"><span class="bx"></span><span class="item">Blocks that got bumped</span><span class="dots"></span><span class="resp">By what?</span></label>
+<label class="g-row"><input type="checkbox"><span class="bx"></span><span class="item">Scouting's top story</span><span class="dots"></span><span class="resp">Named</span></label>
+<label class="g-row"><input type="checkbox"><span class="bx"></span><span class="item">Away moves on repeat</span><span class="dots"></span><span class="resp">Spotted</span></label>
+</div><div class="g-checkfoot"><span>Look back</span><button class="g-btn sm" type="button" data-clear>Clear</button></div></div>
+<div class="g-check gm-good"><h4>Next week's game plan <small data-count></small></h4><div class="g-grp">
+<label class="g-row"><input type="checkbox"><span class="bx"></span><span class="item">Value blocks</span><span class="dots"></span><span class="resp">Booked first</span></label>
+<label class="g-row"><input type="checkbox"><span class="bx"></span><span class="item">Bumped blocks</span><span class="dots"></span><span class="resp">Rebooked</span></label>
+<label class="g-row"><input type="checkbox"><span class="bx"></span><span class="item">Habit reps</span><span class="dots"></span><span class="resp">On the calendar</span></label>
+<label class="g-row"><input type="checkbox"><span class="bx"></span><span class="item">One adjustment</span><span class="dots"></span><span class="resp">Made</span></label>
+</div><div class="g-checkfoot"><span>Plan ahead</span><button class="g-btn sm" type="button" data-clear>Clear</button></div></div>
+</div></div></div></section>
+
+<section class="g-s" id="practice"><div class="g-wrap"><div class="g-head"><p class="g-eyebrow">Active recall</p><h2>Practice</h2></div><div class="g-blocks"><div class="g-quiz g-blue" data-q="[{&quot;s&quot;: &quot;Scouting says: \&quot;You are going to lose your best clinician.\&quot; What does the GM do?&quot;, &quot;o&quot;: [[&quot;Argue with it until the worry goes away.&quot;, 0, &quot;Arguing keeps you in the player seat, taking hits.&quot;], [&quot;Name it: \&quot;That is the losing-people story.\&quot; Then ask if there is a play this week.&quot;, 1, &quot;Read the report, name the story, decide from the mission.&quot;], [&quot;Restructure the whole business tonight.&quot;, 0, &quot;That is scouting running the team.&quot;]]}, {&quot;s&quot;: &quot;Which of these is a protected block built from a value?&quot;, &quot;o&quot;: [[&quot;Whatever time is left after clients.&quot;, 0, &quot;That is the calendar filling from the outside in.&quot;], [&quot;Gym, Monday, Wednesday and Friday at 6am, because health matters.&quot;, 1, &quot;A value, a time, and it is booked.&quot;], [&quot;Train when I feel like it.&quot;, 0, &quot;That runs on mood, not on the schedule.&quot;]]}, {&quot;s&quot;: &quot;A client asks for your protected Wednesday afternoon. What fits GM Mode?&quot;, &quot;o&quot;: [[&quot;Give it up. It is only your time.&quot;, 0, &quot;Your block is a booking too. Treat it like one.&quot;], [&quot;Offer another time, the way you would for any booked slot.&quot;, 1, &quot;Book it like a client: same respect.&quot;], [&quot;Cancel the block for the rest of the month.&quot;, 0, &quot;Move it, don&#x27;t delete it.&quot;]]}, {&quot;s&quot;: &quot;What is the best way to start a new habit?&quot;, &quot;o&quot;: [[&quot;An hour a day, every day, from Monday.&quot;, 0, &quot;Too big to keep on a bad week.&quot;], [&quot;Two minutes, after something that already happens, booked in the calendar.&quot;, 1, &quot;Tiny, anchored, booked.&quot;], [&quot;Wait until motivation shows up.&quot;, 0, &quot;Motivation is weather. The schedule is the climate.&quot;]]}, {&quot;s&quot;: &quot;You missed your film review last week. What now?&quot;, &quot;o&quot;: [[&quot;Drop it. Clearly not your thing.&quot;, 0, &quot;One miss is normal. It is not a verdict.&quot;], [&quot;Never miss twice: do a five-minute version this Friday.&quot;, 1, &quot;The rep after a miss is the one that counts.&quot;], [&quot;Do a double session to make up for it.&quot;, 0, &quot;Making it bigger makes the next miss more likely.&quot;]]}]"><div class="qh"><span class="pos"></span><span class="sc"></span></div><p class="said"></p><div class="opts"></div><div class="fb" hidden></div><div class="qn"><button class="g-btn primary nx" type="button" disabled>Next</button></div></div></div></div></section>
+<!--HUBREL-->
+<section class="g-s" id="more"><div class="g-wrap"><div class="g-head"><p class="g-eyebrow">Keep going</p><h2>Related</h2></div><div class="g-blocks"><div class="g-rel"><a class="g-blue" href="act.html"><b>ACT</b><span>The six processes</span></a><a class="g-plum" href="act-game.html"><b>Rematch With Fear</b><span>The ACT game and quiz</span></a><a class="g-teal" href="calendar.html"><b>Calendar management</b><span>The master calendar</span></a><a class="g-navy" href="culture.html"><b>Estus Culture</b><span>Lifestyle first</span></a></div></div></div></section>
+<!--/HUBREL-->
+<footer class="g-foot"><div class="g-wrap"><p>GM Mode · ACT for clinicians. A self-management tool, not therapy. Further reading: Russ Harris, <em>ACT Made Simple</em>; James Clear, <em>Atomic Habits</em>.</p></div></footer></div>
+<script>
+(function(){
+  // checklists
+  document.querySelectorAll('.g-check').forEach(function(box){
+    var ins=[].slice.call(box.querySelectorAll('input[type=checkbox]')),c=box.querySelector('[data-count]');
+    function up(){if(c)c.textContent=ins.filter(function(x){return x.checked}).length+' of '+ins.length}
+    ins.forEach(function(i){i.addEventListener('change',up)});
+    var clr=box.querySelector('[data-clear]');if(clr)clr.addEventListener('click',function(){ins.forEach(function(i){i.checked=false});up()});
+    up();
+  });
+  // toggle chips
+  document.querySelectorAll('[data-chips]').forEach(function(g){
+    var multi=g.getAttribute('data-chips')==='multi';
+    g.querySelectorAll('.g-chip').forEach(function(b){b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true';
+      if(!multi)g.querySelectorAll('.g-chip').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed',on);g.dispatchEvent(new Event('chips'));
+    })});
+  });
+  // quizzes
+  document.querySelectorAll('.g-quiz').forEach(function(el){
+    var Q=JSON.parse(el.getAttribute('data-q')),qi=0,score=0;
+    var pos=el.querySelector('.pos'),sc=el.querySelector('.sc'),said=el.querySelector('.said'),opts=el.querySelector('.opts'),fb=el.querySelector('.fb'),nx=el.querySelector('.nx');
+    function show(){
+      var q=Q[qi];pos.textContent=(qi+1)+' of '+Q.length;sc.textContent='Score '+score;said.textContent=q.s;fb.hidden=true;nx.disabled=true;
+      nx.textContent=qi===Q.length-1?'See score':'Next';opts.innerHTML='';
+      q.o.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];
+        b.addEventListener('click',function(){
+          opts.querySelectorAll('button').forEach(function(x,i){x.disabled=true;if(q.o[i][1])x.classList.add('right')});
+          if(o[1])score++;else b.classList.add('wrong');sc.textContent='Score '+score;
+          fb.innerHTML='';var t=document.createElement('b');t.textContent=o[1]?(q.ok||'Nice.'):'Not quite.';fb.appendChild(t);fb.appendChild(document.createTextNode(o[2]));fb.hidden=false;nx.disabled=false;nx.focus();
+        });opts.appendChild(b);});
+    }
+    nx.addEventListener('click',function(){
+      if(nx.dataset.done){delete nx.dataset.done;qi=0;score=0;show();return}
+      if(qi<Q.length-1){qi++;show();return}
+      said.textContent='You scored '+score+' of '+Q.length+'.';opts.innerHTML='';
+      fb.innerHTML='<b>Lock it in.</b>Run the ones you missed out loud with a colleague, three clean reps each.';fb.hidden=false;pos.textContent='Done';nx.textContent='Start again';nx.dataset.done=1;
+    });
+    show();
+  });
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var src=document.getElementById(b.getAttribute('data-copy')),t=src.value!==undefined?src.value:src.innerText,m=b.parentNode.querySelector('.g-msg');
+    function ok(){if(m){m.textContent='Copied';setTimeout(function(){m.textContent=''},2500)}}
+    function fail(){if(src.select){src.focus();src.select()}if(m)m.textContent='Selected. Copy with your keyboard.'}
+    try{navigator.clipboard.writeText(t).then(ok,fail)}catch(e){fail()}
+  })});
+})();
+</script><script>(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function trim(s){return s.trim().replace(/[.!]+$/,"")}
+
+/* ---------- 60-second reset ---------- */
+function reset(){
+  var w=trim($("rs_w").value)||"...",s=trim($("rs_s").value).replace(/^["“']|["”']$/g,"")||"worry",yes=$("rs_a").value==="y";
+  var v=trim($("rs_v").value)||"what matters",p=trim($("rs_p").value),when=trim($("rs_when").value);
+  $("rs_pw").hidden=!yes;$("rs_ww").hidden=!yes;
+  var h='<b>The GM call</b>Scouting reports: “'+esc(w)+'.”<br>That\'s the “'+esc(s)+'” story. Report noted.<br>';
+  h+= yes ? 'Mission: '+esc(v)+'.<br>The play: '+esc(p||"one small step")+(when?', '+esc(when):'')+'. It goes on the master calendar now.'
+          : 'No play this week. Thank scouting, and back to the next play on the field.';
+  $("rs_out").innerHTML=h;
+}
+["rs_w","rs_s","rs_a","rs_v","rs_p","rs_when"].forEach(function(id){$(id).addEventListener("input",reset);$(id).addEventListener("change",reset)});
+reset();
+
+/* ---------- values to protected blocks ---------- */
+var VALS=["Health","Family","Rest","Partner","Friends","Learning","Craft","Creativity","Fun","Community","Adventure","Faith"];
+var COLS=["var(--g-navy)","var(--g-teal)","var(--g-plum)"];
+var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var MINS=[15,30,45,60,90,120,180,240];
+function example(){return [
+  {v:"Health",name:"Gym",days:[0,2,4],start:"06:00",mins:60},
+  {v:"Family",name:"Dinner, phones away",days:[0,1,2,3],start:"18:00",mins:60},
+  {v:"Rest",name:"Lunch away from the screen",days:[0,1,2,3,4],start:"12:30",mins:45}]}
+var PV=load("gm_values",null);if(!Array.isArray(PV))PV=example();
+
+function fmt(t){var a=(t||"00:00").split(":"),h=+a[0],m=+a[1],ap=h>=12?"pm":"am";h=h%12||12;return h+(m?":"+(m<10?"0":"")+m:"")+ap}
+function hrs(x){return Math.round(x*10)/10}
+function col(i){return COLS[i%COLS.length]}
+
+function chips(){
+  $("pv_chips").innerHTML=VALS.map(function(v){var on=PV.some(function(b){return b.v===v});
+    return '<button class="g-chip g-coal" type="button" aria-pressed="'+on+'" data-v="'+v+'">'+v+'</button>'}).join("");
+  Array.prototype.forEach.call($("pv_chips").querySelectorAll("button"),function(b){b.addEventListener("click",function(){
+    var v=b.dataset.v,i=PV.findIndex(function(x){return x.v===v});
+    if(i>-1)PV.splice(i,1);
+    else{if(PV.length>=3){$("pv_msg").textContent="Three is plenty. Drop one first.";return}PV.push({v:v,name:"",days:[],start:"07:00",mins:30})}
+    $("pv_msg").textContent="";save("gm_values",PV);chips();rows();draw();
+  })});
+}
+function rows(){
+  $("pv_rows").innerHTML=PV.length?PV.map(function(b,i){
+    return '<div class="pv-row" style="--vc:'+col(i)+'"><span class="vn">'+esc(b.v)+'</span>'+
+    '<div class="g-fld nm"><label for="pv_n'+i+'">Protected block</label><input id="pv_n'+i+'" data-i="'+i+'" data-k="name" placeholder="e.g. Gym" value="'+esc(b.name)+'"></div>'+
+    '<div class="g-fld pv-dw"><label>Days</label><div class="pv-days">'+DAYS.map(function(d,j){return '<button type="button" data-i="'+i+'" data-d="'+j+'" aria-pressed="'+(b.days.indexOf(j)>-1)+'" aria-label="'+d+'">'+d.charAt(0)+'</button>'}).join("")+'</div></div>'+
+    '<div class="g-fld"><label for="pv_t'+i+'">Start</label><input type="time" id="pv_t'+i+'" data-i="'+i+'" data-k="start" value="'+esc(b.start)+'"></div>'+
+    '<div class="g-fld"><label for="pv_m'+i+'">Length</label><select id="pv_m'+i+'" data-i="'+i+'" data-k="mins">'+MINS.map(function(m){return '<option value="'+m+'"'+(m===b.mins?" selected":"")+'>'+(m<60?m+" min":hrs(m/60)+" h")+'</option>'}).join("")+'</select></div></div>'
+  }).join(""):'<p class="pv-open">Pick a value above to give it a protected block.</p>';
+  Array.prototype.forEach.call($("pv_rows").querySelectorAll("[data-k]"),function(el){
+    function up(){var b=PV[+el.dataset.i];b[el.dataset.k]=el.dataset.k==="mins"?+el.value:el.value;save("gm_values",PV);draw()}
+    el.addEventListener("input",up);el.addEventListener("change",up)});
+  Array.prototype.forEach.call($("pv_rows").querySelectorAll("[data-d]"),function(btn){btn.addEventListener("click",function(){
+    var b=PV[+btn.dataset.i],d=+btn.dataset.d,k=b.days.indexOf(d);
+    if(k>-1)b.days.splice(k,1);else{b.days.push(d);b.days.sort()}
+    btn.setAttribute("aria-pressed",String(k===-1));save("gm_values",PV);draw()})});
+}
+function draw(){
+  var tot=0;
+  var parts=PV.map(function(b,i){var h=b.days.length*b.mins/60;tot+=h;return '<span class="pv-v" style="--vc:'+col(i)+'">'+esc(b.v)+' '+hrs(h)+'h</span>'});
+  $("pv_sum").innerHTML='<span><b>'+hrs(tot)+'</b> hours a week protected</span>'+parts.join("");
+  $("pv_week").innerHTML=DAYS.map(function(d,j){
+    var list=[];PV.forEach(function(b,i){if(b.days.indexOf(j)>-1)list.push({b:b,i:i})});
+    list.sort(function(a,c){return a.b.start<c.b.start?-1:1});
+    return '<div class="pv-day"><h5>'+d+'</h5>'+(list.length?list.map(function(x){
+      return '<div class="pv-blk" style="--vc:'+col(x.i)+'"><b>'+esc(x.b.name||x.b.v)+'</b><span>'+fmt(x.b.start)+' · '+(x.b.mins<60?x.b.mins+"m":hrs(x.b.mins/60)+"h")+'</span></div>'}).join(""):'<span class="pv-open">Open</span>')+'</div>'
+  }).join("");
+}
+function asText(){
+  return "MASTER CALENDAR: PROTECTED BLOCKS\n"+PV.map(function(b){
+    return b.v+": "+(b.name||"(name it)")+" | "+(b.days.length?b.days.map(function(d){return DAYS[d]}).join(", "):"(pick days)")+" | "+fmt(b.start)+" | "+b.mins+" min"}).join("\n");
+}
+$("pv_copy").addEventListener("click",function(){
+  var t=asText(),pre=$("pv_text");
+  function ok(){pre.hidden=true;$("pv_msg").textContent="Copied"}
+  function fb(){pre.textContent=t;pre.hidden=false;var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);$("pv_msg").textContent="Selected. Copy it with your keyboard."}
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
+});
+$("pv_reset").addEventListener("click",function(){PV=example();save("gm_values",PV);$("pv_msg").textContent="";chips();rows();draw()});
+chips();rows();draw();
+
+/* ---------- habit builder ---------- */
+function habit(){
+  var v=trim($("hb_v").value),h=trim($("hb_h").value),t=trim($("hb_t").value),c=trim($("hb_c").value),s=trim($("hb_s").value);
+  $("hb_out").innerHTML='<b>The habit</b>After '+esc(c||"...")+', I\'ll '+esc(t||"...")+'.<br>Booked: '+esc(s||"pick a time")+'.<br>Building toward '+esc(h||"the habit")+', because I care about '+esc(v||"what matters")+'.';
+}
+["hb_v","hb_h","hb_t","hb_c","hb_s"].forEach(function(id){$(id).addEventListener("input",habit)});habit();
+
+var R=load("gm_reps",null);if(!Array.isArray(R)||R.length!==14)R=[1,1,0,0,0,0,0,0,0,0,0,0,0,0];
+function reps(){
+  $("hb_reps").innerHTML=R.map(function(x,i){
+    return '<button type="button" data-i="'+i+'" class="'+(x===1?"d":x===2?"m":"")+'" aria-label="Day '+(i+1)+': '+(x===1?"done":x===2?"missed":"not marked")+'">'+(i+1)+'</button>'}).join("");
+  Array.prototype.forEach.call($("hb_reps").querySelectorAll("button"),function(b){b.addEventListener("click",function(){var i=+b.dataset.i;R[i]=(R[i]+1)%3;save("gm_reps",R);reps()})});
+  var done=R.filter(function(x){return x===1}).length,last=-1;
+  for(var i=R.length-1;i>=0;i--){if(R[i]){last=i;break}}
+  var m;
+  if(last<0)m="Tap a day after you do the rep.";
+  else if(R[last]===2&&last>0&&R[last-1]===2)m="Missed twice. No drama. Make the tiny version even smaller, and go again.";
+  else if(R[last]===2)m="Missed one. Never miss twice: the next rep is the one that counts.";
+  else m=done+(done===1?" rep":" reps")+" done. That's committed action.";
+  $("hb_msg").textContent=m;
+}
+$("hb_clear").addEventListener("click",function(){R=R.map(function(){return 0});save("gm_reps",R);reps()});
+reps();
+})();
+</script></body>
+</html>
