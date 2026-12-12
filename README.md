@@ -1,47 +1,35 @@
-# Estus Training Hub
+# Estus Training Manual
 
-Estus Health's internal staff training intranet. A landing page plus one page per training.
+Estus Health's internal staff training intranet, laid out as a field manual (rebuilt December 2026). Paper and ink, mono labels, every page numbered.
 
-The landing page is a file explorer: quick links across the top, a nested tree on the left (folder, group, training) and the selected item on the right. On phones the detail opens under the row you tap. Every entry lives in `hub-data.js`: `M` (one per page), `HUB` (folders and groups) and `QUICK` (quick links). Deep links: `index.html#slug`, `#suite`, `#f-folder`, `#g-group`. A page that belongs to a suite opens its suite. Old links (`#templates`, `#f-runs`, `#g-way` and so on) still land in the right place.
+- **Today** (`index.html`): your Start path with the next step, your daily tools (keys 1 to 9) and the latest amendments.
+- **Contents** (`contents.html`): every page by section and chapter, with filters by kind and role, and your ticks.
+- **Find anything**: `/` or Ctrl+K (Cmd+K on a Mac) on any page.
 
-Some trainings are **suites**: several pages that act as one training with tabs. They are listed once on the hub, and each page shows a tab bar under the black hub bar. The pages stay separate files on purpose, so every draft, tick, saved setting and `#section` link keeps working.
+## Numbering
 
-Each page lives in one place. **Start** is a numbered path that points at pages in their home folders. A group can add `also` entries that live elsewhere; they show as See also.
+Four sections, each split into chapters. A page's code is its chapter number plus its place in the chapter (20.3.2 is the second page of chapter 20.3).
 
-| Folder | Group | Entries (suites in bold, with their pages) |
-| --- | --- | --- |
-| Start | (numbered path) | `culture`, `playbook`, `neuroaffirming`, `journey`, **Lead to First Session**, **Small Hinges**, `check` |
-| Clients | The tracker | `journey` |
-| Clients | 1. Lead and welcome call | **Lead to First Session** (`nurture`, `welcome`). See also `gp` |
-| Clients | 2. Assess | `assessments` (Assessment Atlas), `fca`, `ptd` (Potential to Drive), `ftd` (Medical Fitness to Drive), `sensory` (Sensory Profile Report) |
-| Clients | 3. Plan goals | `goals` (Goal Plan, SMART goals). See also `otmodels`, **Small Hinges** |
-| Clients | 4. Report and review | `summary` (Therapy Service Summary), `letter` (Letter of Support) |
-| Therapy | Foundations | `neuroaffirming` (Neuroaffirming Practice), `nervous`, **Executive Function and Problem Solving** (`executive-function`, `problem-solving`), `ot-models` (OT Models and Frames) |
-| Therapy | Programs | **Small Hinges** (`hinges`, `sleep`, `morning`, `energy`, `load`, `transition`, `shutdown`), `gaming` |
-| Therapy | Approaches | `act` (plus `act-game`), **CBT and Core Beliefs** (`cbt`, `beliefs`), `mi`, `sport-psych` (Sport Psychology map) |
-| Therapy | Client handouts | `chaining` (forward or backward chaining plan), `prompts` (Prompt Hierarchy Guide for support workers), `planner` (Student Planner). See also `goals` |
-| Growth | | `growth` (Growth HQ, start here), **Content Studio** (`footage` (Clip Library), `shorts`, `must-be-nice`), **Ads and Copy** (`meta`, `copy`), `gp`. Shared data and rules: `growth.js` |
-| Me at Estus | Who we are | `culture`, `playbook` |
-| Me at Estus | Your week | **Your Week** (`calendar`, `gm`), `signature` (Gmail email signature) |
-| Me at Estus | Your growth | `check`, `accelerator`, `self-mastery` (Self-Mastery Shelf: six books on habits, decisions and self-control, chapter by chapter, graded against the research and mapped to Stoicism) |
+| Section | Chapters |
+| --- | --- |
+| 10 Clients | 10.1 The client journey (`journey`), 10.2 Lead to first session (`nurture`, `welcome`), 10.3 Assess (`assessments`, `fca`, `ptd`, `ftd`, `sensory`), 10.4 Plan goals (`goals`), 10.5 Report and review (`summary`, `letter`) |
+| 20 Therapy | 20.1 Foundations (`neuroaffirming`, `nervous`, `ot-models`), 20.2 Executive function (`executive-function`, `problem-solving`), 20.3 Small Hinges (`hinges`, `sleep`, `morning`, `energy`, `load`, `transition`, `shutdown`), 20.4 Approaches (`act` plus `act-game`, `cbt`, `beliefs`, `mi`, `gaming`, `sport-psych`), 20.5 Client handouts (`chaining`, `prompts`, `planner`) |
+| 30 Growth | 30.1 Growth HQ (`growth`), 30.2 Content studio (`footage`, `shorts`, `must-be-nice`), 30.3 Ads and copy (`meta`, `copy`), 30.4 Referrers (`gp`) |
+| 40 Me at Estus | 40.1 Who we are (`culture`, `playbook`), 40.2 Your week (`calendar`, `gm`, `signature`), 40.3 Your growth (`check`, `accelerator`, `self-mastery`) |
 
-## The top bar: hub-data.js and nav.js
+## The shell: manual-data.js, manual.js, manual.css
 
-Every page loads, in `<head>`: `theme.js`, `suite.js`, then `<script src="hub-data.js" defer></script><script src="nav.js" defer></script>`. The hub loads `hub-data.js` without `defer`, because its own script reads it.
+Every page loads, in `<head>`, the fonts (Archivo and IBM Plex Mono), `manual.css`, then `<script src="manual-data.js"></script><script src="manual.js"></script>` (not deferred).
 
-- `hub-data.js` is the one list of pages, folders and quick links. Everything sits in one global, `ESTUS_HUB` (`M`, `HUB`, `PARENT`, `HOME`, `QUICK`), so it never clashes with a page's own names (several pages have their own `HUB`). It needs `suite.js` first.
-- `nav.js` adds, on every page: the five folder tabs (Start, Clients, Therapy, Growth, Me at Estus) as a row in the black hub bar, with the page's own folder lit; a **Menu** button (also `/` or Ctrl+K, Cmd+K on a Mac) that opens search across every page and suite tab, the quick links and the full map; and a **More in** strip at the end of each training page with the rest of its group. Builders get the Menu button in their own top bar, and their back link opens their own entry on the hub.
-- Change a folder, a group or a quick link in `hub-data.js` and the hub, the tabs, the Menu and the strips all follow.
+- `manual-data.js` is the one list: `P` (every page: title, file, kind, one line, who for), `SECTIONS` (sections and chapters, in reading order), `START` (the Start path), `TOOLS` (default daily tools) and `REV` (amendments shown on Today, newest first). Codes, homes and the reading order are worked out from it.
+- `manual.js` sets light or dark before first paint, then draws the top bar (sections, Find anything, light/dark), the running head (where you are, Pin to Today, Mark done, Next), chapter tabs when a chapter has more than one page, the page code on a guide's title block, the section-rail highlight, Previous and Next, and the footer.
+- `manual.css` holds the tokens (`--m-*`) and every component. It also maps the old page tokens (`--g-*`, `--bg`, `--ink`, `--display` and so on) onto the manual, which is why older pages restyle without changing their content.
 
-## Suites: suite.js
+Progress ticks are `hub_done` (same key as before the rebuild, so nobody lost ticks), pins are `m_pins`, the Today name is `m_name` and the theme is `hub_theme`. All save in each person's own browser only. Builders and handouts have no Mark done.
 
-`suite.js` is the one source for suites. `HUB_SUITES` lists each suite: its title, pill, description, what's inside, who it's for, and `parts`, each `[file, tab label, progress slug]`. The slug must match the `s` in that page's Mark done script.
+To add a page: copy a page of the same kind, add it to `P` and to one chapter in `SECTIONS` in `manual-data.js`, and add a line here. Each page lives in one chapter only. Old links like `index.html#fca` or `#f-clients` still land on the right page or section.
 
-- The hub loads it in `<head>` and shows each suite as one entry. A suite counts as done when all its pages are done; progress still counts pages (37).
-- Each member page loads `<script src="suite.js"></script>` right after `theme.js`, not deferred. It puts the tab bar in the moment the hub bar is parsed, before the rest of the page, so `#section` links and page scripts see the final layout. The bar copies the hub bar's side margins and width, and moves any space below the hub bar to below the tabs, so content sits exactly one bar lower than before.
-- To add a page to a suite: add it to `parts`, and take its slug out of `HUB` in `hub-data.js` (it is listed through the suite). Every page already loads `suite.js`. To make a new suite, add it to `HUB_SUITES` and put its `id` in a folder or group in `HUB`.
-
-Progress ticks and tool drafts save in each person's own browser only.
+Guide pages use the `g-` components (`g-hero`, `g-rail`, `g-s`, `g-card`, `g-steps`, `g-check`, `g-call` and so on). Sections number themselves. A `g-side` list is labelled Procedure when its numbers run 1, 2, 3, and At a glance otherwise.
 
 ## Assessment Atlas
 
@@ -59,9 +47,6 @@ Progress ticks and tool drafts save in each person's own browser only.
 
 `executive-function.html` maps ten EF skills, 13 models and 34 supports. Supports sit in the `SUPPORTS` array: `layer` (`env`, `routine`, `tool`, `skill`, in that order of preference), the skills it helps (`b`), age groups and an optional hub page. Skills link to the BRIEF-2 and WCPA entries on the Assessment Atlas.
 
-## Light and dark mode
-
-`theme.js` is loaded in the `<head>` of every page. It adds a Light/Dark button to the top bar and saves the choice in the browser (`hub_theme`), shared across every page. With no choice saved, pages follow the device setting. New pages need `<script src="theme.js"></script>` before `</head>` and the usual `:root[data-theme="light"|"dark"]` token blocks.
 
 ## growth.js: one source for Growth
 
@@ -175,6 +160,6 @@ Static site, no build step. `index.html` is the hub, every other `.html` file is
 
 On Vercel: import this repo, set **Framework Preset** to **Other**, leave the build command empty and the output directory as the root. Every push to `main` deploys.
 
-This is internal material. Search engines are blocked (`robots.txt` and a `noindex` tag on every page), but anyone with the link can still open it. Turn on Vercel Deployment Protection if it should need a login.
+This is internal material. Search engines are blocked (`robots.txt` and a `noindex` tag on every page), but anyone with the link can still open it. Turn on Vercel Deployment Protection if it should need a login. Pictures live in `img/` and pages use `/img/...` paths.
 
 Local preview: `npx serve .` then open http://localhost:3000.
