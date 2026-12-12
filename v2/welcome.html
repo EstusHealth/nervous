@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Estus Welcome Call Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="manual.css">
+<script src="manual-data.js"></script><script src="manual.js"></script>
+<style>
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+</style>
+</head>
+<body>
+
+
+
+
+
+
+<style>
+:root{--bg:#FBFAF8;--surface:#FFFFFF;--sunk:#EEF1F7;--fg:#090909;--muted:#3F434B;--rule:#D5D8DE;--edge:#090909;--ink:#090909;--on-ink:#FBFAF8;--navy:#344982;--blue:#2F6F9E;--teal:#2CA5B8;--plum:#8E4A7B;--good:#2E7D4F;--good-t:#DDEFE3;--warn:#8A5608;--warn-t:#F6E8D2;--bad:#B23A3A;--bad-t:#F5DEDE;--display:Oswald,Impact,"Arial Narrow",sans-serif;--body:Barlow,"Segoe UI",system-ui,sans-serif;--cond:"Barlow Semi Condensed",Barlow,"Arial Narrow",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1216;--surface:#161A20;--sunk:#1D222A;--fg:#ECEEF1;--muted:#A9AFB9;--rule:#2C323C;--edge:#4A5260;--ink:#05070A;--on-ink:#ECEEF1;
+  --navy:#8299DA;--blue:#6FA8D2;--teal:#4CC3D4;--plum:#D58FC1;
+  --good:#5FC38A;--good-t:#16301F;--warn:#E0A64A;--warn-t:#33270F;--bad:#EC7B7B;--bad-t:#3A1A1A;color-scheme:dark}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.inner{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--navy)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mast{background:var(--ink);color:var(--on-ink)}
+.mast .inner{padding-block:22px 26px;display:flex;flex-direction:column;gap:10px}
+.stripe{display:flex;width:120px;height:5px}
+.stripe i{flex:1}
+.stripe i:nth-child(1){background:#344982}
+.stripe i:nth-child(2){background:#2F6F9E}
+.stripe i:nth-child(3){background:#2CA5B8}
+.stripe i:nth-child(4){background:#AB5C95}
+.word{font-family:var(--display);letter-spacing:.18em;font-size:15px}
+h1{font-family:var(--display);font-weight:700;text-transform:none;font-size:clamp(34px,6vw,56px);line-height:.98;margin:6px 0 0;text-wrap:balance}
+.mast p{margin:0;color:#C9CED9;max-width:62ch}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;border:1px solid #3A3F48}
+.pipe > *{padding:10px 12px;border-right:1px solid #3A3F48;color:#C9CED9;text-decoration:none;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pipe > *:last-child{border-right:0}
+.pipe b{font:800 15px/1.15 var(--display);letter-spacing:-.015em;text-transform:none;color:#FBFAF8}
+.pipe span{font:600 12px/1.3 var(--cond);letter-spacing:.06em}
+.pipe .here{background:#FBFAF8;color:#3F434B}
+.pipe .here b{color:#090909}
+.pipe a:hover b{text-decoration:underline}
+@media (max-width:640px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe > *:nth-child(2){border-right:0}.pipe > *:nth-child(-n/**/+2){border-bottom:1px solid #3A3F48}}
+.jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--edge)}
+.jump .inner{display:flex;gap:8px;padding-block:10px;overflow-x:auto}
+.jump a{flex:none;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none;border:2px solid var(--edge);padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;background:var(--surface)}
+.jump a:hover{background:var(--sunk)}
+main{padding-block:40px 80px;display:flex;flex-direction:column;gap:64px}
+main > section{scroll-margin-top:80px;min-width:0}
+.eyebrow{font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+h2{font-family:var(--display);font-weight:600;text-transform:none;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:4px 0 8px}
+.lede{margin:0 0 22px;color:var(--muted);max-width:66ch}
+.lab{display:block;font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.say{background:var(--sunk);padding:10px 14px;border-left:5px solid var(--fg)}
+.say p{margin:0 0 4px;font-weight:600}
+.say p:last-child{margin:0}
+.pre{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+@media (max-width:760px){.pre{grid-template-columns:1fr}}
+.prelist{list-style:none;margin:0;padding:0;border:2px solid var(--edge);background:var(--surface);counter-reset:pre}
+.prelist li{counter-increment:pre;display:grid;grid-template-columns:44px minmax(0,1fr);border-bottom:1px solid var(--rule)}
+.prelist li:last-child{border-bottom:0}
+.prelist li::before{content:counter(pre);font:800 22px/1 var(--display);display:flex;align-items:center;justify-content:center;background:var(--sunk)}
+.prelist li span{padding:11px 14px}
+.route{border:2px solid var(--edge);background:var(--surface)}
+.route h3{margin:0;padding:10px 14px;font:800 18px/1.1 var(--display);text-transform:none;background:var(--ink);color:var(--on-ink)}
+.route dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr)}
+.route dt{font:800 20px/1.2 var(--display);text-transform:none;padding:12px 14px;border-top:1px solid var(--rule)}
+.route dd{margin:0;padding:12px 14px 12px 0;border-top:1px solid var(--rule);color:var(--muted)}
+.route p{margin:0;padding:10px 14px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.three{margin-top:18px;border:2px solid var(--edge);background:var(--surface);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.three > div{padding:16px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:8px}
+.three h3{margin:0;font:800 18px/1.1 var(--display);text-transform:none}
+.three p{margin:0}
+.three .soft{color:var(--muted)}
+.subh{margin:26px 0 0;font:800 22px/1.1 var(--display);text-transform:none}
+.timeline{display:flex;height:14px;border:2px solid var(--edge);margin:0 0 6px}
+.timeline i{display:block;height:100%;border-right:1px solid var(--edge)}
+.timeline i:last-child{border-right:0}
+.tl-key{display:flex;justify-content:space-between;font-family:var(--cond);font-weight:700;font-size:13px;color:var(--muted);margin-bottom:18px}
+.steps{list-style:none;margin:0;padding:0;border:2px solid var(--edge);background:var(--surface)}
+.step{display:grid;grid-template-columns:84px minmax(0,1fr);border-bottom:1px solid var(--edge)}
+.step:last-child{border-bottom:0}
+.letter{font-family:var(--display);font-weight:700;font-size:52px;line-height:1;display:flex;align-items:flex-start;justify-content:center;padding-top:18px;color:#fff}
+.s-navy .letter{background:#344982}
+.s-blue .letter{background:#2F6F9E}
+.s-teal .letter{background:#1E7C8B}
+.s-plum .letter{background:#8E4A7B}
+.sbody{padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.shead h3{margin:0;font-family:var(--display);font-weight:600;font-size:24px;text-transform:none;line-height:1.1}
+.mins{font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.08em;border:1.5px solid var(--edge);padding:2px 8px;white-space:nowrap}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.row2 p{margin:0;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.find{flex:1 1 260px;min-width:0;font-size:17px;padding:10px 14px;min-height:48px;border:2px solid var(--edge);background:var(--surface);color:var(--fg);border-radius:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:6px 14px;border:2px solid var(--edge);background:var(--surface);color:var(--fg);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.count{font-family:var(--cond);font-weight:700;font-size:14px;color:var(--muted);margin:0 0 10px}
+.objs{border-top:2px solid var(--edge)}
+.obj{border-bottom:1px solid var(--edge);background:var(--surface)}
+.obj summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:76px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:14px 16px;min-height:52px}
+.obj summary::-webkit-details-marker{display:none}
+.cat{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--plum)}
+.q{font-weight:700;font-size:18px}
+.plus{font-family:var(--display);font-size:26px;line-height:1;color:var(--navy);text-align:right}
+.obj[open] .plus{transform:rotate(45deg)}
+.oa{padding:0 16px 18px;display:flex;flex-direction:column;gap:12px}
+.oa p{margin:0}
+.mean{color:var(--muted)}
+.avoid{color:var(--plum)}
+.empty{padding:18px 16px;color:var(--muted);margin:0}
+#fill{margin-bottom:18px}
+.tfilter{display:flex;gap:10px;margin-bottom:18px}
+.tgroup{display:flex;flex-direction:column;gap:14px;margin-bottom:30px}
+.tgroup h3{margin:0;font-family:var(--display);font-weight:600;font-size:22px;text-transform:none;border-top:3px solid var(--edge);padding-top:12px}
+.gi{margin:-8px 0 0;color:var(--muted);font-size:15px}
+.hand{border:2px dashed var(--edge);padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.hand p{margin:0;max-width:60ch}
+.hand a{font:700 15px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--edge);padding:10px 14px;text-decoration:none;color:var(--fg);background:var(--surface);min-height:44px;display:inline-flex;align-items:center}
+.sc{border:2px solid var(--edge);background:var(--surface)}
+.sc-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:16px;border-bottom:2px solid var(--edge)}
+.sc-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sc-f label{font:700 12px/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sc-f input,.sc-f textarea{font-size:16px;padding:9px 12px;min-height:44px;width:100%;border:2px solid var(--rule);background:var(--bg);color:var(--fg);border-radius:0}
+.sc-f textarea{min-height:72px;resize:vertical}
+.sc-grp{font:700 12px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:12px 16px 6px;border-top:1px solid var(--rule);margin:0}
+.sc-grp:first-child{border-top:0}
+.sc-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:9px 16px;cursor:pointer;align-items:start}
+.sc-row input{width:20px;height:20px;margin:3px 0 0;accent-color:#2E7D4F}
+.sc-flags{border-top:2px solid var(--edge);background:var(--bad-t)}
+.sc-flags .sc-grp{border-top:0;color:var(--bad)}
+.sc-flags .sc-row input{accent-color:#B23A3A}
+.sc-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:16px;border-top:2px solid var(--edge)}
+.sc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-top:2px solid var(--edge);background:var(--sunk)}
+.sc-score{font:800 34px/1 var(--display);text-transform:none}
+.sc-score small{display:block;font:600 14px/1.3 var(--cond);letter-spacing:.04em;text-transform:none;color:var(--muted);margin-top:4px}
+.sc-score.flagged{color:var(--bad)}
+.sc-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:800 16px/1 var(--display);letter-spacing:-.015em;text-transform:none;min-height:44px;padding:8px 16px;background:#2CA5B8;color:#090909;border:2px solid var(--edge);cursor:pointer}
+.btn.ghost{background:none;color:var(--fg)}
+.sc-status{font-size:14px;font-weight:600;color:var(--good);flex-basis:100%;text-align:right}
+.guard{border:2px solid var(--edge);background:var(--ink);color:var(--on-ink);padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.guard h3{margin:0 0 6px;font-family:var(--display);font-weight:600;text-transform:none;font-size:20px}
+.guard ul{margin:0;padding-left:18px;color:#C9CED9}
+.guard li{margin-bottom:5px}
+.guard .no h3{color:#F2B7DF}
+.guard .yes h3{color:#7FD3E0}
+@media (max-width:560px){
+  .step{grid-template-columns:52px minmax(0,1fr)}
+  .letter{font-size:34px}
+  .obj summary{grid-template-columns:minmax(0,1fr) 24px}
+  .cat{grid-column:1 / -1}
+}
+@media (prefers-reduced-motion:no-preference){.plus{transition:transform .2s ease}.chip,.jump a{transition:background .15s ease}}
+</style>
+
+<header class="mast">
+  <div class="inner">
+    <span class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="word"><b>ESTUS</b> HEALTH</span>
+    <h1>Welcome call playbook</h1>
+    <p>For every clinician who takes a welcome call. How to run the free 15 minute call and answer the usual worries. Every text and email, before and after the call, is on the <a href="nurture.html" style="color:#7FD3E0">What to Send</a> page.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections">
+  <div class="inner">
+    <a href="#before">Before</a>
+    <a href="#closer">The call (CLOSER)</a>
+    <a href="#objections">Objections</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#guardrails">Guardrails</a>
+  </div>
+</nav>
+
+<main class="inner">
+
+  <section id="before" aria-labelledby="before-h">
+    <span class="eyebrow">Two minutes, before you dial</span>
+    <h2 id="before-h">Before the call</h2>
+    <p class="lede">The call is won before it starts. If you have read the referral, the person does not have to tell their story twice. That is the first thing they notice.</p>
+    <div class="pre">
+      <ol class="prelist">
+        <li><span>Read the referral. Write down <b>their words</b> for what is hard.</span></li>
+        <li><span>Check funding: self-managed, plan-managed or private. We can't take agency-managed.</span></li>
+        <li><span>Check how they like to talk: video, phone, chat or email.</span></li>
+        <li><span>Check the service they need against who takes what.</span></li>
+        <li><span>Open the What to Send page, so the follow-up is ready to go.</span></li>
+      </ol>
+      <div class="route">
+        <h3>Who takes what</h3>
+        <dl>
+          <dt>Nik</dt><dd>Assessments and reports. Ongoing therapy.</dd>
+          <dt>Nam</dt><dd>Ongoing therapy.</dd>
+        </dl>
+        <p>We split by service, not by age. If the call shows they need the other OT, say so and hand over the same day.</p>
+      </div>
+    </div>
+    <h3 class="subh">The first 30 seconds</h3>
+    <div class="three">
+      <div><h3>Adult client</h3><div class="say"><p>&quot;Hi [name], it's [you] from Estus Health. Thanks for making time.&quot;</p><p>&quot;We've got 15 minutes. I've read your referral, so you don't have to start from the top. Camera on or off, your call.&quot;</p></div></div>
+      <div><h3>Parent or carer</h3><div class="say"><p>&quot;Hi [name], it's [you] from Estus Health. I've read what you sent about [child].&quot;</p><p>&quot;Is [child] joining us, listening in, or is it just us today? All three are fine.&quot;</p></div></div>
+      <div><h3>Support coordinator</h3><div class="say"><p>&quot;Hi [name], [you] from Estus Health. Thanks for the referral.&quot;</p><p>&quot;Can I check two things first: the plan dates, and how the plan is managed?&quot;</p></div></div>
+    </div>
+  </section>
+
+  <section id="closer" aria-labelledby="closer-h">
+    <span class="eyebrow">15 minutes, six moves</span>
+    <h2 id="closer-h">The call: CLOSER, the Estus way</h2>
+    <p class="lede">Hormozi's CLOSER frame, adapted for a neuroaffirming, Ahpra-safe welcome call. Same order, gentler moves: we label the barrier, show the destination and respect the decision. The aim is a clear, easy choice, not a hard sell.</p>
+    <div class="timeline" aria-hidden="true">
+      <i style="flex:2;background:#344982"></i><i style="flex:1;background:#2F6F9E"></i><i style="flex:2;background:#1E7C8B"></i><i style="flex:3;background:#8E4A7B"></i><i style="flex:4;background:#344982"></i><i style="flex:3;background:#2F6F9E"></i>
+    </div>
+    <div class="tl-key"><span>0 min</span><span>15 min</span></div>
+    <ol class="steps" id="steps"></ol>
+    <h3 class="subh">Who is on the call changes the moves</h3>
+    <div class="three">
+      <div><h3>Adult client</h3><p>Their goals, their words. Ask how they like to talk before you ask anything else.</p><p class="soft">Listen for the moment it breaks: the morning, the inbox, the drive home.</p></div>
+      <div><h3>Parent or carer</h3><p>Ask what their child loves before you ask what is hard. Talk about the child as if they are listening. Often they are.</p><p class="soft">Ask who else needs to agree before a yes.</p></div>
+      <div><h3>Support coordinator</h3><p>Ask for the participant's own goal, not only the plan goal. Check plan dates, funding type and who signs.</p><p class="soft">Ask if you can contact the participant directly.</p></div>
+    </div>
+  </section>
+
+  <section id="objections" aria-labelledby="obj-h">
+    <span class="eyebrow">The usual worries</span>
+    <h2 id="obj-h">Objection handling</h2>
+    <p class="lede">An objection is usually a question in disguise. Answer the question, with facts, then hand the choice back.</p>
+    <div class="tools">
+      <label for="q" class="vh">Search objections</label>
+      <input id="q" class="find" type="search" placeholder="Search, for example: cost, NDIS, partner" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filter by topic" id="chips"></div>
+    </div>
+    <p class="count" id="ocount" aria-live="polite"></p>
+    <div class="objs" id="objs"></div>
+  </section>
+
+  <section id="scorecard" aria-labelledby="sc-h">
+    <span class="eyebrow">Welcome Call Excellence Program</span>
+    <h2 id="sc-h">Peer review scorecard</h2>
+    <p class="lede">Read a call transcript, tick what you can see in it, then copy the review to your teammate. One thing done well, one thing to try. Nothing here leaves this tab.</p>
+    <div class="sc" id="sc">
+      <div class="sc-top">
+        <div class="sc-f"><label for="sc-call">Call (initials and date)</label><input id="sc-call" data-sc="call" type="text" autocomplete="off" placeholder="SK, 10 Nov"></div>
+        <div class="sc-f"><label for="sc-clin">Clinician</label><input id="sc-clin" data-sc="clin" type="text" autocomplete="off" placeholder="Nik"></div>
+        <div class="sc-f"><label for="sc-rev">Reviewer</label><input id="sc-rev" data-sc="rev" type="text" autocomplete="off" placeholder="Nam"></div>
+      </div>
+      <div id="sc-rows"></div>
+      <div class="sc-flags" id="sc-flags"></div>
+      <div class="sc-notes">
+        <div class="sc-f"><label for="sc-well">One thing done well</label><textarea id="sc-well" data-sc="well" placeholder="Name it exactly. Quote the line if you can."></textarea></div>
+        <div class="sc-f"><label for="sc-try">One thing to try next call</label><textarea id="sc-try" data-sc="next" placeholder="One only. Small enough to do on the very next call."></textarea></div>
+      </div>
+      <div class="sc-foot">
+        <div class="sc-score" id="sc-score"></div>
+        <div class="sc-acts">
+          <button type="button" class="btn ghost" id="sc-new">Start new review</button>
+          <button type="button" class="btn" id="sc-copy">Copy review</button>
+          <div class="sc-status" id="sc-status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guardrails" aria-labelledby="g-h">
+    <span class="eyebrow">Every call, every message</span>
+    <h2 id="g-h">Guardrails</h2>
+    <div class="guard">
+      <div class="yes"><h3>Always</h3><ul><li>Say fees and funding up front</li><li>Use their words for their goals</li><li>Offer chat or email if calls are hard</li><li>Send the follow-up the same day, from the What to Send page</li><li>Refer on when we are not the right fit</li><li>Get consent before you update a referrer</li></ul></div>
+      <div class="no"><h3>Never</h3><ul><li>Promise outcomes or a set number of sessions</li><li>Use testimonials or client stories</li><li>Create urgency: "spots filling fast", "today only"</li><li>Diagnose on the call</li><li>Say or imply the NDIS will fund it</li><li>Chase more than once after the check-in</li></ul></div>
+    </div>
+  </section>
+</main>
+
+<script src="msg.js"></script>
+<script>
+(function () {
+  'use strict';
+  var esc = HubMsg.esc, FEE = HubMsg.fee;
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- CLOSER ---------- */
+  var STEPS = [
+    ['C', 'navy', 'Clarify why they are here', '2 min',
+      ['"What made you reach out now?"', '"If this call goes well, what would you want to walk away with?"'],
+      'The trigger. Something changed: school, work, burnout, a diagnosis.',
+      'Ask one question at a time. Let silence sit. Typing in chat is fine.'],
+    ['L', 'blue', 'Label the barrier, not the person', '1 min',
+      ['"So the hard part isn\'t knowing what to do. It\'s getting started."', '"Have I got that right?"'],
+      'A clear yes. If not, ask again. Use their words, not clinical ones.',
+      'Name the environment or demand, never a flaw. "Mornings ask a lot of your brain", not "you struggle with mornings".'],
+    ['O', 'teal', 'Overview what has been tried', '2 min',
+      ['"What have you tried so far?"', '"What helped, even a little? What made it worse?"'],
+      'Past OT, psych, apps, school plans. What they liked about each.',
+      'No blame for what didn\'t work. "That approach didn\'t fit your brain" is enough.'],
+    ['S', 'plum', 'Show the destination', '3 min',
+      ['"What would a good week look like?"', '"Here\'s how we\'d start: [ongoing OT / Small Hinges / an assessment]. You\'d work with [me / Nik]."'],
+      'A concrete picture in their words: getting to school, finishing work, sleeping.',
+      'Describe the plan and the person, not results. Never promise outcomes or timeframes.'],
+    ['E', 'navy', 'Explain away concerns', '4 min',
+      ['"What questions do you have?"', '"Is there anything that would make this hard to start?"'],
+      'Cost, time, funding, partner, past bad experiences. Use the objections list below.',
+      'Answer facts plainly. Fees and funding up front, every time.'],
+    ['R', 'blue', 'Respect the decision', '3 min',
+      ['"Would you like me to send the agreement and book the first session, or would you rather have some time? Both are completely fine."'],
+      'Their choice, said out loud. Then send the matching email from the What to Send page the same day.',
+      'Offer two clear choices. No deadlines, no scarcity, no "places are filling fast".']
+  ];
+  $('#steps').innerHTML = STEPS.map(function (s) {
+    return '<li class="step s-' + s[1] + '"><div class="letter" aria-hidden="true">' + s[0] + '</div><div class="sbody">' +
+      '<div class="shead"><h3>' + esc(s[2]) + '</h3><span class="mins">' + s[3] + '</span></div>' +
+      '<div class="say"><span class="lab">Say</span>' + s[4].map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
+      '<div class="row2"><div><span class="lab">Listen for</span><p>' + esc(s[5]) + '</p></div><div><span class="lab">Neuroaffirming tweak</span><p>' + esc(s[6]) + '</p></div></div>' +
+      '</div></li>';
+  }).join('');
+
+  /* ---------- objections ---------- */
+  var OBJ = [
+    ['Money', '"It\'s too expensive."', 'Worried about cost, or not sure it\'s worth it.',
+      ['"Fair question. It\'s ' + FEE + ' an hour, the NDIS rate. Private clients pay the same."', '"If cost is the main thing, Small Hinges is 1 to 6 single sessions on one area, so you can start small."'],
+      'Discounting on the spot, or implying it pays for itself.'],
+    ['Money', '"We\'re waiting on our NDIS plan."', 'Wants to start but funding isn\'t sorted.',
+      ['"That\'s really common. We can hold your referral and book in as soon as the plan is through."', '"If you\'d like to start sooner, private is an option at the same rate."'],
+      'Pushing them to self-fund, or guessing what the plan will cover.'],
+    ['Money', '"We\'re agency-managed."', 'Funding type we can\'t take.',
+      ['"We can only work with self-managed, plan-managed or private. Your support coordinator can talk with you about switching to plan-managed if you\'d like to work with us."'],
+      'Giving funding advice beyond that.'],
+    ['Money', '"Can I use Medicare?"', 'Hoping for a cheaper way in.',
+      ['"We don\'t work under Medicare plans. We see NDIS clients who are self-managed or plan-managed, and private clients."', '"If that rules us out for now, I can point you to who to ask."'],
+      'Guessing at rebates, or stretching the answer to keep them.'],
+    ['People', '"I need to talk to my partner first."', 'Shared decision, or a soft no.',
+      ['"Of course. Would it help if I emailed a short summary you can share?"', '"Happy to have a quick call with both of you too."'],
+      'Asking them to decide without their partner.'],
+    ['People', '"My child won\'t engage. They hate appointments."', 'Past sessions felt like demands. Often PDA.',
+      ['"That makes sense. We keep demands low and start with what they already love, often a game or a story."', '"They don\'t have to talk, look at the camera or do anything on day one."'],
+      'Promising they will definitely engage.'],
+    ['People', '"My teen doesn\'t know I\'ve called." or "They don\'t want OT."', 'Parent is ahead of the young person. Worried about a fight at home.',
+      ['"That\'s OK. We can start with you. Lots of families do."', '"When they\'re curious, they can sit in off camera for five minutes and leave when they like."'],
+      'Coaching the parent on how to talk them into it.'],
+    ['People', '"Phone calls are hard for me."', 'Communication preference, not reluctance.',
+      ['"Thanks for telling me. We can do sessions by chat or text, and we\'ll stick to it."'],
+      'Treating it as a hurdle to get past.'],
+    ['Past', '"We\'ve tried OT before and it didn\'t help."', 'Burned before. Needs to know this is different.',
+      ['"I\'m sorry it didn\'t fit. Can I ask what didn\'t work?"', '"We work with how your brain works, not on making you look less autistic or ADHD. If something isn\'t working, we change it."'],
+      'Criticising the previous clinician.'],
+    ['Past', '"I don\'t have a diagnosis" or "I\'m not sure I\'m autistic enough."', 'Fear of not belonging, or of being judged.',
+      ['"You don\'t need a diagnosis to work with us privately. We work with what\'s hard for you now."', '"If NDIS funding is the plan, a diagnosis does matter, and we can talk through that."'],
+      'Diagnosing or suggesting a diagnosis on the call.'],
+    ['Fit', '"Which OT will I get?"', 'Wants to know the person, not the practice.',
+      ['"It goes by what you need. Assessments and reports are with Nik. Ongoing therapy is with Nik or Nam."', '"You\'re talking to the OT you\'d work with right now. If the other one suits you better, I\'ll hand you over today."'],
+      'Splitting by age. We split by service.'],
+    ['Fit', '"Is gaming therapy just playing games?"', 'Parent sceptical, or worried it adds screen time.',
+      ['"Good question. The game is the way in, not the goal. We use it to work on planning, regulation and getting along with others, then bring that into real life."', '"We only use games if they help. Lots of clients never game in session."'],
+      'Overselling the evidence.'],
+    ['Fit', '"Will telehealth work for us?"', 'Unsure it can be as good as in person.',
+      ['"For most people, yes. Being at home means less to adjust to. Camera off is fine."', '"If it isn\'t working after a few sessions, we\'ll talk about it honestly."'],
+      'Saying it is always as good as in person.'],
+    ['Fit', '"I just want an assessment or report."', 'Needs a document, not ongoing therapy.',
+      ['"We can do that. Assessments and reports sit with Nik. Tell me what it\'s for, like NDIS or school, and who will read it, and I\'ll explain what\'s involved and the cost."'],
+      'Pushing ongoing therapy instead.'],
+    ['Time', '"I don\'t have time right now."', 'Overloaded. Maybe burnt out.',
+      ['"Totally fair. Sessions are by telehealth, so no travel. We can also start with one Small Hinge and stop there."', '"Or we can hold your referral and check in later. Whatever works."'],
+      'Saying they can\'t afford not to.'],
+    ['Time', '"How long will it take?"', 'Wants to know the commitment.',
+      ['"Small Hinges is 1 to 6 sessions. Ongoing OT depends on your goals. We review together regularly, and you can stop any time."'],
+      'Giving a promised number of sessions to an outcome.'],
+    ['Time', '"I need to think about it."', 'Genuine, or an unvoiced concern.',
+      ['"Of course. Is there anything you\'re unsure about that I can answer now?"', '"I\'ll email a recap so you don\'t have to remember it all."'],
+      'Chasing more than once after the check-in text.']
+  ];
+  var CATS = ['All', 'Money', 'People', 'Past', 'Fit', 'Time'], cat = 'All';
+  $('#chips').innerHTML = CATS.map(function (c) {
+    return '<button type="button" class="chip" data-cat="' + c + '" aria-pressed="' + (c === 'All') + '">' + c + '</button>';
+  }).join('');
+  $('#objs').innerHTML = OBJ.map(function (o) {
+    var search = [o[1], o[2], o[3].join(' '), o[4]].join(' ').toLowerCase();
+    return '<details class="obj" data-cat="' + o[0] + '" data-search="' + esc(search) + '">' +
+      '<summary><span class="cat">' + o[0] + '</span><span class="q">' + esc(o[1]) + '</span><span class="plus" aria-hidden="true">+</span></summary>' +
+      '<div class="oa"><p class="mean"><span class="lab">Often means</span>' + esc(o[2]) + '</p>' +
+      '<div class="say"><span class="lab">Try</span>' + o[3].map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</div>' +
+      '<p class="avoid"><span class="lab">Avoid</span>' + esc(o[4]) + '</p></div></details>';
+  }).join('') + '<p class="empty" id="oempty" hidden>Nothing matches. Try another word, or answer it plainly and add it here next time.</p>';
+  var q = $('#q'), objs = Array.prototype.slice.call(document.querySelectorAll('.obj'));
+  function filterObj() {
+    var term = q.value.trim().toLowerCase(), n = 0;
+    objs.forEach(function (o) {
+      var ok = (cat === 'All' || o.dataset.cat === cat) && (!term || o.dataset.search.indexOf(term) >= 0);
+      o.hidden = !ok; if (ok) n++;
+    });
+    $('#ocount').textContent = n + (n === 1 ? ' objection' : ' objections');
+    $('#oempty').hidden = n !== 0;
+  }
+  q.addEventListener('input', filterObj);
+  $('#chips').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip'); if (!c) return;
+    cat = c.dataset.cat;
+    document.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+    filterObj();
+  });
+  filterObj();
+
+  /* ---------- scorecard ---------- */
+  var ROWS = [
+    ['Open', 'Said who they are and how long the call runs'],
+    ['Open', 'Checked how the person likes to talk: camera, chat, pace'],
+    ['Clarify', 'Asked why now, one question at a time'],
+    ['Label', 'Named the barrier in the person\'s own words, then checked it'],
+    ['Overview', 'Asked what has been tried, with no blame'],
+    ['Show', 'Described the plan and the person they would see, in plain words'],
+    ['Explain', 'Said the fee and the funding type out loud'],
+    ['Explain', 'Answered the worry with facts, then handed the choice back'],
+    ['Respect', 'Offered two clear choices: start, or take time'],
+    ['Respect', 'Left silence, and did not fill it'],
+    ['Whole call', 'The person talked more than the clinician'],
+    ['After', 'Sent the matching follow-up the same day']
+  ];
+  var FLAGS = [
+    'Promised an outcome or a set number of sessions',
+    'Used a testimonial or a client story',
+    'Created urgency or scarcity',
+    'Diagnosed, or hinted at a diagnosis',
+    'Said or implied the NDIS would fund it'
+  ];
+  var SC_KEY = 'hub_wc_score';
+  var sc = { t: {}, f: {}, call: '', clin: '', rev: '', well: '', next: '' };
+  try { var saved = JSON.parse(sessionStorage.getItem(SC_KEY)); if (saved) sc = saved; } catch (e) {}
+  function scSave() { try { sessionStorage.setItem(SC_KEY, JSON.stringify(sc)); } catch (e) {} }
+  function scRender() {
+    var last = '';
+    $('#sc-rows').innerHTML = ROWS.map(function (r, i) {
+      var head = r[0] !== last ? '<p class="sc-grp">' + r[0] + '</p>' : '';
+      last = r[0];
+      return head + '<label class="sc-row"><input type="checkbox" data-t="' + i + '"' + (sc.t[i] ? ' checked' : '') + '><span>' + esc(r[1]) + '</span></label>';
+    }).join('');
+    $('#sc-flags').innerHTML = '<p class="sc-grp">Red flags. Tick any you see.</p>' + FLAGS.map(function (f, i) {
+      return '<label class="sc-row"><input type="checkbox" data-f="' + i + '"' + (sc.f[i] ? ' checked' : '') + '><span>' + esc(f) + '</span></label>';
+    }).join('');
+    document.querySelectorAll('[data-sc]').forEach(function (el) { el.value = sc[el.getAttribute('data-sc')] || ''; });
+    scScore();
+  }
+  function scCounts() {
+    var hit = ROWS.filter(function (r, i) { return sc.t[i]; }).length;
+    var flags = FLAGS.filter(function (f, i) { return sc.f[i]; });
+    return { hit: hit, flags: flags };
+  }
+  function scScore() {
+    var c = scCounts(), el = $('#sc-score');
+    el.className = 'sc-score' + (c.flags.length ? ' flagged' : '');
+    el.innerHTML = c.hit + ' of ' + ROWS.length + '<small>' + (c.flags.length ? c.flags.length + (c.flags.length === 1 ? ' red flag' : ' red flags') + '. Talk it through before the next call.' : 'No red flags.') + '</small>';
+  }
+  function scText() {
+    var c = scCounts();
+    var missed = ROWS.filter(function (r, i) { return !sc.t[i]; }).map(function (r) { return '- ' + r[1]; });
+    return ['Welcome call review',
+      'Call: ' + (sc.call || '[call]') + '. Clinician: ' + (sc.clin || '[clinician]') + '. Reviewer: ' + (sc.rev || '[reviewer]') + '.',
+      'Score: ' + c.hit + ' of ' + ROWS.length,
+      'Red flags: ' + (c.flags.length ? c.flags.join('; ') : 'none'),
+      missed.length ? 'Not seen in the transcript:\n' + missed.join('\n') : 'Every line seen in the transcript.',
+      'Done well: ' + (sc.well || ''),
+      'Try next call: ' + (sc.next || '')].join('\n');
+  }
+  $('#sc').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.hasAttribute('data-t')) sc.t[t.getAttribute('data-t')] = t.checked;
+    else if (t.hasAttribute('data-f')) sc.f[t.getAttribute('data-f')] = t.checked;
+    else return;
+    scSave(); scScore();
+  });
+  $('#sc').addEventListener('input', function (e) {
+    var k = e.target.getAttribute('data-sc');
+    if (!k) return;
+    sc[k] = e.target.value; scSave();
+  });
+  $('#sc-copy').addEventListener('click', function () {
+    var text = scText(), st = $('#sc-status');
+    var ok = function () { st.textContent = 'Review copied.'; };
+    var no = function () { st.textContent = 'Could not copy. Select the page text by hand.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, no); else no();
+  });
+  $('#sc-new').addEventListener('click', function () {
+    sc = { t: {}, f: {}, call: '', clin: sc.clin, rev: sc.rev, well: '', next: '' };
+    scSave(); scRender(); $('#sc-status').textContent = '';
+  });
+  scRender();
+})();
+</script>
+
+</body>
+</html>

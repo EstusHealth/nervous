@@ -375,4 +375,13 @@ button,input,textarea,select{font:inherit;color:inherit}
 }
 
 /* pages with their own token sets (Nervous System and the like) follow the manual */
-html:root:root{--bg:var(--m-paper);--surface:var(--m-surface);--ink:var(--m-fg);--muted:var(--m-muted);--line:var(--m-rule);--grid:var(--m-sunk);--display:var(--m-sans);--body:var(--m-sans);--mono:var(--m-mono)}
+html:root:root{--bg:var(--m-paper);--surface:var(--m-surface);--sunk:var(--m-sunk);--fg:var(--m-fg);--ink:var(--m-ink);--on-ink:var(--m-on-ink);--muted:var(--m-muted);--line:var(--m-rule);--rule:var(--m-rule);--grid:var(--m-sunk);
+  --navy:var(--m-navy);--blue:var(--m-blue);--teal:var(--m-teal);--plum:var(--m-plum);--coal:var(--m-fg);--good:var(--m-good);--bad:var(--m-bad);--warn:var(--m-warn);
+  --navy-t:var(--m-navy-t);--blue-t:var(--m-blue-t);--teal-t:var(--m-teal-t);--plum-t:var(--m-plum-t);--coal-t:var(--m-sunk);--good-t:var(--m-good-t);--bad-t:var(--m-bad-t);--warn-t:var(--m-warn-t);
+  --display:var(--m-sans);--body:var(--m-sans);--cond:var(--m-mono);--mono:var(--m-mono);--f-display:var(--m-sans);--f-body:var(--m-sans);--f-mono:var(--m-mono)}
+
+/* leftovers from the old pages: one brand (the top bar), sentence-case headings */
+.mast .brand,.mast .stripe,.mast .word,header.top .mark,header.top .back{display:none!important}
+body h1:not(.m-h1),body h2:not(.m-h2){text-transform:none!important;letter-spacing:-.02em!important}
+body h1:not(.m-h1){font-weight:800!important}
+body > .wrap:first-of-type{padding-top:32px}
