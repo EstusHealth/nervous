@@ -1,33 +1,44 @@
-# Estus Training Manual
+# Estus Training Hub
 
-Estus Health's internal staff training intranet, laid out as a field manual (rebuilt December 2026). Paper and ink, mono labels, every page numbered.
+Estus Health's internal staff training intranet, organised as a library catalogue (rebuilt 15 December 2026). Britt and Liam are both librarians, so the hub works like an OPAC: search it, browse it by subject, class, format or audience, and follow reading lists. Card catalogue look: manila paper, index cards, typewriter labels, oak drawers.
 
-- **Today** (`index.html`): your Start path with the next step, your daily tools (keys 1 to 9) and the latest amendments.
-- **Contents** (`contents.html`): every page by section and chapter, with filters by kind and role, and your ticks.
-- **Find anything**: `/` or Ctrl+K (Cmd+K on a Mac) on any page.
+- **Catalogue** (`index.html`): search box, a random card pulled from the drawer, the six drawers (main classes), On your desk (keys 1 to 9), reading lists, new acquisitions and the A to Z subject index.
+- **Browse** (`contents.html`): one page, driven by the hash.
+  - `#view=shelf` shelf list in call number order, with facets for class, subject, format and audience.
+  - `#q=...` search, `#class=600&div=615` a class or division, `#su=Sleep` a subject, `#k=Builder` a format, `#au=Ops` an audience. Facets combine. `&sort=title` or `&sort=new`.
+  - `#view=subjects` subject index with scope notes, items and related terms.
+  - `#view=lists` reading lists, and `#view=lists&list=starter` one list with ticks.
+- **Every item page** gets a running head (spine label, class and division, Keep on my desk, Mark read, Catalogue record), division tabs, and at the foot the catalogue record card, Nearby on the shelf and See also.
+- **Search the catalogue**: `/` or Ctrl+K (Cmd+K on a Mac) on any page. Searches titles, summaries, subject headings, formats, audiences and call numbers.
 
-## Numbering
+## The Estus Classification
 
-Four sections, each split into chapters. A page's code is its chapter number plus its place in the chapter (20.3.2 is the second page of chapter 20.3).
+Dewey-flavoured on purpose (150 psychology, 188 Stoics, 658 marketing, 794.8 video games, 796 sport). A call number is the class number plus a three letter cutter from the title (615.1 SLE). Each item sits in one division only.
 
-| Section | Chapters |
+| Class | Divisions |
 | --- | --- |
-| 10 Clients | 10.1 The client journey (`journey`), 10.2 Lead to first session (`nurture`, `welcome`), 10.3 Assess (`assessments`, `fca`, `ptd`, `ftd`, `sensory`), 10.4 Plan goals (`goals`), 10.5 Report and review (`summary`, `letter`) |
-| 20 Therapy | 20.1 Foundations (`neuroaffirming`, `nervous`, `ot-models`), 20.2 Executive function (`executive-function`, `problem-solving`), 20.3 Small Hinges (`hinges`, `sleep`, `morning`, `energy`, `load`, `transition`, `shutdown`), 20.4 Approaches (`act` plus `act-game`, `cbt`, `beliefs`, `mi`, `gaming`, `sport-psych`), 20.5 Client handouts (`chaining`, `prompts`, `planner`) |
-| 30 Growth | 30.1 Growth HQ (`growth`), 30.2 Content studio (`footage`, `shorts`, `must-be-nice`), 30.3 Ads and copy (`meta`, `copy`), 30.4 Referrers (`gp`) |
-| 40 Me at Estus | 40.1 Who we are (`culture`, `playbook`), 40.2 Your week (`calendar`, `gm`, `signature`), 40.3 Your growth (`check`, `accelerator`, `self-mastery`) |
+| 000-099 Estus | 001 Who we are (`culture`, `playbook`), 005 Your week (`calendar`, `gm`, `signature`), 007 Your growth (`check`, `accelerator`) |
+| 100-199 Mind | 152 Nervous system (`nervous`), 153 Thinking (`executive-function`, `problem-solving`), 158 Therapy approaches (`act` plus `act-game`, `cbt`, `beliefs`, `mi`), 188 Stoic philosophy (`self-mastery`) |
+| 300-399 Clients | 361 Client journey (`journey`), 362 Enquiry to first session (`nurture`, `welcome`) |
+| 600-649 Practice | 610 Foundations (`neuroaffirming`, `ot-models`), 615 Small Hinges (`hinges`, `sleep`, `morning`, `energy`, `load`, `transition`, `shutdown`), 616 Assessment (`assessments`, `fca`, `sensory`), 617 Driving (`ptd`, `ftd`), 618 Goals and reports (`goals`, `summary`, `letter`), 619 Client handouts (`chaining`, `prompts`, `planner`) |
+| 650-699 Growth | 658 Marketing (`growth`, `meta`, `copy`, `gp`) |
+| 700-799 Media and play | 778 Video and footage (`footage`, `shorts`, `must-be-nice`), 794 Games (`gaming`), 796 Sport (`sport-psych`) |
+
+## Subject headings
+
+A controlled vocabulary in `SUBJECTS` (each with a scope note). Give an item two or three headings, only from that list. Add a new heading to `SUBJECTS` first. Related terms and See also are worked out from shared headings, so good headings make the links.
 
 ## The shell: manual-data.js, manual.js, manual.css
 
-Every page loads, in `<head>`, the fonts (Archivo and IBM Plex Mono), `manual.css`, then `<script src="manual-data.js"></script><script src="manual.js"></script>` (not deferred).
+Every page loads, in `<head>`, the fonts (Archivo and Courier Prime), `manual.css`, then `<script src="manual-data.js"></script><script src="manual.js"></script>` (not deferred).
 
-- `manual-data.js` is the one list: `P` (every page: title, file, kind, one line, who for), `SECTIONS` (sections and chapters, in reading order), `START` (the Start path), `TOOLS` (default daily tools) and `REV` (amendments shown on Today, newest first). Codes, homes and the reading order are worked out from it.
-- `manual.js` sets light or dark before first paint, then draws the top bar (sections, Find anything, light/dark), the running head (where you are, Pin to Today, Mark done, Next), chapter tabs when a chapter has more than one page, the page code on a guide's title block, the section-rail highlight, Previous and Next, and the footer.
-- `manual.css` holds the tokens (`--m-*`) and every component. It also maps the old page tokens (`--g-*`, `--bg`, `--ink`, `--display` and so on) onto the manual, which is why older pages restyle without changing their content.
+- `manual-data.js` is the catalogue: `P` (every item: title, file, format, summary, audience), `CAT` (call number and subject headings per item), `SUBJECTS`, `CLASSES` (classes and divisions in shelf order), `LISTS` (reading lists), `ACC` (accession dates), `TOOLS` (default desk) and `REV` (new acquisitions notes, newest first). Cutters, homes and shelf order are worked out from it.
+- `manual.js` sets light or dark before first paint, then draws the top bar, running head, reading list bar (when the page was opened with `?list=id`), division tabs, the spine label on a guide's title block, the catalogue record, Nearby on the shelf, See also and the footer.
+- `manual.css` holds the tokens (`--m-*`) and every component (`m-spine`, `m-card`, `m-rec`, `m-shelf` and so on). It also maps the old page tokens (`--g-*`, `--bg`, `--ink`, `--display` and so on) onto the catalogue, which is why older pages restyle without changing their content.
 
-Progress ticks are `hub_done` (same key as before the rebuild, so nobody lost ticks), pins are `m_pins`, the Today name is `m_name` and the theme is `hub_theme`. All save in each person's own browser only. Builders and handouts have no Mark done.
+Read marks are `hub_done` (the same key since the first hub, so nobody lost ticks), the desk is `m_pins` and the theme is `hub_theme`. All save in each person's own browser only. Builders and handouts have no Mark read.
 
-To add a page: copy a page of the same kind, add it to `P` and to one chapter in `SECTIONS` in `manual-data.js`, and add a line here. Each page lives in one chapter only. Old links like `index.html#fca` or `#f-clients` still land on the right page or section.
+To add an item: copy a page of the same format, add it to `P`, give it a call number and headings in `CAT`, put its slug in one division in `CLASSES`, add its date to `ACC`, add it to any reading list it belongs on, and add a line here. Old links like `index.html#fca`, `#f-clients` or `contents.html#s20` still land somewhere sensible.
 
 Guide pages use the `g-` components (`g-hero`, `g-rail`, `g-s`, `g-card`, `g-steps`, `g-check`, `g-call` and so on). Sections number themselves. A `g-side` list is labelled Procedure when its numbers run 1, 2, 3, and At a glance otherwise.
 

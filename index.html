@@ -4,189 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Today · Estus Training Manual</title>
+<title>Catalogue · Estus Training Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="manual.css">
 <script src="manual-data.js"></script><script src="manual.js"></script>
 <style>
-.t-grid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;padding-block:40px 20px}
-.t-hello{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.t-hello button{border:0;background:none;padding:0;font:500 12px var(--m-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--m-muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
-.t-name{display:flex;gap:8px;align-items:center;margin-top:8px}
-.t-name input{border:2px solid var(--m-fg);background:var(--m-surface);padding:8px 10px;font:500 16px var(--m-sans);width:220px}
-.t-step{display:flex;align-items:flex-end;gap:28px;margin-top:22px}
-.t-big{font:900 clamp(96px,14vw,168px)/.78 var(--m-sans);letter-spacing:-.055em}
-.t-step h1{font:800 clamp(30px,3.6vw,46px)/1.03 var(--m-sans);letter-spacing:-.02em;margin:6px 0 0}
-.t-step p{margin:8px 0 0;font-size:17px;line-height:1.45;color:var(--m-muted);max-width:56ch}
-.t-go{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.t-path{margin-top:34px;border-top:3px solid var(--m-fg)}
-.t-path-h{display:flex;justify-content:space-between;gap:10px;padding:12px 0 10px}
-.t-path .m-bar{margin-bottom:12px}
-.t-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 0;border-top:1px dashed var(--m-dash);font-size:17px;text-decoration:none;color:var(--m-fg)}
-.t-row:last-child{border-bottom:1px dashed var(--m-dash)}
-.t-row .n{font:500 14px var(--m-mono);color:var(--m-muted)}
-.t-row .s{font:600 11px var(--m-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--m-muted);text-align:right}
-.t-row.ok{color:var(--m-muted)}.t-row.ok b{text-decoration:line-through;font-weight:500}.t-row.ok .s{color:var(--m-good)}
-.t-row.now{background:var(--m-accent);color:var(--m-on-accent);margin:0 -12px;padding:13px 12px;border-top-color:transparent}
-.t-row.now .n,.t-row.now .s{color:var(--m-on-accent)}
-.t-row:hover b{text-decoration:underline;text-underline-offset:3px}
-.t-tools li a{display:grid;grid-template-columns:28px 64px minmax(0,1fr) auto;align-items:center;gap:6px;padding:12px 16px;font:700 17px var(--m-sans);color:var(--m-fg);text-decoration:none}
-.t-tools li a:hover{background:var(--m-accent-t)}
-.t-tools .k{font:600 12px var(--m-mono);border:1px solid var(--m-dash);width:22px;height:22px;display:grid;place-items:center;color:var(--m-muted)}
-.t-tools .c{font:500 12px var(--m-mono);color:var(--m-muted)}
-.t-tools .x{font:600 11px var(--m-mono);color:var(--m-muted);text-transform:uppercase}
-.t-tools li{display:flex;align-items:stretch}
-.t-tools li a{flex:1;min-width:0}
-.t-tools li button{border:0;border-left:1px dashed var(--m-dash);background:none;padding:0 14px;cursor:pointer;font:600 11px var(--m-mono);text-transform:uppercase;color:var(--m-bad)}
-.t-boxfoot{display:flex;justify-content:space-between;gap:8px;padding:10px 16px;border-top:2px solid var(--m-fg);background:var(--m-sunk)}
-.t-boxfoot button{border:0;background:none;padding:0;cursor:pointer;font:600 12px var(--m-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--m-fg);text-decoration:underline;text-underline-offset:3px;min-height:32px}
-.t-rev{margin-top:26px}
-.t-rev ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45}
-.t-rev li span{font:500 12px var(--m-mono);color:var(--m-muted);margin-right:8px}
-.t-secs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--m-fg);margin:40px auto 0}
-.t-sec{padding:22px 22px 26px 0;border-right:1px dashed var(--m-dash);min-width:0}
-.t-sec + .t-sec{padding-left:22px}
-.t-sec:last-child{border-right:0}
-.t-sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 4px;font:800 24px var(--m-sans);letter-spacing:-.02em}
-.t-sec h2 a{color:var(--m-fg);text-decoration:none}
-.t-sec h2 a:hover{text-decoration:underline}
-.t-sec h2 span{font:600 13px var(--m-mono);color:var(--sc)}
-.t-sec p{margin:0 0 12px;font-size:15px;color:var(--m-muted)}
-.t-sec ol{list-style:none;margin:0;padding:0;font-size:15px}
-.t-sec li a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:5px 0;color:var(--m-fg);text-decoration:none}
-.t-sec li a:hover span:last-child{text-decoration:underline}
-.t-sec li span:first-child{font:500 12px var(--m-mono);color:var(--m-muted);padding-top:2px}
-.t-sec .pr{margin-top:12px}
-@media (max-width:1000px){.t-grid{grid-template-columns:1fr}.t-secs{grid-template-columns:repeat(2,minmax(0,1fr))}.t-sec:nth-child(2){border-right:0}.t-sec:nth-child(3){padding-left:0}.t-sec:nth-child(n+3){border-top:1px dashed var(--m-dash)}}
-@media (max-width:560px){.m-boxh span:last-child{display:none}.t-step{flex-direction:column;align-items:flex-start;gap:8px}.t-secs{grid-template-columns:1fr}.t-sec{padding:20px 0!important;border-right:0!important;border-top:1px dashed var(--m-dash)}.t-tools li a{grid-template-columns:56px minmax(0,1fr) auto;padding:12px 14px}.t-tools .k{display:none}}
+.h-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:48px;align-items:center;padding-block:44px 36px}
+.h-top h1{font:900 clamp(44px,6.4vw,84px)/.92 var(--m-sans);letter-spacing:-.04em;margin:10px 0 14px}
+.h-top .m-lead{font-family:var(--m-mono);font-size:17px}
+.h-q{display:flex;margin-top:24px;border:3px solid var(--m-fg);background:var(--m-surface);box-shadow:6px 6px 0 var(--m-rule)}
+.h-q label{display:flex;align-items:center;padding:0 0 0 16px;color:var(--m-muted)}
+.h-q input{flex:1;min-width:0;border:0;background:none;padding:16px 14px;font:700 20px var(--m-mono);outline:none}
+.h-q input::placeholder{color:var(--m-dash)}
+.h-q button{border:0;border-left:3px solid var(--m-fg);background:var(--m-ink);color:var(--m-on-ink);padding:0 22px;font:700 14px var(--m-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.h-try{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:14px}
+.h-try a{font:400 14px var(--m-mono);color:var(--m-fg);border:1px dashed var(--m-dash);padding:5px 9px;text-decoration:none;background:var(--m-surface)}
+.h-try a:hover{border-style:solid;border-color:var(--m-fg)}
+.h-pull{position:relative}
+.h-pull .m-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:var(--m-fg)}
+.h-pull .m-label button{border:0;background:none;padding:0;font:inherit;color:var(--m-muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;letter-spacing:inherit;text-transform:inherit}
+.h-card{display:block;padding:12px 22px 42px;color:var(--m-fg);text-decoration:none;transform:rotate(-1.2deg);transition:transform .2s}
+.h-card:hover{transform:rotate(0) translateY(-3px)}
+.h-card .tp{display:flex;gap:14px;align-items:flex-start;min-height:52px}
+.h-card b{display:block;font:700 18px/1.25 var(--m-mono);margin-top:4px}
+.h-card p{margin:22px 0 0;font:400 15px/26px var(--m-mono)}
+.h-card .tr{font:400 13px/26px var(--m-mono);color:var(--m-muted)}
+
+/* the cabinet */
+.h-cab{margin-top:8px;padding:18px;background:linear-gradient(180deg,var(--m-wood-l),var(--m-wood) 30%,var(--m-wood-d));border-radius:4px;box-shadow:0 18px 30px -22px rgba(30,15,5,.8),inset 0 2px 0 rgba(255,255,255,.12)}
+.h-cab-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--m-brass-l);padding:0 4px 12px;font:700 13px var(--m-mono);letter-spacing:.12em;text-transform:uppercase}
+.h-drawers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.h-dr{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 14px 18px;min-height:178px;text-decoration:none;color:#2A2118;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.06)),var(--m-wood);border:2px solid var(--m-wood-d);box-shadow:inset 0 0 0 4px rgba(0,0,0,.10),inset 0 -6px 10px rgba(0,0,0,.18);transition:transform .18s,box-shadow .18s}
+.h-dr:hover,.h-dr:focus-visible{transform:translateY(4px) scale(1.01);box-shadow:inset 0 0 0 4px rgba(0,0,0,.10),0 10px 0 -2px var(--m-wood-d)}
+.h-lab{width:min(220px,90%);padding:6px;background:linear-gradient(180deg,var(--m-brass-l),var(--m-brass));border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.h-lab span{display:block;background:#FFFCF2;border:1px solid rgba(0,0,0,.2);padding:8px 8px 7px;text-align:center;font:700 13px/1.2 var(--m-mono);letter-spacing:.06em}
+.h-lab span em{display:block;font:900 22px/1.05 var(--m-sans);font-style:normal;letter-spacing:-.01em;text-transform:none;margin-top:3px}
+.h-pullbar{width:84px;height:18px;border-radius:0 0 40px 40px;background:linear-gradient(180deg,var(--m-brass-l),var(--m-brass) 60%,#8A6A2A);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.h-dr small{font:700 12px var(--m-mono);color:var(--m-brass-l);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.h-dr small i{display:block;font-style:normal;font-weight:400;opacity:.85;text-transform:none;letter-spacing:0;margin-top:3px;line-height:1.35}
+
+/* lower row */
+.h-low{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:44px}
+.h-low h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 10px;padding-bottom:8px;border-bottom:3px solid var(--m-fg);font:800 24px var(--m-sans);letter-spacing:-.02em}
+.h-low h2 a,.h-low h2 button{font:700 12px var(--m-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--m-muted);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.h-desk li{display:flex;align-items:stretch}
+.h-desk a{flex:1;min-width:0;display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--m-fg);text-decoration:none}
+.h-desk a:hover b{text-decoration:underline}
+.h-desk b{font:700 16px/1.25 var(--m-sans)}
+.h-desk kbd{font:700 11px var(--m-mono);border:1px solid var(--m-dash);min-width:22px;height:22px;display:grid;place-items:center;color:var(--m-muted);margin-left:auto}
+.h-desk button{border:0;border-left:1px dashed var(--m-dash);background:none;padding:0 12px;cursor:pointer;font:700 11px var(--m-mono);text-transform:uppercase;color:var(--m-bad)}
+.h-lists a{display:block;padding:12px 0;color:var(--m-fg);text-decoration:none}
+.h-lists a:hover b{text-decoration:underline}
+.h-lists b{font:700 17px var(--m-sans)}
+.h-lists span{display:block;font-size:14px;color:var(--m-muted);margin:2px 0 8px}
+.h-lists .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.h-lists .row small{font:700 12px var(--m-mono);color:var(--m-muted);white-space:nowrap}
+.h-new li{padding:10px 0;font-size:15px;line-height:1.45}
+.h-new li span{display:block;font:700 12px var(--m-mono);color:var(--m-muted);letter-spacing:.04em;text-transform:uppercase}
+.h-new a{color:var(--m-fg)}
+
+/* subject index */
+.h-su{margin-top:48px;border-top:3px solid var(--m-fg);padding-top:14px}
+.h-su-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.h-su h2{font:800 28px var(--m-sans);letter-spacing:-.02em;margin:0}
+.h-su ul{list-style:none;margin:16px 0 0;padding:0;columns:4 220px;column-gap:28px}
+.h-su li{break-inside:avoid;padding:4px 0;border-bottom:1px dotted var(--m-dash)}
+.h-su li a{display:flex;justify-content:space-between;gap:8px;font:400 15px/1.35 var(--m-mono);color:var(--m-fg);text-decoration:none}
+.h-su li a:hover{color:var(--m-red)}
+.h-su li a i{font-style:normal;color:var(--m-muted)}
+.h-su li.L{border:0;padding-top:12px;font:900 22px var(--m-sans);color:var(--m-red)}
+
+@media (max-width:1000px){.h-top{grid-template-columns:1fr}.h-drawers{grid-template-columns:repeat(2,minmax(0,1fr))}.h-low{grid-template-columns:1fr 1fr}.h-low>section:last-child{grid-column:1/-1}}
+@media (max-width:600px){.h-drawers{grid-template-columns:1fr 1fr;gap:10px}.h-dr{min-height:150px;padding:16px 8px}.h-lab span em{font-size:18px}.h-dr small i{display:none}.h-low{grid-template-columns:1fr}.h-q input{font-size:17px;padding:14px 10px}.h-q button{padding:0 14px}}
 </style>
 </head>
 <body data-main>
 <main id="main" class="m-wrap">
-  <div class="t-grid">
-    <section aria-labelledby="t-now">
-      <div class="t-hello"><span class="m-label" id="t-date"></span><span class="m-label" id="t-who"></span><button type="button" id="t-namebtn">Set your name</button></div>
-      <form class="t-name" id="t-nameform" hidden><label class="m-sr" for="t-nameinp">Your first name</label><input id="t-nameinp" autocomplete="given-name" placeholder="Your first name"><button class="m-btn sm ink" type="submit">Save</button></form>
-      <div class="t-step">
-        <div class="t-big" id="t-big" aria-hidden="true">01</div>
-        <div><div class="m-label" id="t-meta"></div><h1 id="t-now"></h1><p id="t-desc"></p></div>
-      </div>
-      <div class="t-go" id="t-go"></div>
-
-      <div class="t-path">
-        <div class="t-path-h"><span class="m-label" style="color:var(--m-fg)">Start path · your first two weeks</span><span class="m-label" id="t-count"></span></div>
-        <div class="m-bar" id="t-bar" aria-hidden="true"></div>
-        <ol class="m-list" id="t-path" style="list-style:none;margin:0;padding:0"></ol>
-      </div>
+  <div class="h-top">
+    <section aria-labelledby="h-title">
+      <span class="m-label">Estus Health · Training Hub</span>
+      <h1 id="h-title">The catalogue</h1>
+      <p class="m-lead" id="h-lead"></p>
+      <form class="h-q" id="h-q" role="search" action="contents.html">
+        <label for="h-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="m-sr">Search the catalogue</span></label>
+        <input id="h-in" data-search type="search" placeholder="Title, subject or call number" autocomplete="off" spellcheck="false">
+        <button type="submit">Search</button>
+      </form>
+      <div class="h-try" id="h-try"><span class="m-label">Try</span></div>
     </section>
-
-    <aside>
-      <div class="m-box">
-        <div class="m-boxh"><span>Quick reference · daily tools</span><span>Keys 1 to 9</span></div>
-        <ul class="m-list t-tools" id="t-tools"></ul>
-        <div class="t-boxfoot"><button type="button" id="t-add">Add a tool</button><button type="button" id="t-edit" aria-pressed="false">Edit</button></div>
-      </div>
-      <div class="m-note t-rev">
-        <div class="m-label" style="color:var(--m-fg)">Amendments</div>
-        <ul id="t-rev"></ul>
-      </div>
+    <aside class="h-pull" aria-label="Pulled from the drawer">
+      <div class="m-label"><span>Pulled from the drawer</span><button type="button" id="h-again">Pull another</button></div>
+      <a class="m-card h-card" id="h-card" href="#"></a>
     </aside>
   </div>
 
-  <nav class="t-secs" id="t-secs" aria-label="The manual"></nav>
+  <section class="h-cab" aria-labelledby="h-cab-t">
+    <div class="h-cab-h"><span id="h-cab-t">Browse the drawers</span><span>Estus Classification</span></div>
+    <nav class="h-drawers" id="h-drawers" aria-label="Main classes"></nav>
+  </section>
+
+  <div class="h-low">
+    <section aria-labelledby="h-desk-t">
+      <h2 id="h-desk-t">On your desk <button type="button" id="h-edit" aria-pressed="false">Edit</button></h2>
+      <ul class="m-list h-desk" id="h-desk"></ul>
+      <p class="m-label" style="margin-top:10px">Keys 1 to 9 open these. Keep any item on your desk from its page.</p>
+    </section>
+    <section aria-labelledby="h-lists-t">
+      <h2 id="h-lists-t">Reading lists <a href="contents.html#view=lists">All</a></h2>
+      <ul class="m-list h-lists" id="h-lists"></ul>
+    </section>
+    <section aria-labelledby="h-new-t">
+      <h2 id="h-new-t">New acquisitions</h2>
+      <ul class="m-list h-new" id="h-new"></ul>
+    </section>
+  </div>
+
+  <section class="h-su" aria-labelledby="h-su-t">
+    <div class="h-su-h"><h2 id="h-su-t">Subject index</h2><a class="m-label" href="contents.html#view=subjects">Scope notes and all items &#8594;</a></div>
+    <ul id="h-su"></ul>
+  </section>
+  <div style="height:56px"></div>
 </main>
 
 <script>
-/* old hub links (index.html#fca, #f-clients, #templates) still land somewhere sensible */
+/* old links (index.html#fca, #f-clients, #templates) still land somewhere sensible */
 (function () {
   var h = decodeURIComponent(location.hash.slice(1)), M = window.MANUAL; if (!h) return;
   var OLD = { leadflow: 'nurture', smallhinges: 'hinges', cbtbeliefs: 'cbt', efps: 'ef', ads: 'metaads', content: 'footage', week: 'calendar', templates: null };
   var s = OLD.hasOwnProperty(h) ? OLD[h] : h;
   if (s && M.P[s]) { location.replace(M.P[s].f); return; }
-  var sec = { 'f-clients': '10', 'f-therapy': '20', 'f-growth': '30', 'f-me': '40' }[h];
-  if (sec) { location.replace('contents.html#s' + sec); return; }
-  if (h === 'templates' || /^g-/.test(h)) location.replace('contents.html');
+  var cls = { 'f-clients': '300', 'f-therapy': '600', 'f-growth': '650', 'f-me': '000' }[h];
+  if (cls) { location.replace('contents.html#class=' + cls); return; }
+  if (h === 'templates') location.replace('contents.html#k=Builder');
+  else if (/^g-/.test(h)) location.replace('contents.html#view=shelf');
 })();
 </script>
 <script>
 (function () {
-  var M = window.MANUAL, esc = M.esc, P = M.P, $ = function (id) { return document.getElementById(id); };
-  var NK = 'm_name';
-  function name() { try { return localStorage.getItem(NK) || ''; } catch (e) { return ''; } }
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function stepDone(st) { return st.p.every(function (s) { return M.isDone(s); }); }
-  function firstOpen(st) { for (var i = 0; i < st.p.length; i++) if (!M.isDone(st.p[i])) return st.p[i]; return st.p[0]; }
+  var M = window.MANUAL, P = M.P, $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return M.esc(s); }
+  var items = M.ORDER;
 
-  function hello() {
-    var d = new Date(), h = d.getHours();
-    $('t-date').textContent = d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
-    var n = name();
-    $('t-who').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (n ? ', ' + n : '');
-    $('t-namebtn').textContent = n ? 'Change name' : 'Set your name';
-  }
-  $('t-namebtn').addEventListener('click', function () { var f = $('t-nameform'); f.hidden = !f.hidden; if (!f.hidden) { $('t-nameinp').value = name(); $('t-nameinp').focus(); } });
-  $('t-nameform').addEventListener('submit', function (e) { e.preventDefault(); try { localStorage.setItem(NK, $('t-nameinp').value.trim()); } catch (er) {} this.hidden = true; hello(); });
+  $('h-lead').textContent = items.length + ' items in ' + M.CLASSES.length + ' classes and ' + Object.keys(M.SUBJECTS).length + ' subjects. Search it like a library: by title, subject, format, audience or call number.';
 
-  function path() {
-    var S = M.START, n = S.filter(stepDone).length, cur = -1;
-    for (var i = 0; i < S.length; i++) if (!stepDone(S[i])) { cur = i; break; }
-    $('t-count').textContent = n + ' / ' + S.length + ' complete';
-    $('t-bar').innerHTML = S.map(function (s, i) { return '<i class="' + (stepDone(s) ? 'on' : i === cur ? 'now' : '') + '"></i>'; }).join('');
-    $('t-path').innerHTML = S.map(function (s, i) {
-      var ok = stepDone(s), now = i === cur, target = P[firstOpen(s)];
-      var part = s.p.length > 1 ? s.p.filter(function (x) { return M.isDone(x); }).length + ' of ' + s.p.length + ' pages' : M.CODE[s.p[0]];
-      return '<li><a class="t-row' + (ok ? ' ok' : '') + (now ? ' now' : '') + '" href="' + target.f + '"><span class="n">' + pad(i + 1) + '</span><b>' + esc(s.t) + '</b><span class="s">' + (ok ? 'Checked' : now ? 'Active · ' + part : part) + '</span></a></li>';
-    }).join('');
-    if (cur === -1) {
-      $('t-big').textContent = '✓';
-      $('t-meta').textContent = 'Start path complete';
-      $('t-now').textContent = 'You have finished the Start path.';
-      $('t-desc').textContent = 'From here, the manual is a reference. Use Find anything, or open the contents and pick what you need this week.';
-      $('t-go').innerHTML = '<a class="m-btn ink" href="contents.html">Open the contents &#8594;</a><button class="m-btn" type="button" id="t-find">Find anything</button>';
-    } else {
-      var st = S[cur], tgt = firstOpen(st), p = P[tgt];
-      $('t-big').textContent = pad(cur + 1);
-      $('t-meta').textContent = 'Step ' + (cur + 1) + ' of ' + S.length + (st.p.length > 1 ? ' · ' + st.p.length + ' pages' : '') + ' · ' + M.CODE[tgt] + ' · ' + p.k;
-      $('t-now').textContent = st.t;
-      $('t-desc').textContent = p.d;
-      $('t-go').innerHTML = '<a class="m-btn ink" href="' + p.f + '">' + (st.p.length > 1 && M.isDone(st.p[0]) ? 'Continue: ' + esc(p.t) : 'Begin step ' + pad(cur + 1)) + ' &#8594;</a><a class="m-btn" href="contents.html">Contents</a>';
-    }
-    var fb = $('t-find'); if (fb) fb.addEventListener('click', M.openFind);
-  }
-
-  var editing = false;
-  function tools() {
-    var l = M.pins();
-    $('t-tools').innerHTML = l.length ? l.map(function (s, i) {
-      var p = P[s];
-      return '<li><a href="' + p.f + '"><span class="k">' + (i < 9 ? i + 1 : '') + '</span><span class="c">' + M.CODE[s] + '</span><span>' + esc(p.t) + '</span><span class="x">' + esc(p.k) + '</span></a>' + (editing ? '<button type="button" data-rm="' + s + '" aria-label="Remove ' + esc(p.t) + '">Remove</button>' : '') + '</li>';
-    }).join('') : '<li style="padding:16px;color:var(--m-muted)">No tools pinned. Open any page and press Pin to Today.</li>';
-  }
-  $('t-tools').addEventListener('click', function (e) { var b = e.target.closest('[data-rm]'); if (!b) return; var l = M.pins().filter(function (s) { return s !== b.getAttribute('data-rm'); }); M.setPins(l); tools(); });
-  $('t-edit').addEventListener('click', function () { editing = !editing; this.setAttribute('aria-pressed', editing); this.textContent = editing ? 'Finished' : 'Edit'; tools(); });
-  $('t-add').addEventListener('click', M.openFind);
-  document.addEventListener('keydown', function (e) {
-    var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (/^[1-9]$/.test(e.key)) { var s = M.pins()[+e.key - 1]; if (s) location.href = P[s].f; }
+  /* search box goes to the browse page */
+  $('h-q').addEventListener('submit', function (e) { e.preventDefault(); var q = $('h-in').value.trim(); location.href = 'contents.html' + (q ? '#q=' + encodeURIComponent(q) : '#view=shelf'); });
+  ['Sleep', 'Driving', 'Reports', 'Executive function', 'Video and content', 'Anxiety'].forEach(function (h) {
+    var a = document.createElement('a'); a.href = 'contents.html#su=' + encodeURIComponent(h); a.textContent = h; $('h-try').appendChild(a);
   });
 
-  function rev() { $('t-rev').innerHTML = M.REV.slice(0, 4).map(function (r) { return '<li><span>' + r.d.slice(8) + '.' + r.d.slice(5, 7) + '</span>' + esc(r.t) + '</li>'; }).join(''); }
-
-  function secs() {
-    var col = { '10': 'var(--m-blue)', '20': 'var(--m-navy)', '30': 'var(--m-plum)', '40': 'var(--m-slate)' };
-    $('t-secs').innerHTML = M.SECTIONS.map(function (s) {
-      var all = [].concat.apply([], s.ch.map(function (c) { return c.p; })).filter(function (x) { return M.trackable(x); });
-      var d = all.filter(function (x) { return M.isDone(x); }).length;
-      return '<section class="t-sec" style="--sc:' + col[s.n] + '"><h2><span>' + s.n + '</span><a href="contents.html#s' + s.n + '">' + esc(s.t) + '</a></h2><p>' + esc(s.d) + '</p><ol>' +
-        s.ch.map(function (c) { return '<li><a href="' + P[c.p[0]].f + '"><span>' + c.n + '</span><span>' + esc(c.t) + '</span></a></li>'; }).join('') +
-        '</ol><div class="m-label pr">' + d + ' of ' + all.length + ' guides done</div></section>';
-    }).join('');
+  /* pulled from the drawer: one random card */
+  function pull() {
+    var s = items[Math.floor(Math.random() * items.length)], p = P[s];
+    var c = $('h-card'); c.href = p.f;
+    c.innerHTML = '<div class="tp">' + M.spine(s) + '<b>' + esc(p.t) + '</b></div><p>' + esc(p.d) + '</p><div class="tr">' + esc(p.k) + ' · ' + esc(M.AU[s].join(', ')) + '</div><div class="tr">' +
+      M.SU[s].map(function (h, i) { return (i + 1) + '. ' + esc(h) + '.'; }).join(' ') + '</div><i class="m-hole" aria-hidden="true"></i>';
+    c.setAttribute('aria-label', 'Open ' + p.t + ', call number ' + M.call(s));
   }
+  pull(); $('h-again').addEventListener('click', pull);
 
-  hello(); path(); tools(); rev(); secs();
-  window.addEventListener('storage', function () { path(); tools(); secs(); hello(); });
-  window.addEventListener('pageshow', function () { path(); tools(); secs(); });
+  /* the drawers */
+  $('h-drawers').innerHTML = M.CLASSES.map(function (k) {
+    var n = k.ch.reduce(function (a, c) { return a + c.p.length; }, 0);
+    return '<a class="h-dr" href="contents.html#class=' + k.n + '"><span class="h-lab"><span>' + k.r + '<em>' + esc(k.t) + '</em></span></span><span class="h-pullbar" aria-hidden="true"></span>' +
+      '<small>' + n + ' cards<i>' + k.ch.map(function (c) { return esc(c.t); }).join(' · ') + '</i></small></a>';
+  }).join('');
+
+  /* on your desk */
+  var editing = false;
+  function desk() {
+    var l = M.pins();
+    $('h-desk').innerHTML = l.length ? l.map(function (s, i) {
+      return '<li><a href="' + P[s].f + '">' + M.spine(s, 'sm') + '<b>' + esc(P[s].t) + '</b>' + (i < 9 ? '<kbd>' + (i + 1) + '</kbd>' : '') + '</a>' + (editing ? '<button type="button" data-rm="' + s + '" aria-label="Take ' + esc(P[s].t) + ' off your desk">Remove</button>' : '') + '</li>';
+    }).join('') : '<li style="padding:12px 0;color:var(--m-muted)">Your desk is clear. Open any item and choose Keep on my desk.</li>';
+  }
+  desk();
+  $('h-desk').addEventListener('click', function (e) { var b = e.target.closest('[data-rm]'); if (!b) return; M.setPins(M.pins().filter(function (s) { return s !== b.getAttribute('data-rm'); })); desk(); });
+  $('h-edit').addEventListener('click', function () { editing = !editing; this.setAttribute('aria-pressed', editing); this.textContent = editing ? 'Done' : 'Edit'; desk(); });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var n = parseInt(e.key, 10); if (n >= 1 && n <= 9) { var s = M.pins()[n - 1]; if (s) location.href = P[s].f; }
+  });
+
+  /* reading lists */
+  $('h-lists').innerHTML = M.LISTS.slice(0, 4).map(function (l) {
+    var pr = M.listProgress(l);
+    return '<li><a href="contents.html#view=lists&list=' + l.id + '"><div class="row"><b>' + esc(l.t) + '</b><small>' + pr.n + ' / ' + pr.of + '</small></div><span>' + esc(l.d) + '</span><div class="m-bar" aria-hidden="true">' +
+      l.steps.map(function (st) { return '<i class="' + (M.stepDone(st) ? 'on' : '') + '"></i>'; }).join('') + '</div></a></li>';
+  }).join('');
+
+  /* new acquisitions: change notes, then the newest items */
+  var newest = items.filter(function (s) { return P[s].acc; }).sort(function (a, b) { return P[b].acc < P[a].acc ? -1 : P[b].acc > P[a].acc ? 1 : 0; }).slice(0, 3);
+  $('h-new').innerHTML = M.REV.slice(0, 3).map(function (r) { return '<li><span>' + M.fmtDate(r.d) + '</span>' + esc(r.t) + '</li>'; }).join('') +
+    newest.map(function (s) { return '<li><span>Added ' + M.fmtDate(P[s].acc) + '</span><a href="' + P[s].f + '">' + esc(P[s].t) + '</a> (' + esc(M.call(s)) + ')</li>'; }).join('');
+
+  /* subject index, A to Z */
+  var hs = Object.keys(M.SUBJECTS).sort(), last = '';
+  $('h-su').innerHTML = hs.map(function (h) {
+    var L = h.charAt(0).toUpperCase(), lead = L !== last ? '<li class="L" aria-hidden="true">' + L + '</li>' : ''; last = L;
+    return lead + '<li><a href="contents.html#su=' + encodeURIComponent(h) + '"><span>' + esc(h) + '</span><i>' + M.suCount(h) + '</i></a></li>';
+  }).join('');
 })();
 </script>
 </body>
