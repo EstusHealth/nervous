@@ -259,9 +259,20 @@
   /* ---------- section rail: light up the section you are reading ---------- */
   function rail() {
     var links = [].slice.call(document.querySelectorAll('.g-rail a[href^="#"]')); if (!links.length || !('IntersectionObserver' in window)) return;
+    /* move only the rail sideways; never scroll the page, or it fights the reader's own scrolling */
+    var bar = links[0].parentNode, pending = null;
+    function slide(a) {
+      if (pending) cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(function () {
+        pending = null;
+        var l = a.offsetLeft - bar.offsetLeft, r = l + a.offsetWidth;
+        if (l < bar.scrollLeft) bar.scrollLeft = l - 12;
+        else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 12;
+      });
+    }
     var map = {}; links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el) map[el.id] = a; });
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { links.forEach(function (a) { a.classList.remove('on'); }); var a = map[en.target.id]; if (a) { a.classList.add('on'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } } });
+      es.forEach(function (en) { if (en.isIntersecting) { links.forEach(function (a) { a.classList.remove('on'); }); var a = map[en.target.id]; if (a) { a.classList.add('on'); slide(a); } } });
     }, { rootMargin: '-30% 0px -60% 0px' });
     Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
   }
