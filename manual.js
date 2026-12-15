@@ -79,7 +79,7 @@
     ];
     var nav = items.map(function (it) { return '<a href="' + it[0] + '"' + (it[2] ? ' aria-current="true"' : '') + '>' + it[1] + '</a>'; }).join('');
     h.innerHTML = '<div class="m-wrap">' +
-      '<a class="m-brand" href="index.html"><b>ESTUS</b><span>Training Hub<br>Catalogue</span></a>' +
+      '<a class="m-brand" href="index.html" aria-label="Estus Health Training Hub catalogue"><span class="m-logo" aria-hidden="true"><i></i><b>ESTUS</b><small>HEALTH</small></span><span>Training Hub<br>Catalogue</span></a>' +
       '<nav class="m-nav" aria-label="Catalogue">' + nav + '</nav>' +
       '<div class="m-tools"><button type="button" class="m-find" aria-label="Search the catalogue (' + (MAC ? 'Cmd' : 'Ctrl') + '+K)">' + SVG.find + '<span>Search the catalogue</span><kbd>/</kbd></button>' +
       '<button type="button" class="m-icon m-theme"></button></div></div>';

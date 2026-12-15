@@ -1,6 +1,6 @@
 # Estus Training Hub
 
-Estus Health's internal staff training intranet, organised as a library catalogue (rebuilt 15 December 2026). Britt and Liam are both librarians, so the hub works like an OPAC: search it, browse it by subject, class, format or audience, and follow reading lists. Card catalogue look: manila paper, index cards, typewriter labels, oak drawers.
+Estus Health's internal staff training intranet, organised as a library catalogue (rebuilt 15 December 2026). Britt and Liam are both librarians, so the hub works like an OPAC: search it, browse it by subject, class, format or audience, and follow reading lists. Card catalogue layout in Estus branding (from the Estus Health Design System): black and warm white, the four colour bands (navy #344982, blue #2F6F9E, teal #2CA5B8, plum #AB5C95), Oswald for display, Barlow for body, Barlow Semi Condensed for labels and call numbers. Light and dark mode.
 
 - **Catalogue** (`index.html`): search box, a random card pulled from the drawer, the six drawers (main classes), On your desk (keys 1 to 9), reading lists, new acquisitions and the A to Z subject index.
 - **Browse** (`contents.html`): one page, driven by the hash.
@@ -30,7 +30,7 @@ A controlled vocabulary in `SUBJECTS` (each with a scope note). Give an item two
 
 ## The shell: manual-data.js, manual.js, manual.css
 
-Every page loads, in `<head>`, the fonts (Archivo and Courier Prime), `manual.css`, then `<script src="manual-data.js"></script><script src="manual.js"></script>` (not deferred).
+Every page loads, in `<head>`, the fonts (Oswald, Barlow and Barlow Semi Condensed), `manual.css`, then `<script src="manual-data.js"></script><script src="manual.js"></script>` (not deferred).
 
 - `manual-data.js` is the catalogue: `P` (every item: title, file, format, summary, audience), `CAT` (call number and subject headings per item), `SUBJECTS`, `CLASSES` (classes and divisions in shelf order), `LISTS` (reading lists), `ACC` (accession dates), `TOOLS` (default desk) and `REV` (new acquisitions notes, newest first). Cutters, homes and shelf order are worked out from it.
 - `manual.js` sets light or dark before first paint, then draws the top bar, running head, reading list bar (when the page was opened with `?list=id`), division tabs, the spine label on a guide's title block, the catalogue record, Nearby on the shelf, See also and the footer.
